@@ -1532,8 +1532,8 @@ function olFrame(dt){if(!OL.on)return;const now=performance.now();
   let da=Math.atan2(Math.sin(e.tr-e.r),Math.cos(e.tr-e.r));e.r+=da*Math.min(1,dt*10);
   e.sp+=(Math.hypot(e.x-ox,e.z-oz)/Math.max(dt,.001)-e.sp)*Math.min(1,dt*6);
   if(!e.ped){try{e.ped=mkPed(parseInt(e.col.slice(1),16),0x2c3e50,false,false);e.g.add(e.ped)}catch(er){}}
-  if(e.v!==e.vid){if(e.veh){e.g.remove(e.veh);e.veh=null}e.vid=e.v;if(e.v){try{e.veh=mkKind(e.v,e.vc||0xffffff);e.g.add(e.veh)}catch(er){}}}
-  if(e.ped&&e.ap&&e.apK!==pr_k(e)){e.apK=pr_k(e);try{applyAP(e.ped,e.ap)}catch(er){}}
+  if(e.v!==e.vid){if(e.veh){e.g.remove(e.veh);e.veh=null}e.vid=e.v;if(e.v){try{e.veh=mkKind(e.v,e.vc||0xffffff);e.g.add(e.veh);riderVis(e.veh,true);e.apK=null}catch(er){}}}
+  if(e.ped&&e.ap&&e.apK!==pr_k(e)){e.apK=pr_k(e);try{applyAP(e.ped,e.ap);if(e.veh&&e.veh.userData&&e.veh.userData.rider)applyAP(e.veh.userData.rider,e.ap)}catch(er){}}
   if(e.ped){e.ped.visible=!e.v;if(!e.v){e.ph+=e.sp*dt*2.4;try{anim(e.ped,e.ph,Math.min(.9,e.sp*.12),false)}catch(er){}e.ped.rotation.z=e.pd?1.4:0;e.ped.position.y=e.pd?.4:0}}
   e.g.position.set(e.x,e.y,e.z);e.g.rotation.y=e.r;
   if(e.tag)e.tag.position.set(0,e.v?4.4:3.1,0);olTag(e)}
