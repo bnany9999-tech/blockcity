@@ -88,6 +88,13 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 @keyframes rvtw{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
 @keyframes rvg5{0%,100%{box-shadow:0 0 6px #ff4d78,inset 0 0 8px #ff4d7888}50%{box-shadow:0 0 18px #ff4d78,inset 0 0 14px #ff9ab0aa}}
 @keyframes rvg6{0%,100%{box-shadow:0 0 8px #3dffe0,0 0 16px #c04dff,inset 0 0 8px #fff6}50%{box-shadow:0 0 22px #3dffe0,0 0 34px #ff5ce1,inset 0 0 16px #fffa}}
+@keyframes mutGl{0%{filter:hue-rotate(0) brightness(1);transform:translate(-3px,1px)}50%{filter:hue-rotate(160deg) brightness(1.8);transform:translate(3px,-2px)}100%{filter:hue-rotate(320deg) brightness(1);transform:translate(0,0)}}
+@keyframes mutShake{0%{transform:translate(0,0)}25%{transform:translate(6px,-4px)}50%{transform:translate(-5px,5px)}75%{transform:translate(4px,3px)}100%{transform:translate(0,0)}}
+@keyframes mutRing{0%{opacity:.95;transform:scale(.3)}100%{opacity:0;transform:scale(9)}}
+@keyframes mutFlash{0%{opacity:1}100%{opacity:0}}
+@keyframes mutPop{0%{transform:scale(.2) rotate(-25deg);filter:brightness(4)}100%{transform:scale(1) rotate(0);filter:brightness(1)}}
+@keyframes mutPart{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+@keyframes mutText{0%{transform:scale(.1);opacity:0}100%{transform:scale(1);opacity:1}}
 </style></head><body>
 <div id="hud"><canvas id="mm" width="150" height="150"></canvas><button id="gear" title="Einstellungen (O)">⚙</button><div id="where"></div>
 <div id="money">$ 0</div><div id="stars"></div><div id="wp"></div><div id="speed"></div>
@@ -1954,14 +1961,14 @@ function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL'
    d.onclick=()=>{if(i>0)selS=i;if(x>=0)selW=x;R()};lo.appendChild(d)}
   body.appendChild(lo);
   // Raster
-  const list=WP.filter(w=>w.id!=='fist'&&!(w.lbv&&own[w.id]===undefined)&&(tab==='alle'||(tab==='lager'?own[w.id]!==undefined&&HB.indexOf(WP.indexOf(w))<0:w.cls===tab)));
+  const list=WP.filter(w=>w.id!=='fist'&&(tab==='alle'||(tab==='lager'?own[w.id]!==undefined&&HB.indexOf(WP.indexOf(w))<0:w.cls===tab)));
   list.sort((a,b)=>(rr(a)-rr(b))||((a.price||0)-(b.price||0)));
   const gr=document.createElement('div');gr.id='lkG';gr.style.cssText='overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));grid-auto-rows:92px;gap:6px;align-content:start;padding:2px;min-height:0';
   if(!list.length)gr.innerHTML='<div style="grid-column:1/-1;color:#cde;padding:20px;text-align:center">'+(tab==='lager'?'Das Lager ist leer. Gekaufte Waffen ohne Platz in der Ausrüstung landen hier.':'Keine Waffen.')+'</div>';
   for(const w of list){const ix=WP.indexOf(w),has=own[w.id]!==undefined,eq=HB.indexOf(ix),g=GRR[rr(w)].split(','),d=document.createElement('div');
    d.style.cssText='content-visibility:auto;contain-intrinsic-size:92px 92px;position:relative;height:100%;border-radius:6px;cursor:pointer;overflow:hidden;background:linear-gradient(160deg,'+g[0]+','+g[1]+');border:3px solid '+(ix===selW?'#fff':'transparent')+';box-sizing:border-box;'+(has?'':'filter:saturate(.55) brightness(.85)');
    d.innerHTML='<img src="'+HBI[w.id]+'" style="position:absolute;left:6%;top:6%;width:88%;height:62%;object-fit:contain;image-rendering:pixelated"><div style="position:absolute;left:0;right:0;bottom:0;background:#000a;color:#fff;font:bold var(--fs,11px) sans-serif;text-align:center;padding:3px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+w.n+'</div>'+
-    (eq>=0?'<span style="position:absolute;left:3px;top:2px;background:#ffe14a;color:#000;font:bold 10px monospace;padding:0 4px;border-radius:3px">'+(eq+1)+'</span>':'')+(has?'':'<span style="position:absolute;right:3px;top:2px;background:#1a8f2e;color:#fff;font:bold 10px sans-serif;padding:1px 5px;border-radius:8px">$'+w.price+'</span>');
+    (eq>=0?'<span style="position:absolute;left:3px;top:2px;background:#ffe14a;color:#000;font:bold 10px monospace;padding:0 4px;border-radius:3px">'+(eq+1)+'</span>':'')+(has?'':w.lbv?'<span style="position:absolute;right:3px;top:2px;background:#222c;color:#fff;font:bold 12px sans-serif;padding:0 5px;border-radius:8px;z-index:5">🔒</span>':'<span style="position:absolute;right:3px;top:2px;background:#1a8f2e;color:#fff;font:bold 10px sans-serif;padding:1px 5px;border-radius:8px">$'+w.price+'</span>');
    if(rr(w)>=5)d.className='rv'+rr(w);d.onclick=()=>{selW=ix;R()};d.ondblclick=()=>act(ix);gr.appendChild(d)}
   body.appendChild(gr);
   lkFit(gr,list.length,1.0);
@@ -1974,10 +1981,10 @@ function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL'
    (w.rpg?bar('Wirkung',3,3,'#ff7a3a')+bar('Feuerrate',1/w.cd,mx.r,'#7ad')+bar('Magazin',MAG[w.id]||1,mx.m,'#9d7'):bar('Schaden',dm,mx.d,'#ff6a5a')+bar('Feuerrate',1/w.cd,mx.r,'#7ad')+(MAG[w.id]?bar('Magazin',MAG[w.id],mx.m,'#9d7'):''))+
    '<div style="font-size:10px;color:#bcd;margin:4px 0">'+(has?(eq>=0?'In Slot '+(eq+1)+' ausgerüstet':'Im Lager'):'Nicht im Besitz')+'</div>';
   const ab=document.createElement('button');ab.style.cssText='margin-top:6px;padding:9px;border:0;border-radius:6px;font:bold 14px sans-serif;cursor:pointer;color:#fff;background:'+(!has?'#1a8f2e':eq>=0?'#b3402f':'#2f7be0');
-  ab.textContent=!has?'KAUFEN  $'+w.price:eq>=0?'INS LAGER':'AUSRÜSTEN → Slot '+(selS+1);ab.onclick=()=>act(ix);if(has&&modOK0(w)){const mb=document.createElement('button');mb.textContent='🔧 MODS';mb.style.cssText='margin-top:6px;padding:7px;border:0;border-radius:6px;font:bold 13px sans-serif;cursor:pointer;color:#fff;background:#8a5cf0';mb.onclick=()=>{modW=ix;R()};dp.appendChild(mb)}dp.appendChild(ab);body.appendChild(dp);if(modW>=0&&WP[modW])root.appendChild(modPanel(modW,R,()=>{modW=-1;R()}));
+  ab.textContent=!has?(w.lbv?'🔒 NUR AUS KISTEN':'KAUFEN  $'+w.price):eq>=0?'INS LAGER':'AUSRÜSTEN → Slot '+(selS+1);if(!has&&w.lbv){ab.style.background='#444';ab.style.cursor='not-allowed'}ab.onclick=()=>act(ix);if(has&&modOK0(w)){const mb=document.createElement('button');mb.textContent='🔧 MODS';mb.style.cssText='margin-top:6px;padding:7px;border:0;border-radius:6px;font:bold 13px sans-serif;cursor:pointer;color:#fff;background:#8a5cf0';mb.onclick=()=>{modW=ix;R()};dp.appendChild(mb)}dp.appendChild(ab);body.appendChild(dp);if(modW>=0&&WP[modW])root.appendChild(modPanel(modW,R,()=>{modW=-1;R()}));
   gr.scrollTop=sc};
  const act=ix=>{const w=WP[ix],has=own[w.id]!==undefined,eq=HB.indexOf(ix);
-  if(!has){if(money<w.price){story('Nicht genug Geld!');return}money-=w.price;own[w.id]=Infinity;if(!hbPlace(ix))story('Ausrüstung voll – '+w.n+' liegt im Lager.',3);hbSig=''}
+  if(!has){if(w.lbv){story('🔒 '+w.n+' gibt es nur in den Kisten!',3);return}if(money<w.price){story('Nicht genug Geld!');return}money-=w.price;own[w.id]=Infinity;if(!hbPlace(ix))story('Ausrüstung voll – '+w.n+' liegt im Lager.',3);hbSig=''}
   else if(eq>=0){if(eq===0)return;HB[eq]=-1;if(wi===ix){wi=0;holdW()}hbSig=''}
   else{HB[selS]=ix;hbSig=''}R()};
  R()}
@@ -2400,15 +2407,30 @@ function lbOpen(){lbClose();const P=lbPool();const ov=document.createElement('di
    const b=document.createElement('button');b.textContent='ÖFFNEN  $'+bx.p;b.style.cssText='width:100%;padding:8px;border:0;border-radius:6px;font:bold 13px sans-serif;cursor:pointer;color:#fff;background:'+(money>=bx.p?'#1a8f2e':'#6a3a3a');b.onclick=()=>roll(bx);d.appendChild(b);gr.appendChild(d)}
   ov.appendChild(gr)};
  const card=(w,big)=>{const g=GRR[Math.max(0,Math.min(4,rr(w)))].split(',');const c=document.createElement('div');if(rr(w)>=5)c.className='rv'+rr(w);c.style.cssText='flex:0 0 110px;width:110px;height:'+(big?130:100)+'px;margin-right:6px;border-radius:6px;position:relative;overflow:hidden;box-sizing:border-box;background:linear-gradient(160deg,'+g[0]+','+g[1]+');border-bottom:4px solid '+RAR[rr(w)].c;c.innerHTML='<img src="'+HBI[w.id]+'" style="position:absolute;left:6%;top:6%;width:88%;height:62%;object-fit:contain;image-rendering:pixelated"><div style="position:absolute;left:0;right:0;bottom:0;background:#000a;font:bold 10px sans-serif;text-align:center;padding:3px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+w.n+'</div>';return c};
- const roll=bx=>{if(LBBUSY)return;if(money<bx.p){story('Nicht genug Geld!');return}money-=bx.p;LBBUSY=true;const win=lbMut(bx,lbPick(bx,P));
+ const lbMutAnim=(base,win,done)=>{const col=RAR[win.lbv].c,x6=win.lbv===6,T=[];let fin=false;
+  const o=document.createElement('div');o.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99995;background:radial-gradient(circle,#1d0a3a,#000 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer';ov.appendChild(o);
+  const tx=document.createElement('div');tx.style.cssText='font:bold 22px sans-serif;letter-spacing:6px;color:#ffb52e;text-align:center;height:60px;display:flex;align-items:center;text-shadow:0 0 12px #ffb52e;position:relative;z-index:5';tx.textContent='⚠ ETWAS STIMMT NICHT … ⚠';o.appendChild(tx);
+  const st=document.createElement('div');st.style.cssText='position:relative;width:110px;height:130px;transform:scale(1.9);margin:40px 0';o.appendChild(st);
+  const cw=document.createElement('div');cw.style.cssText='position:absolute;left:0;top:0;animation:mutGl .22s steps(2) infinite';cw.appendChild(card(base,true));st.appendChild(cw);
+  const tone=(f,d,v,ty,to,dl)=>{try{if(SND.ctx)tn(f,d,v,ty,to,dl)}catch(e){}};
+  const ring=(c,dl)=>{const r=document.createElement('div');r.style.cssText='position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:4px solid '+c+';box-shadow:0 0 20px '+c+';opacity:0;animation:mutRing 1.3s ease-out '+dl+'s forwards';st.appendChild(r)};
+  const stage1=()=>{if(fin)return;tx.textContent='⚡ MUTATION ⚡';tx.style.color='#fff';tx.style.animation='mutGl .12s steps(2) infinite';o.style.animation='mutShake .07s linear infinite';ring('#ffb52e',0);ring('#ffe14a',.25);ring('#fff',.5);tone(70,1.3,.22,'sawtooth',900);tone(140,1.3,.12,'square',1400,.1)};
+  const stage2=()=>{if(fin)return;const fl=document.createElement('div');fl.style.cssText='position:absolute;left:0;top:0;right:0;bottom:0;background:#fff;z-index:9;animation:mutFlash .9s ease-out forwards;pointer-events:none';o.appendChild(fl);
+   cw.innerHTML='';cw.style.animation='mutPop .7s cubic-bezier(.2,1.6,.4,1) forwards';cw.appendChild(card(win,true));
+   ring(col,0);ring('#fff',.1);ring(col,.3);for(let i=0;i<46;i++){const p=document.createElement('div'),a=Math.random()*6.283,d=120+Math.random()*320,z=3+Math.random()*7;p.style.cssText='position:absolute;left:50%;top:50%;width:'+z+'px;height:'+z+'px;border-radius:'+(i%2?'50%':'1px')+';background:'+(x6?['#3dffe0','#c04dff','#ff5ce1','#ffe14a','#fff'][i%5]:[col,'#fff','#ffb0c0'][i%3])+';box-shadow:0 0 8px '+col+';--dx:'+Math.cos(a)*d+'px;--dy:'+Math.sin(a)*d+'px;animation:mutPart '+(.9+Math.random()*.8)+'s ease-out forwards';st.appendChild(p)}
+   tx.style.cssText='font:900 '+(x6?42:36)+'px sans-serif;letter-spacing:8px;color:'+col+';text-align:center;height:60px;display:flex;align-items:center;text-shadow:0 0 18px '+col+',0 0 40px '+col+';position:relative;z-index:5;animation:mutText .8s cubic-bezier(.2,1.6,.4,1) forwards';tx.textContent=RAR[win.lbv].n.toUpperCase()+'!';
+   o.style.animation='mutShake .05s linear 14';tone(1200,.7,.22,'square',90);tone(110,.8,.3,'sawtooth',40);for(let i=0;i<5;i++)tone(523*Math.pow(1.26,i),.5,.12,'sine',null,.15+i*.1);if(x6)for(let i=0;i<5;i++)tone(1046*Math.pow(1.19,i),.4,.08,'triangle',null,.7+i*.08)};
+  const end=()=>{if(fin)return;fin=true;T.forEach(clearTimeout);try{o.remove()}catch(e){}done()};
+  T.push(setTimeout(stage1,1300),setTimeout(stage2,2900),setTimeout(end,5600));o.onclick=()=>{if(fin)return;if(!o.dataset.s){o.dataset.s=1;stage2();T.forEach(clearTimeout);T.length=0;T.push(setTimeout(end,2400))}else end()};tone(90,1.2,.12,'sine',200)};
+ const roll=bx=>{if(LBBUSY)return;if(money<bx.p){story('Nicht genug Geld!');return}money-=bx.p;LBBUSY=true;const win=lbMut(bx,lbPick(bx,P)),mutB=win.lbv?WIX[win.base]:null;
   ov.innerHTML='';const t=document.createElement('b');t.style.cssText='font-size:20px;margin:6px';t.textContent=bx.e+' '+bx.n+' wird geöffnet …';ov.appendChild(t);
   const vp=document.createElement('div');vp.style.cssText='position:relative;width:min(1000px,98vw);height:110px;overflow:hidden;border-radius:8px;background:#000a;border:2px solid '+bx.c+';margin-top:30px';const strip=document.createElement('div');strip.style.cssText='display:flex;align-items:center;height:100%;padding-left:0;will-change:transform';vp.appendChild(strip);
   const mk=document.createElement('div');mk.style.cssText='position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1px;background:#ffe14a;box-shadow:0 0 8px #ffe14a;z-index:2';vp.appendChild(mk);ov.appendChild(vp);
-  const N=60,WI=52;for(let i=0;i<N;i++){strip.appendChild(card(i===WI?win:lbPick(bx,P)))}
+  const N=60,WI=52;for(let i=0;i<N;i++){strip.appendChild(card(i===WI?(mutB||win):lbPick(bx,P)))}
   const cw=116,off=(Math.random()-.5)*80,W=vp.clientWidth||600;const target=-(WI*cw+55+off-W/2);strip.style.transform='translateX(0px)';
   const sk=document.createElement('button');sk.textContent='Überspringen';sk.style.cssText='margin-top:14px;padding:6px 14px;border:0;border-radius:6px;cursor:pointer;background:#ffffff22;color:#fff';ov.appendChild(sk);
   let done=false,last=-1,raf=0;const DUR=6500;const t0=performance.now();
-  const finish=()=>{if(done)return;done=true;cancelAnimationFrame(raf);strip.style.transition='none';strip.style.transform='translateX('+target+'px)';setTimeout(()=>reveal(bx,win),450)};
+  const finish=()=>{if(done)return;done=true;cancelAnimationFrame(raf);strip.style.transition='none';strip.style.transform='translateX('+target+'px)';setTimeout(()=>{if(!LBO)return;if(mutB)lbMutAnim(mutB,win,()=>reveal(bx,win));else reveal(bx,win)},450)};
   sk.onclick=finish;
   requestAnimationFrame(()=>{strip.style.transition='transform '+DUR+'ms cubic-bezier(.08,.6,.12,1)';strip.style.transform='translateX('+target+'px)'});
   const tick=()=>{if(done)return;try{const m=new DOMMatrix(getComputedStyle(strip).transform);const ix=Math.floor((W/2-m.m41)/cw);if(ix!==last){last=ix;if(SND.ctx)tn(500+(ix%5)*40,.03,.06,'square')}}catch(e){}if(performance.now()-t0>=DUR+200){finish();return}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
