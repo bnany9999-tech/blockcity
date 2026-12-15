@@ -1892,7 +1892,7 @@ function gunMesh(id){const w=WIX[id];if(!w)return null;const g=new T.Group();
  if(id==='gren'||id==='molo'){const m=new T.Mesh(box,M(id==='molo'?0xcc6a1a:0x2f5d2f));const d=id==='molo'?[.12,.28,.12]:[.14,.14,.14];m.scale.set(d[0],d[1],d[2]);m.position.set(0,-.82,0);return m}
  const ps=wParts(w);if(!ps)return null;const u=.05;
  for(const p of ps){const m=new T.Mesh(box,wMat(w,p[5]));m.scale.set(p[4]*u,p[3]*u,p[2]*u);m.position.set(0,-(p[1]+p[3]/2)*u,(p[0]+p[2]/2)*u);g.add(m)}
- g.rotation.x=w.melee?.9:Math.PI/2;g.position.set(0,-.7,0);g.userData.hand=w.melee?0:-.2;return g}
+ g.rotation.x=w.melee?.9:Math.PI/2;g.position.set(0,-.7,.14);g.userData.hand=w.melee?0:-.2;return g}
 holdW=function(){const a=me.userData.arms[1];if(handM){a.remove(handM);handM=null}const m=gunMesh(curW().id);a.rotation.z=m&&m.userData.hand||0;if(m){a.add(m);handM=m}};
 function wIcon(w){const c=document.createElement('canvas');c.width=36;c.height=24;const x=c.getContext('2d');
  if(w.id==='fist'){x.fillStyle='#e0b48a';x.fillRect(10,6,16,12);x.fillStyle='#b98a62';x.fillRect(10,14,16,4);return c.toDataURL()}
@@ -1916,28 +1916,56 @@ updHotbar=function(){const el=$('hotbar'),sig=wi+'|'+HB.map((x,i)=>slotW(i)).joi
  el.innerHTML=h};
 // --- Waffenladen mit Lager ---
 {const _os=openShop;openShop=function(l){if(l&&l.type==='gun'){gunShopUI(l);return}return _os.apply(this,arguments)}}
-function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL');$('shT').textContent=l.name;let tab='lager',sel=1;
- const st=w=>w.melee?'Schaden '+w.dmg+' · '+(1/w.cd).toFixed(1)+'/s':w.rpg?'Explosion · '+MAG[w.id]+' Raketen':'Schaden '+w.dmg+(w.pel>1?'×'+w.pel:'')+' · '+(1/w.cd).toFixed(1)+'/s · Mag. '+MAG[w.id];
- const R=()=>{L.innerHTML='';$('shM').textContent='Geld: $'+money;
-  const wrap=document.createElement('div');wrap.style.cssText='max-height:62vh;overflow:auto;min-width:min(520px,92vw)';L.appendChild(wrap);
-  const hb=document.createElement('div');hb.style.cssText='display:flex;gap:4px;justify-content:center;margin-bottom:6px;flex-wrap:wrap';
-  for(let i=0;i<9;i++){const x=slotW(i),d=document.createElement('div');d.style.cssText='position:relative;width:46px;height:40px;background:#8b8b8b;border:3px solid;border-color:#373737 #fff #fff #373737;cursor:pointer;'+(i===sel?'outline:3px solid #ffd21f;':'');d.innerHTML=(x>=0?'<img src="'+HBI[WP[x].id]+'" style="position:absolute;left:2px;top:4px;width:38px;height:26px;image-rendering:pixelated">':'')+'<span style="position:absolute;left:1px;top:-1px;font:bold 10px monospace;color:#fff">'+(i+1)+'</span>';if(i>0)d.onclick=()=>{sel=i;R()};hb.appendChild(d)}
-  wrap.appendChild(hb);
-  const sx=slotW(sel),bar=document.createElement('div');bar.className='row';bar.innerHTML='<span>Slot '+(sel+1)+': '+(sx>=0?'<b style="color:'+TIERS[WP[sx].tier||0].c+'">'+WP[sx].n+'</b>':'<i>leer</i>')+'</span>';
-  if(sx>=0){const b=document.createElement('button');b.textContent='Ins Lager';b.onclick=()=>{HB[sel]=-1;if(wi===sx){wi=0;holdW()}hbSig='';R()};bar.appendChild(b)}wrap.appendChild(bar);
-  const tb=document.createElement('div');tb.style.cssText='display:flex;flex-wrap:wrap;gap:4px;margin:6px 0';
-  const tabs=[['lager','📦 Lager'],...WCL.map(c=>[c,WCB[c].n])];
-  for(const [k,n] of tabs){const b=document.createElement('button');b.textContent=n;b.style.cssText='font-size:12px;padding:3px 7px;'+(tab===k?'outline:2px solid #ffd21f;':'');b.onclick=()=>{tab=k;R()};tb.appendChild(b)}wrap.appendChild(tb);
-  const list=WP.filter(w=>w.id!=='fist'&&w.cls!=='thr'&&(tab==='lager'?own[w.id]!==undefined&&HB.indexOf(WP.indexOf(w))<0:w.cls===tab&&(w.price||own[w.id]!==undefined)));
-  if(!list.length){const d=document.createElement('div');d.className='row';d.textContent=tab==='lager'?'Das Lager ist leer. Gekaufte Waffen ohne Hotbar-Platz liegen hier.':'Keine Waffen.';wrap.appendChild(d)}
-  list.sort((a,b)=>(a.price||0)-(b.price||0));
-  for(const w of list){const ix=WP.indexOf(w),has=own[w.id]!==undefined,inHB=HB.indexOf(ix)>=0,d=document.createElement('div');d.className='row';
-   d.innerHTML='<img src="'+HBI[w.id]+'" style="width:46px;height:30px;image-rendering:pixelated;background:#555;margin-right:6px"><span style="flex:1;text-align:left"><b style="color:'+TIERS[w.tier||0].c+'">'+w.n+'</b> <small>('+TIERS[w.tier||0].n+')</small><br><small>'+st(w)+'</small></span>';
-   const b=document.createElement('button');
-   if(!has){b.textContent='$'+w.price;b.onclick=()=>{if(money<w.price){story('Nicht genug Geld!');return}money-=w.price;own[w.id]=Infinity;if(!hbPlace(ix))story('Hotbar voll – '+w.n+' liegt im Lager.',3);R()}}
-   else if(inHB){b.textContent='✔ Hotbar';b.disabled=true}
-   else{b.textContent='→ Slot '+(sel+1);b.onclick=()=>{const o=HB.indexOf(ix);if(o>=0)HB[o]=-1;HB[sel]=ix;hbSig='';R()}}
-   d.appendChild(b);wrap.appendChild(d)}};R()}
+function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL');$('shT').style.display='none';$('shM').style.display='none';
+ let tab='alle',selW=wi>0?wi:1,selS=1;const GR=['#7d828c,#3a3d44','#3a8be0,#173f7a','#b46cf5,#4b1f87','#ffb840,#8a4a0b'];
+ const mx={d:1,r:1,m:1};for(const w of WP){if(w.id==='fist'||w.cls==='thr')continue;mx.d=Math.max(mx.d,(w.dmg||0)*(w.pel||1));mx.r=Math.max(mx.r,1/(w.cd||1));mx.m=Math.max(mx.m,MAG[w.id]||0)}
+ const bar=(n,v,mxv,c)=>'<div style="display:flex;align-items:center;gap:6px;margin:3px 0;font-size:11px"><span style="width:62px;text-align:left;color:#cde">'+n+'</span><div style="flex:1;height:7px;background:#0007;border-radius:4px"><div style="width:'+Math.max(4,Math.min(100,v/mxv*100))+'%;height:100%;background:'+c+';border-radius:4px"></div></div></div>';
+ const R=()=>{let sc=0;try{const old=document.getElementById('lkG');sc=old?old.scrollTop:0}catch(e){}L.innerHTML='';
+  const root=document.createElement('div');root.style.cssText='width:min(980px,96vw);height:min(80vh,470px);display:flex;flex-direction:column;background:linear-gradient(160deg,#1b2a6b,#2a1458 60%,#14123a);border:2px solid #7fb4ff55;border-radius:10px;padding:8px;box-sizing:border-box;text-align:left';L.appendChild(root);
+  const top=document.createElement('div');top.style.cssText='display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap';
+  top.innerHTML='<b style="font-size:20px;letter-spacing:2px;color:#fff;text-shadow:0 2px 0 #0008;margin-right:6px">SPIND</b>';
+  const tabs=[['alle','Alle'],['lager','📦 Lager'],...WCL.map(c=>[c,WCB[c].n])];
+  const tw=document.createElement('div');tw.style.cssText='display:flex;gap:4px;overflow-x:auto;flex:1;padding-bottom:2px';
+  for(const [k,n] of tabs){const b=document.createElement('button');b.textContent=n;b.style.cssText='white-space:nowrap;font-size:12px;padding:5px 9px;border-radius:5px;border:0;cursor:pointer;color:#fff;background:'+(tab===k?'#3e8bff':'#ffffff22');b.onclick=()=>{tab=k;R()};tw.appendChild(b)}
+  top.appendChild(tw);const mo=document.createElement('b');mo.style.cssText='color:#9dff9d;font-size:15px;white-space:nowrap';mo.textContent='$ '+money;top.appendChild(mo);root.appendChild(top);
+  const body=document.createElement('div');body.style.cssText='flex:1;display:grid;grid-template-columns:86px 1fr 200px;gap:8px;min-height:0';root.appendChild(body);
+  // Loadout
+  const lo=document.createElement('div');lo.style.cssText='display:flex;flex-direction:column;gap:3px;overflow-y:auto;padding-right:2px';lo.innerHTML='<div style="font-size:10px;color:#9bb;text-align:center">AUSRÜSTUNG</div>';
+  for(let i=0;i<9;i++){const x=slotW(i),w=x>=0?WP[x]:null,d=document.createElement('div'),g=GR[w?w.tier||0:0].split(',');
+   d.style.cssText='position:relative;flex:0 0 auto;height:40px;border-radius:5px;cursor:pointer;border:2px solid '+(i===selS?'#ffe14a':'#ffffff22')+';background:'+(w?'linear-gradient(160deg,'+g[0]+','+g[1]+')':'#0005');
+   d.innerHTML=(w?'<img src="'+HBI[w.id]+'" style="position:absolute;left:12px;top:4px;width:54px;height:32px;image-rendering:pixelated">':'')+'<span style="position:absolute;left:3px;top:0;font:bold 10px monospace;color:#fff">'+(i+1)+'</span>';
+   d.onclick=()=>{if(i>0)selS=i;if(x>=0)selW=x;R()};lo.appendChild(d)}
+  body.appendChild(lo);
+  // Raster
+  const list=WP.filter(w=>w.id!=='fist'&&w.cls!=='thr'&&(tab==='alle'||(tab==='lager'?own[w.id]!==undefined&&HB.indexOf(WP.indexOf(w))<0:w.cls===tab)));
+  list.sort((a,b)=>((own[b.id]!==undefined)-(own[a.id]!==undefined))||(b.tier-a.tier)||((a.price||0)-(b.price||0)));
+  const gr=document.createElement('div');gr.id='lkG';gr.style.cssText='overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;align-content:start;padding:2px';
+  if(!list.length)gr.innerHTML='<div style="grid-column:1/-1;color:#cde;padding:20px;text-align:center">'+(tab==='lager'?'Das Lager ist leer. Gekaufte Waffen ohne Platz in der Ausrüstung landen hier.':'Keine Waffen.')+'</div>';
+  for(const w of list){const ix=WP.indexOf(w),has=own[w.id]!==undefined,eq=HB.indexOf(ix),g=GR[w.tier||0].split(','),d=document.createElement('div');
+   d.style.cssText='position:relative;height:92px;border-radius:6px;cursor:pointer;overflow:hidden;background:linear-gradient(160deg,'+g[0]+','+g[1]+');border:3px solid '+(ix===selW?'#fff':'transparent')+';box-sizing:border-box;'+(has?'':'filter:saturate(.55) brightness(.85)');
+   d.innerHTML='<img src="'+HBI[w.id]+'" style="position:absolute;left:50%;top:10px;width:76px;height:50px;margin-left:-38px;image-rendering:pixelated;filter:drop-shadow(0 3px 2px #0008)"><div style="position:absolute;left:0;right:0;bottom:0;background:#000a;color:#fff;font:bold 11px sans-serif;text-align:center;padding:3px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+w.n+'</div>'+
+    (eq>=0?'<span style="position:absolute;left:3px;top:2px;background:#ffe14a;color:#000;font:bold 10px monospace;padding:0 4px;border-radius:3px">'+(eq+1)+'</span>':'')+(has?'':'<span style="position:absolute;right:3px;top:2px;background:#1a8f2e;color:#fff;font:bold 10px sans-serif;padding:1px 5px;border-radius:8px">$'+w.price+'</span>');
+   d.onclick=()=>{selW=ix;R()};d.ondblclick=()=>act(ix);gr.appendChild(d)}
+  body.appendChild(gr);
+  // Detail
+  const w=WP[selW]||WP[1],ix=WP.indexOf(w),has=own[w.id]!==undefined,eq=HB.indexOf(ix),g=GR[w.tier||0].split(','),dp=document.createElement('div');
+  dp.style.cssText='border-radius:8px;padding:8px;overflow-y:auto;background:linear-gradient(170deg,'+g[0]+'44,#0008);border:2px solid '+g[0]+';display:flex;flex-direction:column';
+  const dm=(w.dmg||0)*(w.pel||1);
+  dp.innerHTML='<div style="height:84px;border-radius:6px;background:linear-gradient(160deg,'+g[0]+','+g[1]+');position:relative"><img src="'+HBI[w.id]+'" style="position:absolute;left:50%;top:8px;width:120px;height:78px;margin-left:-60px;image-rendering:pixelated;filter:drop-shadow(0 4px 3px #0009)"></div>'+
+   '<div style="font:bold 16px sans-serif;color:#fff;margin-top:6px">'+w.n+'</div><div style="font-size:11px;color:'+TIERS[w.tier||0].c+';margin-bottom:4px">'+TIERS[w.tier||0].n+' · '+(w.cls==='mel'?'Nahkampf':WCB[w.cls]?WCB[w.cls].n:'')+'</div>'+
+   (w.rpg?bar('Wirkung',3,3,'#ff7a3a')+bar('Feuerrate',1/w.cd,mx.r,'#7ad')+bar('Magazin',MAG[w.id]||1,mx.m,'#9d7'):bar('Schaden',dm,mx.d,'#ff6a5a')+bar('Feuerrate',1/w.cd,mx.r,'#7ad')+(MAG[w.id]?bar('Magazin',MAG[w.id],mx.m,'#9d7'):''))+
+   '<div style="font-size:10px;color:#bcd;margin:4px 0">'+(has?(eq>=0?'In Slot '+(eq+1)+' ausgerüstet':'Im Lager'):'Nicht im Besitz')+'</div>';
+  const ab=document.createElement('button');ab.style.cssText='margin-top:auto;padding:9px;border:0;border-radius:6px;font:bold 14px sans-serif;cursor:pointer;color:#fff;background:'+(!has?'#1a8f2e':eq>=0?'#b3402f':'#2f7be0');
+  ab.textContent=!has?'KAUFEN  $'+w.price:eq>=0?'INS LAGER':'AUSRÜSTEN → Slot '+(selS+1);ab.onclick=()=>act(ix);dp.appendChild(ab);body.appendChild(dp);
+  gr.scrollTop=sc};
+ const act=ix=>{const w=WP[ix],has=own[w.id]!==undefined,eq=HB.indexOf(ix);
+  if(!has){if(money<w.price){story('Nicht genug Geld!');return}money-=w.price;own[w.id]=Infinity;if(!hbPlace(ix))story('Ausrüstung voll – '+w.n+' liegt im Lager.',3);hbSig=''}
+  else if(eq>=0){if(eq===0)return;HB[eq]=-1;if(wi===ix){wi=0;holdW()}hbSig=''}
+  else{HB[selS]=ix;hbSig=''}R()};
+ R()}
+{const _cs=closeShop;closeShop=function(){try{$('shT').style.display='';$('shM').style.display=''}catch(e){}return _cs.apply(this,arguments)}}
+$('shC').onclick=()=>closeShop();
+{const _osL=openShop;openShop=function(l){if(!(l&&l.type==='gun')){try{$('shT').style.display='';$('shM').style.display=''}catch(e){}}return _osL.apply(this,arguments)}}
 // --- Schuesse: Schrot, Reichweite, Energie-Leuchtspur, Klassen-Sound ---
 let FIRING=false;const WCM={};const colMat=c=>WCM[c]||(WCM[c]=new T.MeshBasicMaterial({color:c}));
 {const _ps=pshot;pshot=function(x,y,z,dx,dy,dz,sp,dm){const w=curW();if(!FIRING||!onFoot||w.melee||w.rpg||w.cls==='thr')return _ps.apply(this,arguments);const n=w.pel||1,k=w.spd?w.spd/sp:1;
