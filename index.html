@@ -756,7 +756,7 @@ function foot(dt){const dd=pdead>0;
    const wat0=H(me.position.x,me.position.z)<WL,sp=mv*(mv>0?(K.shift||sprintB||(JOY.on&&JOY.over)?12:6.5):3.5)*(wat0?.45:1),nx=me.position.x+Math.sin(md)*sp*dt,nz=me.position.z+Math.cos(md)*sp*dt,bl=colAt(nx,nz,.5,me.position.y+.4),vb=!bl&&vehTop(nx,nz,.4)>me.position.y+.3;
    if(!bl&&!vb){me.position.x=nx;me.position.z=nz;stuckT=0}
    else if(vb&&mv<=0){stuckT=0}
-   else if(bl&&mv>0&&bl.top>me.position.y+.6&&!bl.soft){climbing=true;jOff+=5.5*dt;mvy=0;stuckT=0;if(me.position.y+.4+5.5*dt*2>=bl.top){me.position.x+=Math.sin(fh)*1.0;me.position.z+=Math.cos(fh)*1.0;jOff=Math.max(jOff,bl.top-H(me.position.x,me.position.z)+.05)}}
+   else if(bl&&mv>0&&bl.top>me.position.y+.6&&bl.top<=H(nx,nz)+3.6&&!bl.soft){climbing=true;jOff+=5.5*dt;mvy=0;stuckT=0;if(me.position.y+.4+5.5*dt*2>=bl.top){me.position.x+=Math.sin(fh)*1.0;me.position.z+=Math.cos(fh)*1.0;jOff=Math.max(jOff,bl.top-H(me.position.x,me.position.z)+.05)}}
    else if(vb&&mv>0){climbing=true;jOff+=5.5*dt;mvy=0;stuckT=0;const vt2=vehTop(nx,nz,.4);if(me.position.y+.3+5.5*dt*2>=vt2){me.position.x+=Math.sin(fh)*1.0;me.position.z+=Math.cos(fh)*1.0}}
    else if(mv!==0){stuckT+=dt;if(stuckT>3){stuckT=0;unstick()}}
    mph+=dt*Math.abs(sp)*1.6;anim(me,mph,climbing?1.2:Math.abs(mv)*(sp>8?1.1:.8),aimT>0||curW().id!=='fist');
@@ -856,7 +856,7 @@ function update(dt){tm+=dt;fcd-=dt;gcd-=dt;aimT-=dt;alarm-=dt;spawnT-=dt;crimeT+
  for(let i=fires.length-1;i>=0;i--){const f=fires[i];f.t-=dt;for(let k=0;k<3;k++)spawn(f.x+(rnd()-.5)*f.r*1.6,H(f.x,f.z)+.3,f.z+(rnd()-.5)*f.r*1.6,0,2+rnd()*3,0,rnd()<.5?0xff6a00:0xffd23a,.5,.5);
   peds.forEach(p=>{if(!p.userData.fly&&near(p,f.x,f.z,f.r)){p.userData.hp-=40*dt;if(p.userData.hp<=0)launch(p,0,0,6)}});foes.forEach(c=>{if(!c.userData.dead&&near(c,f.x,f.z,f.r)){c.userData.hp-=30*dt;if(c.userData.hp<=0)killFoe(c)}});
   const P=pp();if(Math.hypot(P.position.x-f.x,P.position.z-f.z)<f.r&&P.position.y<H(f.x,f.z)+3)hurt(10*dt);if(f.t<=0)fires.splice(i,1)}
- for(let i=bul.length-1;i>=0;i--){const b=bul[i],p=b.m.position;p.x+=b.vx*dt;p.y+=b.vy*dt;p.z+=b.vz*dt;b.l-=dt;const gh=H(p.x,p.z);const hbld=hitB(p.x,p.y,p.z);let hit=b.l<=0||p.y<gh+.05||!!hbld;if(hbld&&hbld.explosive){hbld.hp-=b.dm;if(hbld.hp<=0){hbld.dead=1;hbld.m.visible=false;CT.gas++;pend.push({t:.05,x:hbld.x,z:hbld.z,r:15,y:2})}}const lo=Math.abs(p.y-gh-1.3)<2.6;
+ for(let i=bul.length-1;i>=0;i--){const b=bul[i],p=b.m.position;{const ox=p.x,oy=p.y,oz=p.z,tx=b.vx*dt,ty=b.vy*dt,tz=b.vz*dt,n=Math.min(60,Math.max(1,Math.ceil(Math.hypot(tx,ty,tz)/.4)));let k=n;if(n>1)for(let q=1;q<=n;q++){if(hitB(ox+tx*q/n,oy+ty*q/n,oz+tz*q/n)){k=q;break}}p.x=ox+tx*k/n;p.y=oy+ty*k/n;p.z=oz+tz*k/n}b.l-=dt;const gh=H(p.x,p.z);const hbld=hitB(p.x,p.y,p.z);let hit=b.l<=0||p.y<gh+.05||!!hbld;if(hbld&&hbld.explosive){hbld.hp-=b.dm;if(hbld.hp<=0){hbld.dead=1;hbld.m.visible=false;CT.gas++;pend.push({t:.05,x:hbld.x,z:hbld.z,r:15,y:2})}}const lo=Math.abs(p.y-gh-1.3)<2.6;
   if(!hit&&lo)for(const q of peds){const u=q.userData;if(!u.fly&&!u.lie&&near(q,p.x,p.z,1.1)){u.hp-=b.dm;bloodAt(p.x,p.y,p.z,5,.5);if(u.hp<=0){launch(q,b.vx*.05,b.vz*.05,5)}crime(8);hit=true;break}}
   if(!hit&&lo)for(const q of animals){const u=q.userData;if(!u.dead&&near(q,p.x,p.z,u.big?2.2:1.3)&&Math.abs(p.y-q.position.y-(u.big?1.8:.8))<(u.big?2.4:1.8)){u.hp-=b.dm;bloodAt(p.x,p.y,p.z,5,.5);hit=true;if(u.hp<=0)killAnimal(q);else if(u.flee&&!u.aggr&&u.farm===undefined){}break}}
   if(!hit&&lo)for(const n of traf){const u=n.userData;if(near(n,p.x,p.z,2.3)){u.hp-=b.dm*.3;spawn(p.x,p.y,p.z,0,3,0,0xffaa33,.3,.3);crime(4);hit=true;{const fx=Math.sin(n.rotation.y),fz=Math.cos(n.rotation.y),vv=Math.hypot(b.vx,b.vz)||1;if(u.driver&&p.y>n.position.y+.9&&(b.vx*fx+b.vz*fz)/vv<-.55)killDriver(n)}if(u.hp<=0)killNpcCar(n);break}}
@@ -871,7 +871,7 @@ function update(dt){tm+=dt;fcd-=dt;gcd-=dt;aimT-=dt;alarm-=dt;spawnT-=dt;crimeT+
   if(!hit&&ejet&&near(ejet,p.x,p.z,7)&&Math.abs(p.y-ejet.position.y)<7){ejet.userData.hp-=b.dm;hit=true;if(ejet.userData.hp<=0){const e=ejet;ejet=null;scene.remove(e);jetT=60;chaos+=8;boom(e.position.x,e.position.z,10,true,e.position.y)}}
   if(!hit)for(const q of airs.slice()){if(Math.hypot(q.position.x-p.x,q.position.z-p.z)<q.userData.r&&Math.abs(q.position.y-p.y)<q.userData.r*.6){q.userData.hp-=b.dm;spawn(p.x,p.y,p.z,0,2,0,0xffaa33,.5,.4);hit=true;crime(2);if(q.userData.hp<=0)killAir(q);break}}
   if(hit){spawn(p.x,p.y,p.z,0,2,0,0xcccccc,.25,.25);scene.remove(b.m);bul.splice(i,1)}}
- for(let i=ebul.length-1;i>=0;i--){const b=ebul[i],p=b.m.position;p.x+=b.vx*dt;p.y+=b.vy*dt;p.z+=b.vz*dt;b.l-=dt;const t=tp();let hit=b.l<=0||p.y<H(p.x,p.z)||!!hitB(p.x,p.y,p.z);
+ for(let i=ebul.length-1;i>=0;i--){const b=ebul[i],p=b.m.position;{const ox=p.x,oy=p.y,oz=p.z,tx=b.vx*dt,ty=b.vy*dt,tz=b.vz*dt,n=Math.min(60,Math.max(1,Math.ceil(Math.hypot(tx,ty,tz)/.4)));let k=n;if(n>1)for(let q=1;q<=n;q++){if(hitB(ox+tx*q/n,oy+ty*q/n,oz+tz*q/n)){k=q;break}}p.x=ox+tx*k/n;p.y=oy+ty*k/n;p.z=oz+tz*k/n}b.l-=dt;const t=tp();let hit=b.l<=0||p.y<H(p.x,p.z)||!!hitB(p.x,p.y,p.z);
   if(!hit&&pdead<=0&&Math.hypot(p.x-t.x,p.y-t.y,p.z-t.z)<(onFoot?1.2:2.6)){hurt(b.dm);hit=true}if(hit){scene.remove(b.m);ebul.splice(i,1)}}
  // Passanten
  const P=pp();
