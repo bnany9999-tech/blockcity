@@ -1941,7 +1941,7 @@ function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL'
    d.onclick=()=>{if(i>0)selS=i;if(x>=0)selW=x;R()};lo.appendChild(d)}
   body.appendChild(lo);
   // Raster
-  const list=WP.filter(w=>w.id!=='fist'&&(tab==='alle'||(tab==='lager'?own[w.id]!==undefined&&HB.indexOf(WP.indexOf(w))<0:w.cls===tab)));
+  const list=WP.filter(w=>w.id!=='fist'&&!(w.lbv&&own[w.id]===undefined)&&(tab==='alle'||(tab==='lager'?own[w.id]!==undefined&&HB.indexOf(WP.indexOf(w))<0:w.cls===tab)));
   list.sort((a,b)=>(rr(a)-rr(b))||((a.price||0)-(b.price||0)));
   const gr=document.createElement('div');gr.id='lkG';gr.style.cssText='overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));grid-auto-rows:92px;gap:6px;align-content:start;padding:2px;min-height:0';
   if(!list.length)gr.innerHTML='<div style="grid-column:1/-1;color:#cde;padding:20px;text-align:center">'+(tab==='lager'?'Das Lager ist leer. Gekaufte Waffen ohne Platz in der Ausrüstung landen hier.':'Keine Waffen.')+'</div>';
@@ -1957,7 +1957,7 @@ function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL'
   dp.style.cssText='border-radius:8px;padding:8px;min-height:0;overflow:hidden;background:linear-gradient(170deg,'+g[0]+'44,#0008);border:2px solid '+g[0]+';display:flex;flex-direction:column';
   const dm=(w.dmg||0)*(w.pel||1);
   dp.innerHTML='<div style="flex:1 1 0;min-height:90px;max-height:170px;border-radius:6px;background:linear-gradient(160deg,'+g[0]+','+g[1]+');position:relative"><img class="sp3" data-k="w:'+w.id+'" src="'+HBI[w.id]+'" style="position:absolute;left:5%;top:6%;width:90%;height:88%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 4px 3px #0009)"></div>'+
-   '<div style="font:bold 16px sans-serif;color:#fff;margin-top:6px">'+w.n+'</div><div style="font-size:11px;color:'+RAR[rr(w)].c+';margin-bottom:4px">'+RAR[rr(w)].n+' · '+(w.cls==='mel'?'Nahkampf':WCB[w.cls]?WCB[w.cls].n:'')+'</div>'+insp(w.n)+
+   '<div style="font:bold 16px sans-serif;color:#fff;margin-top:6px">'+w.n+'</div><div style="font-size:11px;color:'+RAR[rr(w)].c+';margin-bottom:4px">'+RAR[rr(w)].n+' · '+(w.cls==='mel'?'Nahkampf':WCB[w.cls]?WCB[w.cls].n:'')+'</div>'+insp(w.n)+(w.lbv?lbDesc(w):'')+
    (w.rpg?bar('Wirkung',3,3,'#ff7a3a')+bar('Feuerrate',1/w.cd,mx.r,'#7ad')+bar('Magazin',MAG[w.id]||1,mx.m,'#9d7'):bar('Schaden',dm,mx.d,'#ff6a5a')+bar('Feuerrate',1/w.cd,mx.r,'#7ad')+(MAG[w.id]?bar('Magazin',MAG[w.id],mx.m,'#9d7'):''))+
    '<div style="font-size:10px;color:#bcd;margin:4px 0">'+(has?(eq>=0?'In Slot '+(eq+1)+' ausgerüstet':'Im Lager'):'Nicht im Besitz')+'</div>';
   const ab=document.createElement('button');ab.style.cssText='margin-top:6px;padding:9px;border:0;border-radius:6px;font:bold 14px sans-serif;cursor:pointer;color:#fff;background:'+(!has?'#1a8f2e':eq>=0?'#b3402f':'#2f7be0');
@@ -2370,7 +2370,7 @@ const LBX=[
  {id:'diam',n:'Diamantkiste',p:7000,c:'#4fe0ff',e:'💎',o:[0,10,40,38,12]},
  {id:'legi',n:'Legendäre Kiste',p:20000,c:'#ff6bd6',e:'👑',o:[0,0,45,40,15]}];
 let LBO=null,LBBUSY=false;
-function lbPool(){const P=[[],[],[],[],[]];for(const w of WP){if(w.id==='fist')continue;let r=0;try{r=rr(w)}catch(e){}P[Math.max(0,Math.min(4,r))].push(w)}return P}
+function lbPool(){const P=[[],[],[],[],[]];for(const w of WP){if(w.id==='fist'||w.lbv)continue;let r=0;try{r=rr(w)}catch(e){}P[Math.max(0,Math.min(4,r))].push(w)}return P}
 function lbPick(box,P){const o=box.o;let tot=0;for(let i=0;i<5;i++)if(P[i].length)tot+=o[i];let r=Math.random()*tot;for(let i=0;i<5;i++){if(!P[i].length||!o[i])continue;r-=o[i];if(r<=0){const L=P[i];return L[Math.floor(Math.random()*L.length)]}}
  for(let i=4;i>=0;i--)if(P[i].length)return P[i][0];return WP[1]}
 function lbBtn(){const b=document.createElement('button');b.textContent='🎁 KISTEN';b.style.cssText='white-space:nowrap;font-size:12px;padding:5px 10px;border-radius:5px;border:0;cursor:pointer;color:#000;font-weight:bold;background:linear-gradient(90deg,#ffd34a,#ff9a2e)';b.onclick=()=>lbOpen();return b}
@@ -2382,12 +2382,12 @@ function lbOpen(){lbClose();const P=lbPool();const ov=document.createElement('di
   if(res)ov.appendChild(res);
   const gr=document.createElement('div');gr.style.cssText='display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:min(1000px,98vw)';
   for(const bx of LBX){const d=document.createElement('div');d.style.cssText='width:170px;border-radius:10px;padding:10px;background:linear-gradient(170deg,'+bx.c+'44,#0009);border:2px solid '+bx.c+';text-align:center';
-   let od='';for(let i=0;i<5;i++){if(!bx.o[i])continue;const tot=bx.o.reduce((a,b)=>a+b,0);od+='<div style="display:flex;justify-content:space-between;color:'+RAR[i].c+'"><span>'+RAR[i].n+'</span><span>'+(Math.round(bx.o[i]/tot*1000)/10)+' %</span></div>'}
+   let od='';for(let i=0;i<5;i++){if(!bx.o[i])continue;const tot=bx.o.reduce((a,b)=>a+b,0);od+='<div style="display:flex;justify-content:space-between;color:'+RAR[i].c+'"><span>'+RAR[i].n+'</span><span>'+(Math.round(bx.o[i]/tot*1000)/10)+' %</span></div>'}if(bx.o[4]){const k=bx.id==='legi'?2:bx.id==='diam'?1.5:1;od+='<div style="margin-top:3px;font-size:10px;color:#ffb0c0">Legendäre können mutieren:<br>Mythisch '+(12*k)+' % · Exotisch '+(2.5*k)+' %</div>'}
    d.innerHTML='<div style="font-size:46px">'+bx.e+'</div><b style="font-size:15px">'+bx.n+'</b><div style="font-size:11px;margin:6px 0;text-align:left">'+od+'</div>';
    const b=document.createElement('button');b.textContent='ÖFFNEN  $'+bx.p;b.style.cssText='width:100%;padding:8px;border:0;border-radius:6px;font:bold 13px sans-serif;cursor:pointer;color:#fff;background:'+(money>=bx.p?'#1a8f2e':'#6a3a3a');b.onclick=()=>roll(bx);d.appendChild(b);gr.appendChild(d)}
   ov.appendChild(gr)};
  const card=(w,big)=>{const g=GRR[Math.max(0,Math.min(4,rr(w)))].split(',');const c=document.createElement('div');c.style.cssText='flex:0 0 110px;width:110px;height:'+(big?130:100)+'px;margin-right:6px;border-radius:6px;position:relative;overflow:hidden;box-sizing:border-box;background:linear-gradient(160deg,'+g[0]+','+g[1]+');border-bottom:4px solid '+RAR[rr(w)].c;c.innerHTML='<img src="'+HBI[w.id]+'" style="position:absolute;left:6%;top:6%;width:88%;height:62%;object-fit:contain;image-rendering:pixelated"><div style="position:absolute;left:0;right:0;bottom:0;background:#000a;font:bold 10px sans-serif;text-align:center;padding:3px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+w.n+'</div>';return c};
- const roll=bx=>{if(LBBUSY)return;if(money<bx.p){story('Nicht genug Geld!');return}money-=bx.p;LBBUSY=true;const win=lbPick(bx,P);
+ const roll=bx=>{if(LBBUSY)return;if(money<bx.p){story('Nicht genug Geld!');return}money-=bx.p;LBBUSY=true;const win=lbMut(bx,lbPick(bx,P));
   ov.innerHTML='';const t=document.createElement('b');t.style.cssText='font-size:20px;margin:6px';t.textContent=bx.e+' '+bx.n+' wird geöffnet …';ov.appendChild(t);
   const vp=document.createElement('div');vp.style.cssText='position:relative;width:min(1000px,98vw);height:110px;overflow:hidden;border-radius:8px;background:#000a;border:2px solid '+bx.c+';margin-top:30px';const strip=document.createElement('div');strip.style.cssText='display:flex;align-items:center;height:100%;padding-left:0;will-change:transform';vp.appendChild(strip);
   const mk=document.createElement('div');mk.style.cssText='position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1px;background:#ffe14a;box-shadow:0 0 8px #ffe14a;z-index:2';vp.appendChild(mk);ov.appendChild(vp);
@@ -3184,6 +3184,21 @@ function weatherUpdate(dt){if(!running)return;const P=pp(),px=P.position.x,pz=P.
 function ang_car(){return ang}
 function sky_follow(){const F=pp();sea.position.set(cam.position.x,WL,cam.position.z);sun.position.copy(F.position).addScaledVector(sunDir,150);sun.target.position.copy(F.position);sun.target.updateMatrixWorld()}
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();setQ()});
+// ===== V157: Mythische & Exotische Mutationen (nur aus Kisten) – entstehen automatisch zu JEDER legendaeren Waffe =====
+RAR.push({n:'Mythisch',c:'#ff4d78'},{n:'Exotisch',c:'#3dffe0'});GRR.push('#ff4d78,#5a0c28','#3dffe0,#0b4a58');
+function lbDesc(w){const m=w.lbv===5;return '<div style="font-size:11px;margin:4px 0;padding:4px 6px;border-radius:5px;background:#0007;color:'+RAR[w.lbv].c+'">'+(m?'Mythisch: +45 % Schaden, +15 % Feuerrate, Lebensraub +1,5 LP, 20 % Blitzkette (1 Ziel)':'Exotisch: +110 % Schaden, +35 % Feuerrate, Lebensraub +3 LP, 40 % Blitzkette (3 Ziele)')+'<br><i>Nur aus Kisten, nicht kaufbar.</i></div>'}
+function lbMakeVariants(){try{rr(WP[1])}catch(e){}
+ const bases=WP.filter(w=>!w.lbv&&w.id!=='fist'&&w.cls!=='thr'&&w.rar===4);
+ for(const b of bases){for(const lv of[5,6]){const id=b.id+(lv===5?'m':'x');if(WIX[id])continue;const m=lv===5;
+  const w=Object.assign({},b,{id,n:b.n+(m?' (Mythisch)':' (Exotisch)'),lbv:lv,rar:lv,price:0,mc:m?'#ff3b6b':'#38ffe0',base:b.id});
+  if(b.dmg)w.dmg=Math.round(b.dmg*(m?1.45:2.1));if(b.cd)w.cd=Math.max(.04,+(b.cd*(m?.85:.65)).toFixed(3));
+  WP.push(w);WIX[id]=w;WC[id]=WC[b.id];if(MAG[b.id]!==undefined)MAG[id]=MAG[b.id];if(MAGT[b.id]!==undefined)MAGT[id]=MAGT[b.id];if(WPART2[b.id])WPART2[id]=WPART2[b.id];
+  try{if(INSP[b.n])INSP[w.n]=INSP[b.n]}catch(e){}
+  try{HBI[id]=wIcon(w)}catch(e){HBI[id]=HBI[b.id]}}}}
+lbMakeVariants();
+function lbMut(bx,w){if(!w||w.lbv||w.rar!==4)return w;const k=bx.id==='legi'?2:bx.id==='diam'?1.5:1;const r=Math.random();const x=WIX[w.id+'x'],m=WIX[w.id+'m'];if(x&&r<.025*k)return x;if(m&&r<.025*k+.12*k)return m;return w}
+{const _f2=fire;let lt=0;fire=function(){const w=curW(),n0=bul.length;const r=_f2.apply(this,arguments);try{if(w&&w.lbv&&onFoot){const t=performance.now();if(t-lt>=Math.max(100,(w.cd||.3)*800)&&(w.melee||bul.length>n0)){lt=t;lbFx(w)}}}catch(e){}return r}}
+function lbFx(w){const m=w.lbv===5;hp=Math.min(100,hp+(m?1.5:3));if(Math.random()<(m?.2:.4)){const P0=pp().position;const L=[];for(const f of foes){if(f.userData.dead)continue;const d=Math.hypot(f.position.x-P0.x,f.position.z-P0.z);if(d<30)L.push([d,f])}L.sort((a,b)=>a[0]-b[0]);for(const [,f] of L.slice(0,m?1:3)){f.userData.hp-=(w.dmg||20)*(m?.8:1);for(let k=0;k<8;k++)spawn(f.position.x,f.position.y+2+rnd()*2,f.position.z,(rnd()-.5)*5,rnd()*3,(rnd()-.5)*5,m?0xff4d78:0x3dffe0,.3,.4);if(f.userData.hp<=0)killFoe(f)}}}
 requestAnimationFrame(frame);
 })();
 </script></body></html>
