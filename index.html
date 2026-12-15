@@ -2093,7 +2093,7 @@ function garageUI(l){paused=true;$('shop').style.display='flex';$('shT').style.d
  const R=()=>{let sc=0;try{const old=document.getElementById('lkG');sc=old?old.scrollTop:0}catch(e){}L.innerHTML='';
   const root=document.createElement('div');root.style.cssText='width:min(1100px,99vw);height:calc(100vh - 10px);display:flex;flex-direction:column;background:linear-gradient(160deg,#1b2a6b,#2a1458 60%,#14123a);border:2px solid #7fb4ff55;border-radius:10px;padding:8px;box-sizing:border-box;text-align:left';L.appendChild(root);
   const top=document.createElement('div');top.style.cssText='display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap';top.innerHTML='<b style="font-size:20px;letter-spacing:2px;color:#fff;text-shadow:0 2px 0 #0008;margin-right:6px">GARAGE</b>';
-  const tabs=[['alle','Alle'],...VCL.filter(c=>c!=='Flugzeug'||mafia).map(c=>[c,c])];
+  const tabs=[['alle','Alle'],...VCL.map(c=>[c,c])];
   const tw=document.createElement('div');tw.style.cssText='display:flex;gap:4px;flex-wrap:wrap;flex:1;padding-bottom:2px';
   for(const [k,n] of tabs){const b=document.createElement('button');b.textContent=n;b.style.cssText='white-space:nowrap;font-size:12px;padding:5px 9px;border-radius:5px;border:0;cursor:pointer;color:#fff;background:'+(tab===k?'#3e8bff':'#ffffff22');b.onclick=()=>{tab=k;R()};tw.appendChild(b)}
   top.appendChild(tw);const mo=document.createElement('b');mo.style.cssText='color:#9dff9d;font-size:15px;white-space:nowrap';mo.textContent='$ '+money;top.appendChild(mo);const xb=document.createElement('button');xb.textContent='✕';xb.style.cssText='font-size:16px;padding:3px 10px;border:0;border-radius:5px;background:#d02a2a;color:#fff;cursor:pointer';xb.onclick=()=>closeShop();top.appendChild(xb);root.appendChild(top);
@@ -2121,7 +2121,7 @@ function garageUI(l){paused=true;$('shop').style.display='flex';$('shT').style.d
   else bt('🚗 AUSFAHREN','#2f7be0',()=>go(id))
   body.appendChild(dp);gr.scrollTop=sc};
  const buy=id=>{const k=KD[id];if(money<k.price){story('Nicht genug Geld!');return}money-=k.price;ownV[id]=vcol[id]!==undefined?vcol[id]:PAL[0];R()};
- const go=id=>{const k=KD[id];if(ownV[id]===undefined){buy(id);return}const v=mkKind(id,vcolOf(id));Object.assign(v.userData,{id,color:vcolOf(id)});v.position.set(l.sx,0,l.sz);v.rotation.y=l.sa;closeShop();take(v,'park')};
+ const go=id=>{const k=KD[id];if(ownV[id]===undefined){buy(id);return}const v=mkKind(id,vcolOf(id));Object.assign(v.userData,{id,color:vcolOf(id)});v.position.set(l.sx,0,l.sz);v.rotation.y=l.sa;if(k.t==='a'){try{const ap=airSpot();if(ap){v.position.set(ap.x,0,ap.z);v.rotation.y=ap.a;story('Dein Flugzeug steht auf dem nächsten Flughafen.')}}catch(e){}}closeShop();take(v,'park')};
  R()}
 
 // ===== Waffen-Mods (Visier, Muendung, Magazin, Griff) – sichtbar am Modell =====
@@ -2362,6 +2362,36 @@ let RARD=false;
 function rarInit(){RARD=true;const grp={};const add=(o,key)=>{(grp[key]=grp[key]||[]).push(o)};for(const w of WP)if(w.id!=='fist')add(w,'w'+w.cls);for(const id in KD){const k=KD[id];add(k,'v'+(k.gc||''))}
  for(const key in grp){const L=grp[key];for(const o of L){const t=o.tier||0;o.rar=t>0?t+1:0}const g0=L.filter(o=>(o.tier||0)===0&&(o.price||0)>0).sort((a,b)=>(a.price||0)-(b.price||0));const from=Math.floor(g0.length*.55);for(let i=from;i<g0.length;i++)g0[i].rar=1}}
 function rr(o){if(!RARD)try{rarInit()}catch(e){RARD=true}return o.rar!==undefined?o.rar:(o.tier||0)}
+// ===== V144: mehr Flugzeuge + Spawn auf dem Flughafen =====
+const PLS='pl1|Sperling Ultraleicht|0|prop|42|18|1.3|9|6|9000|f2d230|ffffff|0|1|0,pl2|Cirrus Trainer|0|prop|52|20|1.2|10|7|14000|f4f4f4|d33a3a|0|1|0,pl3|Buschpilot|1|prop|50|16|1.1|11|7.5|22000|3a7d44|f2f2f2|0|1|0,pl4|Doppeldecker Rotbaron|1|bi|48|19|1.3|9|7|26000|c4261f|1d1d1d|0|1|0,pl5|Segler Albatros|0|glider|40|15|.9|16|7|12000|f4f4f4|3a8bd0|0|0|0,pl6|Kunstflug-Racer|2|prop|72|26|1.6|8|6.5|45000|ffd21f|1d1d1d|0|1|0,pl7|Postflieger Express|1|prop|54|20|1|12|8|30000|e8402a|f2f2f2|2|1|0,pl8|Business-Jet Orion|2|biz|86|30|.9|11|11|90000|f4f6fa|2a5bd7|2|0|0,pl9|Cargolifter|2|heavy|68|34|.5|22|24|120000|7b8a99|f2f2f2|4|0|0,pl10|Löschflugzeug Wasserfalke|2|heavy|60|28|.55|20|17|80000|e8c030|c4261f|2|1|0,pl11|Düsenjäger Sabre|2|fighter|96|32|1.1|7|9|150000|b8c0c8|1d1d1d|1|0|1,pl12|Tarnkappen-Jäger Phantom|3|fighter|120|34|1.2|7.5|10|260000|2a2d33|10141a|2|0|1,pl13|Pylon-Racer Blitz|3|racer|105|28|1.7|6|7|180000|2a5bd7|ffd21f|1|0|0,pl14|Passagier-Jet Kometa|1|heavy|74|34|.55|16|20|70000|f4f4f4|3a8bd0|2|0|0';
+for(const s of PLS.split(',')){const p=s.split('|');KD[p[0]]={n:p[1],cls:'Flugzeug',gc:'Flugzeug',price:+p[9],tier:+p[2],t:'a',pl:p[3],max:+p[4],lift:+p[5],acc:0,turn:+p[6],pr:p[3]==='fighter'||p[3]==='racer'?1.3:1.0,rw:3,span:+p[7],len:+p[8],c:parseInt(p[10],16),c2:parseInt(p[11],16),en:+p[12],prp:+p[13],gun:+p[14],nv:1,soft:0}}
+function planeX(k,c){const g=new T.Group(),add=adder(g),bd=M(c),ac=M(k.c2),dk=M(0x24292d),ty=k.pl,L=k.len,S=k.span;
+ const fw=ty==='heavy'?2.4:ty==='glider'?.7:(ty==='fighter'||ty==='racer')?1.2:(ty==='biz'?1.6:1.3);const y0=1.5;
+ add(box,bd,0,y0,0,fw,fw*.95,L);
+ add(box,bd,0,y0+fw*.8,-L/2+.7,.14,fw*1.5,L*.18);add(box,ac,0,y0+.1,-L/2+.6,S*.34,.1,L*.12);
+ add(box,glassM,0,y0+fw*.55,L*.18,fw*.8,fw*.45,L*.22);
+ if(ty==='prop'||ty==='bush'){add(box,ac,0,y0-.3,L*.05,S,.14,L*.2);add(box,ac,0,y0,L/2-.2,fw*.95,fw*.85,.7)}
+ if(ty==='bi'){add(box,ac,0,y0-.3,L*.05,S,.12,L*.2);add(box,ac,0,y0+1.6,L*.05,S,.12,L*.2);for(const s of[-1,1])add(box,dk,s*S*.3,y0+.65,L*.05,.1,1.8,.1);add(box,ac,0,y0,L/2-.2,fw*.95,fw*.85,.6)}
+ if(ty==='glider'){add(box,ac,0,y0+.35,0,S,.1,1.3);add(box,bd,0,y0+.1,-L*.62,.35,.4,L*.4)}
+ if(ty==='biz'){for(const s of[-1,1]){const w=add(box,ac,s*S*.28,y0-.3,0,S*.5,.12,L*.18);w.rotation.y=-s*.4;add(box,dk,s*fw*.9,y0+.4,-L*.3,.7,.7,2.2)}}
+ if(ty==='heavy'){for(const s of[-1,1]){const w=add(box,ac,s*S*.3,y0+.7,.4,S*.6,.2,L*.2);w.rotation.y=-s*.18}
+  const n=k.en||2,xs=n===4?[-S*.18,-S*.4,S*.18,S*.4]:[-S*.3,S*.3];for(const x of xs){add(box,dk,x,y0-.2,1.2,1.1,1.1,2.4);if(k.prp)add(box,dk,x,y0-.2,2.5,.15,1.9,.1)}}
+ if(ty==='fighter'||ty==='racer'){for(const s of[-1,1]){const w=add(box,bd,s*S*.35,y0-.2,-L*.05,S*.62,.14,L*.3);w.rotation.y=-s*.5;const f=add(box,bd,s*fw*.55,y0+1.1,-L/2+.8,.12,1.3,L*.16);f.rotation.z=-s*.3}add(box,dk,0,y0,-L/2-.1,fw*.8,fw*.7,.5);add(box,bd,0,y0-.1,L/2-.2,.7,.6,L*.22)}
+ if(ty==='prop'&&k.en===2){for(const s of[-1,1])add(box,dk,s*S*.25,y0-.1,.6,.9,.9,1.8)}
+ if(ty==='prop'||ty==='bi'||(ty==='heavy'&&0)){add(box,dk,0,y0,L/2+.45,.18,fw*1.8,.1);add(box,dk,0,y0,L/2+.45,fw*1.8,.18,.1)}
+ for(const s of[-1,1])add(box,tireM,s*fw*.9,.35,L*.12,.3,.7,.7);add(box,tireM,0,.3,-L/2+.5,.25,.5,.5);
+ g.userData={wheels:[]};return g}
+{const _mp=mkKind;mkKind=function(id,c){const k=KD[id];if(k&&k.pl)return planeX(k,k.c);return _mp.apply(this,arguments)}}
+{const _vi=vIcon;vIcon=function(id,col){const k=KD[id];if(!k||!k.pl)return _vi.apply(this,arguments);const cv=document.createElement('canvas');cv.width=120;cv.height=64;const x=cv.getContext('2d');if(!x)return '';const c=hexc(k.c),c2=hexc(k.c2);
+ const L=k.pl==='glider'?96:78,x0=60-L/2;x.fillStyle=c;x.beginPath();x.moveTo(x0,34);x.lineTo(x0+L-8,30);x.quadraticCurveTo(x0+L+4,34,x0+L-8,38);x.lineTo(x0,38);x.fill();
+ x.fillStyle=c2;x.beginPath();x.moveTo(x0+4,34);x.lineTo(x0-2,20);x.lineTo(x0+10,22);x.lineTo(x0+14,34);x.fill();
+ x.fillStyle=c2;x.beginPath();x.moveTo(52,34);x.lineTo(70,34);x.lineTo(44,44);x.lineTo(40,42);x.fill();
+ if(k.pl==='bi'){x.fillRect(46,26,26,3)}
+ x.fillStyle='#9fd0ff';x.fillRect(x0+L-26,30,10,5);
+ if(k.prp||k.pl==='prop'||k.pl==='bi'){x.fillStyle='#222';x.fillRect(x0+L+2,26,2,16)}
+ x.fillStyle='#161616';x.beginPath();x.arc(x0+L-24,46,3,0,6.3);x.fill();x.beginPath();x.arc(x0+10,44,2,0,6.3);x.fill();return cv.toDataURL()}}
+Object.assign(INSP,{'Doppeldecker Rotbaron':'Der Rote Baron','Tarnkappen-Jäger Phantom':'Top Gun / Tarnkappenbomber','Löschflugzeug Wasserfalke':'Canadair-Löschflugzeuge','Pylon-Racer Blitz':'Red Bull Air Race','Segler Albatros':'Segelflug-Klassiker','Düsenjäger Sabre':'Korea-Krieg-Jäger (F-86)'});
+function airSpot(){const P=pp(),i0=Math.floor(P.position.x/CELL),j0=Math.floor(P.position.z/CELL);let b=null,bd=1e18;for(let di=-20;di<=20;di++)for(let dj=-20;dj<=20;dj++){const i=i0+di,j=j0+dj;if(airCell(i,j)){const cx=(i+.5)*CELL,cz=(j+.5)*CELL,d=(cx-P.position.x)**2+(cz-P.position.z)**2;if(d<bd){bd=d;b={x:cx-135,z:cz+110,a:Math.PI/2}}}}return b}
 // ===== V136: 3D-Vorschau (langsam drehend) im Detailfeld von Spind/Garage/Mod-Menue =====
 const SP3={ren:null,sc:null,cam:null,piv:null,box:null,img:null,key:'',raf:0,ok:true,t:0};
 function sp3Init(){if(SP3.ren)return true;const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));r.domElement.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;display:block';
