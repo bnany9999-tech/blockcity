@@ -1794,6 +1794,8 @@ function tapVeh(cx,cy){if(!running||paused||!onFoot||pdead>0||railRide||PS.u)ret
  if(d>12){story('Zu weit weg – lauf näher ans Auto.',2);return}
  if(d>3.5){const a0=Math.atan2(me.position.x-best.x,me.position.z-best.z);let ok=false;for(const da of [0,.8,-.8,1.6,-1.6,2.4,-2.4,3.14]){const x=best.x+Math.sin(a0+da)*2.4,z=best.z+Math.cos(a0+da)*2.4;if(!colAt(x,z,.5)&&H(x,z)>WL){me.position.x=x;me.position.z=z;me.position.y=H(x,z);ok=true;break}}if(!ok&&d>4.5){story('Kein Platz zum Einsteigen.',2);return}}
  toggleCar()}
+// Aussteigen-Knopf nur zeigen, wenn man wirklich aussteigen kann (Handy)
+{let _be=null;const _w11=weatherUpdate;weatherUpdate=function(dt){const r=_w11.apply(this,arguments);try{const el=$('be');if(el){const show=!(JOY.en&&coarse)||!onFoot||!!PS.u||!!railRide;if(show!==_be){_be=show;el.style.display=show?'':'none'}}}catch(er){}return r}}
 // Hooks fuer Schuesse und Explosionen
 {const _fo=fire;fire=function(){const f0=fcd;const r=_fo.apply(this,arguments);try{if(OL.tp&&OL.on&&(fcd>f0+.001||(f0<=0&&fcd>0))){const P=pp();OL.sh={n:++OL.nf,w:onFoot?String(curW().id):(vk.tank?'tank':vk.t==='a'?'air':'pistol'),x:r20(P.position.x),y:r20(P.position.y),z:r20(P.position.z),r:Math.round((onFoot?fh:ang)*100)/100};(OL.shl=OL.shl||[]).push(Object.assign({t:performance.now()},OL.sh));if(OL.shl.length>8)OL.shl.shift()}}catch(e){}return r}}
 {const _bo=boom;boom=function(x,z,r){try{if(OL.tp&&OL.on){OL.bm={n:++OL.nb,x:r20(x),z:r20(z),r:Math.round((r||8)*10)/10};(OL.bml=OL.bml||[]).push(Object.assign({t:performance.now()},OL.bm));if(OL.bml.length>8)OL.bml.shift()}}catch(e){}return _bo.apply(this,arguments)}}
