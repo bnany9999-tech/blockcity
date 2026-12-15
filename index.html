@@ -2401,6 +2401,10 @@ function npcPick(){if(!NPL){NPL=[];for(const id in KD){const k=KD[id];if(k.nv&&!
 function stolenUnlock(){if(onFoot||!curId||!STOLEN[curId]||ownV[curId]!==undefined)return;const k=KD[curId];ownV[curId]=(typeof curCol==='number'?curCol:vcolOf(curId));story('🔓 '+k.n+' freigeschaltet! Du hast das Auto zur Garage gebracht.',5)}
 let _stT=0;
 {const _wb=weatherUpdate;weatherUpdate=function(dt){const r=_wb.apply(this,arguments);try{if(!running||paused||onFoot||!curId||!STOLEN[curId]||ownV[curId]!==undefined)return r;_stT-=DTR;if(_stT>0)return r;_stT=.5;const P=car.position,i0=Math.floor(P.x/CELL),j0=Math.floor(P.z/CELL);for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){if(!isCity(i0+di,j0+dj))continue;for(const l of cityLM(i0+di,j0+dj))if(l.t==='garage'&&Math.hypot(l.x-P.x,l.z-P.z)<16){stolenUnlock();return r}}}catch(e){}return r}}
+// ===== V146: sichtbarer Schwung beim Nahkampf =====
+let SWG=0;
+{const _fm=fire;fire=function(){const w=curW(),f0=fcd;const r=_fm.apply(this,arguments);try{if(w&&w.melee&&w.id!=='fist'&&onFoot&&(fcd>f0+.001||(f0<=0&&fcd>0)))SWG=.28}catch(e){}return r}}
+{const _ww=weatherUpdate;weatherUpdate=function(dt){const r=_ww.apply(this,arguments);try{if(handM&&onFoot){if(SWG>0){SWG-=DTR;const t=1-Math.max(0,SWG)/.28;handM.rotation.x=-1.1+t*3.2;handM.position.z=.14+Math.sin(t*3.14)*.4;handM.userData.sw=1}else if(handM.userData.sw){handM.rotation.x=.9;handM.position.z=.14;handM.userData.sw=0}}}catch(e){}return r}}
 // ===== V136: 3D-Vorschau (langsam drehend) im Detailfeld von Spind/Garage/Mod-Menue =====
 const SP3={ren:null,sc:null,cam:null,piv:null,box:null,img:null,key:'',raf:0,ok:true,t:0};
 function sp3Init(){if(SP3.ren)return true;const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));r.domElement.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;display:block';
