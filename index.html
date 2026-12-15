@@ -97,12 +97,12 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <button id="sClose">Schließen</button></div></div>
 <div class="ov" id="shop"><div><h2 id="shT"></h2><div id="shM" style="margin-bottom:8px"></div><div id="shL"></div><button id="shC" style="margin-top:10px">Schließen (E)</button></div></div>
 <div class="ov" id="bm"><div><h2>🗺 Karte</h2><canvas id="bmc" width="560" height="560" style="width:100%;max-width:560px;border:2px solid #fff;cursor:crosshair"></canvas><p style="font-size:13px">Klick auf die Karte = Navi-Ziel (blaue Linie auf der Minimap). 🚓 Polizei · 🚗 Garage · 🔫 Waffen · 🏦 Bank · 🛒 Laden · ⛽ Tankstelle · 🏰 Mafia-Basis · BASIS = Militär</p><button id="bmP">＋ Zoom</button> <button id="bmM">－ Zoom</button> <button id="bmClose">Schließen</button></div></div>
-<div id="rot"><i>📱</i>Bitte das Handy quer halten<br><small style="font-size:14px;opacity:.8">Blockcity VI läuft nur im Querformat</small></div><div id="jz"></div><div id="jb"><div id="jk"></div></div><div id="pad"><div><b id="bg">▲</b><b id="bb">▼</b><b id="bj">⬆</b><b id="bl">◀</b><b id="br">▶</b><b id="bsp">🏃</b></div><div><b id="bs">🔫</b><b id="bf">💣</b><b id="be">🚪</b><b id="bq">🔄</b><b id="bn">🚀</b><b id="bd">🌀</b></div></div>
+<div id="rot"><i>📱</i>Bitte das Handy quer halten<br><small style="font-size:14px;opacity:.8">Blockcity VI läuft nur im Querformat</small></div><div id="jz"></div><div id="jb"><div id="jk"></div></div><div id="pad"><div><b id="bg">▲</b><b id="bb">▼</b><b id="bj">⬆</b><b id="bl">◀</b><b id="br">▶</b><b id="bsp">🏃</b></div><div><b id="bs">🔫</b><b id="bf">💣</b><b id="be">🚪</b><b id="bq">🔄</b><b id="bn">🚀</b><b id="bd">🌀</b><b id="bk">🎯</b></div></div>
 <div id="title"><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
-const T=THREE,$=id=>document.getElementById(id),PI=Math.PI,rnd=Math.random,coarse=matchMedia('(pointer:coarse)').matches;
+const T=THREE,$=id=>document.getElementById(id),PI=Math.PI,rnd=Math.random,coarse=matchMedia('(pointer:coarse)').matches;let MOB=coarse;
 const CH=128,CELL=384,BLK=64,WL=-1.6;
 // ===== Rauschen / Welt-Funktionen =====
 const WSEED=(globalThis.__SEED!==undefined?globalThis.__SEED:20260607)|0;
@@ -568,7 +568,9 @@ const MS0=[
 {t:'Showdown',s:'Don Quadrat und seine Leibwache stehen im Hof. Es endet hier.',o:'Besiege Don Quadrat',k:'boss',r:5000,e:''}];
 const MS=MS0.map((m,i)=>Object.assign({},m,{t:'Kapitel '+(i+1)+'/'+MS0.length+': '+m.t}));
 let prog=0;snap();
-function story(t,sec){$('story').textContent=t;$('story').style.opacity=1;stT=sec||8}
+const MT=[[/Nimm dir ein Fahrzeug \(E\)/g,'Tippe ein Auto an, um einzusteigen'],[/Raube einen Laden aus \(R mit Waffe\)/g,'Raube einen Laden aus (Waffe ziehen, Verkäufer antippen)'],[/Waffe ziehen, hineingehen, R drücken\./g,'Waffe in die Hand nehmen (Hotbar), in den Laden gehen und den Verkäufer antippen.'],[/E am fremden Auto/g,'ein fremdes Auto antippen'],[/Mit J nimmst du/g,'Mit dem 🎯-Knopf nimmst du'],[/\(J\)/g,'(🎯-Knopf)'],[/\(R an der Kasse\)/g,'(Kassierer antippen)'],[/drück R, um die Sprengladung zu legen/g,'tippe dort auf den Bildschirm, um die Sprengladung zu legen'],[/drücke E zum Einsteigen/g,'tippe auf den 🚪-Knopf zum Einsteigen'],[/E am Auto \(einladen\)/g,'🚪 am Auto (einladen)'],[/\[E\]/g,'[🚪]'],[/\bE: /g,'🚪: '],[/\(E\)/g,'(🚪)']];
+function mt(t){if(!MOB||typeof t!=='string')return t;for(const [a,b] of MT)t=t.replace(a,b);return t}
+function story(t,sec){$('story').textContent=mt(t);$('story').style.opacity=1;stT=sec||8}
 function mDone(){if(mi>=MS.length)return;const m=MS[mi],r=m.r||500;mi++;prog=0;mT=null;snap();money+=r;const e=m.e?m.e+'\n\n':'';
  if(mi<MS.length)story('✔ geschafft! +$'+r+'\n'+e+MS[mi].t+'\n'+MS[mi].s,16);else story('ENDE\nDon Quadrat ist erledigt. Ottos Erbe gehört wieder der Familie. Max Klotz hat die Stadt, die Polizei und das Militär überlebt. Chaos: '+chaos+'. Spiel weiter, die Welt ist endlos!',22)}
 function findCity(minD,pred){const P=pp(),i0=Math.floor(P.position.x/CELL),j0=Math.floor(P.position.z/CELL);let b=null,bd=1e9;for(let di=-9;di<=9;di++)for(let dj=-9;dj<=9;dj++){const i=i0+di,j=j0+dj;if(!isCity(i,j)||(pred&&!pred(i,j)))continue;const c=cityOf(i,j),d=Math.hypot(c.x-P.position.x,c.z-P.position.z);if(d>=minD&&d<bd){bd=d;b=c}}return b}
@@ -618,7 +620,7 @@ function mis(dt){stT-=dt;if(stT<=0)$('story').style.opacity=0;if(!running)return
   case'surv':if(wanted>=5)prog+=dt;o+=' ('+Math.floor(prog)+'/'+m.n+' s)'+(wanted<5?' – mehr Chaos!':'');if(prog>=m.n)mDone();break;
   case'calm':if(wanted>0)m.seen=true;if(m.seen&&wanted===0)prog+=dt;else prog=0;o+=m.seen?' (verstecken oder weit weg fahren)':' (Fahndung muss erst bestehen)';if(prog>=4)mDone();break;
   case'boss':if(!mBoss||(!mBoss.userData.dead&&!foes.includes(mBoss))){mBoss=null;if(Math.hypot(P.position.x,P.position.z)<70)spawnBoss()}else if(mBoss.userData.dead)mDone();break}
- $('mis').textContent=(bTarget?'Kopfgeld: $'+bReward+'\n':'')+(mi<MS.length?m.t+'\n'+o:'Freies Spiel')}
+ $('mis').textContent=mt((bTarget?'Kopfgeld: $'+bReward+'\n':'')+(mi<MS.length?m.t+'\n'+o:'Freies Spiel'))}
 // ===== Polizei / Militaer =====
 function stepTo(o,tx,tz,sp,dt,r,land){const dx=tx-o.position.x,dz=tz-o.position.z,d=Math.hypot(dx,dz)||1,ok=(x,z)=>!colAt(x,z,r)&&(!land||H(x,z)>WL+.3),nx=o.position.x+dx/d*sp*dt,nz=o.position.z+dz/d*sp*dt;
  let mv=1;if(ok(nx,nz)){o.position.x=nx;o.position.z=nz}else if(ok(nx,o.position.z))o.position.x=nx;else if(ok(o.position.x,nz))o.position.z=nz;else{const px=o.position.x-dz/d*sp*dt,pz=o.position.z+dx/d*sp*dt;if(ok(px,pz)){o.position.x=px;o.position.z=pz}else mv=0}gy(o);return mv}
@@ -696,7 +698,7 @@ const JOY={on:false,x:0,y:0,m:0,id:null,cx:0,cy:0,R:52,en:true,kk:0,over:false,j
  addEventListener('visibilitychange',()=>{if(JOY.id!==null)stop()});
  addEventListener('resize',()=>{if(!JOY.on)idle()});idle();
  if(coarse)try{document.body.classList.add('joy')}catch(e){}
- globalThis.joySet=v=>{JOY.en=v;try{document.body.classList.toggle('joy',!!v&&coarse)}catch(e){}if(!v)stop()};
+ globalThis.joySet=v=>{JOY.en=v;MOB=!!v&&coarse;try{document.body.classList.toggle('joy',!!v&&coarse)}catch(e){}if(!v)stop()};
 })();
 // ===== Bewegung =====
 function drive(dt){JOY.k();
@@ -828,8 +830,8 @@ function trainsUpdate(dt){return;if(!running)return;const P=pp(),px=P.position.x
     else if(car.visible&&vk.t==='g'&&(tr.hitCd||0)<=0){tr.hitCd=1;crash(60);spd*=-.2;shake=1;car.position.x+=-sn*sg*3;car.position.z+=cs*sg*3}}}}
   tr.hitCd=(tr.hitCd||0)-dt}
  if(!hintedSt&&!railRide){const nl=lms.find(l=>l.type==='station'&&Math.hypot(l.x-px,l.z-pz)<170);if(nl){hintedSt=1;story('🚉 '+nl.name+': Hier fährt ein Zug. Stell dich an den Bahnsteig und drücke E zum Einsteigen.',7)}}
- if(railRide){rideHint.style.display='block';rideHint.textContent='Im Zug nach '+railRide.tr.st.to+(railRide.tr.st.stopped?' – E: Aussteigen':' – E: Abspringen')}
- else if(onFoot&&pdead<=0&&nearTrainStop()){const tr=nearTrainStop();rideHint.style.display='block';rideHint.textContent='E: Einsteigen – Zug nach '+tr.st.to}
+ if(railRide){rideHint.style.display='block';rideHint.textContent=mt('Im Zug nach '+railRide.tr.st.to+(railRide.tr.st.stopped?' – E: Aussteigen':' – E: Abspringen'))}
+ else if(onFoot&&pdead<=0&&nearTrainStop()){const tr=nearTrainStop();rideHint.style.display='block';rideHint.textContent=mt('E: Einsteigen – Zug nach '+tr.st.to)}
  else rideHint.style.display='none'}
 function nearTrainStop(){for(const tr of trains.values()){if(!tr.st||!tr.st.stopped||!tr.pos)continue;for(const p of tr.pos)if(Math.hypot(p.x-me.position.x,p.z-me.position.z)<11&&Math.abs(p.y-me.position.y)<4)return tr}return null}
 function boardTrain(tr){railRide={tr};me.visible=false;story('Du steigst in den Zug nach '+tr.st.to+'.',4)}
@@ -1783,7 +1785,8 @@ function grxFrame(dt){for(let i=GRX.length-1;i>=0;i--){const g=GRX[i],p=g.m.posi
 const TV3=new T.Vector3();
 function tapVeh(cx,cy){if(!running||paused||!onFoot||pdead>0||railRide||PS.u)return;
  const W=innerWidth,Hh=innerHeight;let best=null,bs=90;
- const test=(x,y,z)=>{TV3.set(x,y+1,z).project(cam);if(TV3.z>1)return;const sx=(TV3.x+1)/2*W,sy=(1-TV3.y)/2*Hh,d=Math.hypot(sx-cx,sy-cy);if(d<bs){bs=d;best={x,z}}};
+ const test=(x,y,z,tag)=>{TV3.set(x,y+1,z).project(cam);if(TV3.z>1)return;const sx=(TV3.x+1)/2*W,sy=(1-TV3.y)/2*Hh,d=Math.hypot(sx-cx,sy-cy);if(d<bs){bs=d;best={x,z,tag}}};
+ for(const c of clerks)if(!c.userData.dead&&c.userData.shop!=='police')test(c.position.x,c.position.y,c.position.z,'clerk');
  if(car.visible&&car.position.y>-100)test(car.position.x,car.position.y,car.position.z);
  for(const v of parked)if(v.visible)test(v.position.x,v.position.y,v.position.z);
  for(const b of nboats)test(b.position.x,b.position.y,b.position.z);
@@ -1791,13 +1794,19 @@ function tapVeh(cx,cy){if(!running||paused||!onFoot||pdead>0||railRide||PS.u)ret
  for(const n of traf)test(n.position.x,n.position.y,n.position.z);
  if(OL.on){for(const e of OL.rem.values()){const k=e.v?KD[e.v]:null;if(e.a&&e.g.visible&&k&&k.t==='g'&&!k.bike&&!e.ps)test(e.x,e.y,e.z)}
   if(NZ.guest)for(const g of NZ.gh.values())if(g.kind==='c'&&!g.st)test(g.x,g.ya!==undefined?g.ya:H(g.x,g.z),g.z)}
+ if(!best&&heist&&heist.stage===1&&!heist.armed&&Math.hypot(me.position.x-heist.lm.vault.dx,me.position.z-heist.lm.vault.dz)<6){robShop();return}
  if(!best)return;
  const d=Math.hypot(best.x-me.position.x,best.z-me.position.z);
+ if(best.tag==='clerk'){if(d>9){story('Zu weit weg – geh näher an den Verkäufer.',2);return}robShop();return}
  if(d>12){story('Zu weit weg – lauf näher ans Auto.',2);return}
  if(d>3.5){const a0=Math.atan2(me.position.x-best.x,me.position.z-best.z);let ok=false;for(const da of [0,.8,-.8,1.6,-1.6,2.4,-2.4,3.14]){const x=best.x+Math.sin(a0+da)*2.4,z=best.z+Math.cos(a0+da)*2.4;if(!colAt(x,z,.5)&&H(x,z)>WL){me.position.x=x;me.position.z=z;me.position.y=H(x,z);ok=true;break}}if(!ok&&d>4.5){story('Kein Platz zum Einsteigen.',2);return}}
  toggleCar()}
 // Aussteigen-Knopf nur zeigen, wenn man wirklich aussteigen kann (Handy)
-{let _be=null;const _w11=weatherUpdate;weatherUpdate=function(dt){const r=_w11.apply(this,arguments);try{const el=$('be');if(el){const show=!(JOY.en&&coarse)||!onFoot||!!PS.u||!!railRide;if(show!==_be){_be=show;el.style.display=show?'':'none'}}}catch(er){}return r}}
+{const _st={};let _t=0,_ns=false;const setB=(id,v)=>{if(_st[id]!==v){_st[id]=v;const el=$(id);if(el)el.style.display=v?'':'none'}};
+ const _w11=weatherUpdate;weatherUpdate=function(dt){const r=_w11.apply(this,arguments);try{const mob=JOY.en&&coarse;
+  if(!mob){setB('be',true);setB('bn',true);setB('bd',true);setB('bk',MOB);return r}
+  _t-=dt;if(_t<=0){_t=.25;_ns=false;if(onFoot&&!PS.u&&!railRide){for(const l of lms)if((l.type==='garage'||l.type==='gun'||l.type==='super'||l.type==='club'||l.type==='mafia'||l.type==='clothes'||l.type==='salon')&&near(me,l.cx,l.cz-3,10)){_ns=true;break}if(!_ns&&nearTrainStop())_ns=true}}
+  setB('be',!onFoot||!!PS.u||!!railRide||_ns);setB('bn',!onFoot);setB('bd',!onFoot);setB('bk',onFoot&&!PS.u)}catch(er){}return r}}
 // Hooks fuer Schuesse und Explosionen
 {const _fo=fire;fire=function(){const f0=fcd;const r=_fo.apply(this,arguments);try{if(OL.tp&&OL.on&&(fcd>f0+.001||(f0<=0&&fcd>0))){const P=pp();OL.sh={n:++OL.nf,w:onFoot?String(curW().id):(vk.tank?'tank':vk.t==='a'?'air':'pistol'),x:r20(P.position.x),y:r20(P.position.y),z:r20(P.position.z),r:Math.round((onFoot?fh:ang)*100)/100};(OL.shl=OL.shl||[]).push(Object.assign({t:performance.now()},OL.sh));if(OL.shl.length>8)OL.shl.shift()}}catch(e){}return r}}
 {const _bo=boom;boom=function(x,z,r){try{if(OL.tp&&OL.on){OL.bm={n:++OL.nb,x:r20(x),z:r20(z),r:Math.round((r||8)*10)/10};(OL.bml=OL.bml||[]).push(Object.assign({t:performance.now()},OL.bm));if(OL.bml.length>8)OL.bml.shift()}}catch(e){}return _bo.apply(this,arguments)}}
@@ -2212,7 +2221,7 @@ let tdrag=null;addEventListener('touchstart',e=>{if(e.target.tagName==='CANVAS'&
 addEventListener('touchmove',e=>{if(tdrag){let t=null;for(const q of e.changedTouches)if(q.identifier===tdrag.id)t=q;if(!t)return;camYaw-=(t.clientX-tdrag.x)*.006*SET.sens;camPitch=Math.max(.05,Math.min(1.3,camPitch+(t.clientY-tdrag.y)*.004*SET.sens));tdrag.x=t.clientX;tdrag.y=t.clientY;camIdle=0}});addEventListener('touchend',e=>{if(tdrag)for(const q of e.changedTouches)if(q.identifier===tdrag.id){const td=tdrag;tdrag=null;try{if(performance.now()-td.t0<350&&Math.hypot(q.clientX-td.x0,q.clientY-td.y0)<14)tapVeh(q.clientX,q.clientY)}catch(er){globalThis.OLERR=er.stack}}});addEventListener('touchcancel',()=>tdrag=null);
 [['bl','a'],['br','d'],['bg','w'],['bb','s']].forEach(([id,k])=>{const el=$(id),on=e=>{e.preventDefault();K[k]=1},off=e=>{e.preventDefault();K[k]=0};el.addEventListener('touchstart',on);el.addEventListener('touchend',off);el.addEventListener('touchcancel',off)});
 [['bs',v=>mdown=v],['bsp',v=>{sprintB=v;K.shift=v}],['bn',v=>boostB=v],['bd',v=>{driftB=v;K[' ']=v}]].forEach(([id,f])=>{const el=$(id);el.addEventListener('touchstart',e=>{e.preventDefault();f(true)});el.addEventListener('touchend',()=>f(false))});
-$('bf').addEventListener('touchstart',e=>{e.preventDefault();throwG('gren')});$('be').addEventListener('touchstart',e=>{e.preventDefault();toggleCar()});$('bj').addEventListener('touchstart',e=>{e.preventDefault();jump();K[' ']=1});$('bj').addEventListener('touchend',()=>K[' ']=0);$('bq').addEventListener('touchstart',e=>{e.preventDefault();cycleW(1)});
+$('bf').addEventListener('touchstart',e=>{e.preventDefault();throwG('gren')});$('be').addEventListener('touchstart',e=>{e.preventDefault();toggleCar()});$('bj').addEventListener('touchstart',e=>{e.preventDefault();jump();K[' ']=1});$('bj').addEventListener('touchend',()=>K[' ']=0);$('bk').addEventListener('touchstart',e=>{e.preventDefault();startBounty()});$('bq').addEventListener('touchstart',e=>{e.preventDefault();cycleW(1)});
 $('go').onclick=()=>{try{if(coarse){const de=document.documentElement,r=de.requestFullscreen?de.requestFullscreen():null;Promise.resolve(r).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}}catch(er){}sndInit();$('go').textContent='Lade Welt …';setTimeout(()=>{const P=me;for(let i=0;i<60;i++)streamChunks(P,10);$('title').style.display='none';running=true;last=performance.now();holdW();story(MS[0].t+'\n'+MS[0].s)},30)};
 // ===== Kamera + Schleife =====
 let DTR=.016,DTS=1,DK=0,DKs=-1;
