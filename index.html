@@ -1919,9 +1919,7 @@ updHotbar=function(){const el=$('hotbar'),sig=wi+'|'+HB.map((x,i)=>slotW(i)).joi
 let lkSave=null;
 function lkOpen(){try{const p=$('shL').parentElement;if(p&&lkSave===null){lkSave=p.style.cssText}if(p)p.style.cssText='padding:0;background:none;border:0;box-shadow:none;max-width:none;max-height:none;width:auto;overflow:visible';$('shC').style.display='none'}catch(e){}}
 function lkClose(){try{const p=$('shL').parentElement;if(p&&lkSave!==null){p.style.cssText=lkSave;lkSave=null}$('shC').style.display=''}catch(e){}}
-function lkFit(gr,n,asp){try{const W=gr.clientWidth-10,H=gr.clientHeight-10;if(!(W>0&&H>0)||!n)return;let bw=0,bc=1;for(let c=1;c<=n;c++){const tw=(W-6*(c-1))/c,r=Math.ceil(n/c),th=tw*asp;if(r*th+6*(r-1)<=H&&tw>bw){bw=tw;bc=c}}
- if(!bw){bc=Math.max(1,Math.floor(W/66));bw=(W-6*(bc-1))/bc}
- gr.style.gridTemplateColumns='repeat('+bc+',1fr)';gr.style.gridAutoRows=Math.floor(bw*asp)+'px';gr.dataset.tw=Math.floor(bw);gr.style.setProperty('--fs',Math.max(8,Math.min(13,Math.floor(bw/8.5)))+'px')}catch(e){}}
+function lkFit(gr,n,asp){try{const W=gr.clientWidth-14;if(!(W>0))return;const c=8,bw=(W-6*(c-1))/c;gr.style.gridTemplateColumns='repeat('+c+',minmax(0,1fr))';gr.style.gridAutoRows=Math.floor(bw*asp)+'px';gr.style.overflowX='hidden';gr.dataset.tw=Math.floor(bw);gr.style.setProperty('--fs',Math.max(8,Math.min(13,Math.floor(bw/8.5)))+'px')}catch(e){}}
 function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL');$('shT').style.display='none';$('shM').style.display='none';
  lkOpen();let tab='alle',selW=wi>0?wi:1,selS=1;const GR=['#7d828c,#3a3d44','#3a8be0,#173f7a','#b46cf5,#4b1f87','#ffb840,#8a4a0b'];
  const mx={d:1,r:1,m:1};for(const w of WP){if(w.id==='fist'||w.cls==='thr')continue;mx.d=Math.max(mx.d,(w.dmg||0)*(w.pel||1));mx.r=Math.max(mx.r,1/(w.cd||1));mx.m=Math.max(mx.m,MAG[w.id]||0)}
@@ -1931,7 +1929,7 @@ function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL'
   const top=document.createElement('div');top.style.cssText='display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap';
   top.innerHTML='<b style="font-size:20px;letter-spacing:2px;color:#fff;text-shadow:0 2px 0 #0008;margin-right:6px">SPIND</b>';
   const tabs=[['alle','Alle'],['lager','📦 Lager'],...WCL.map(c=>[c,WCB[c].n])];
-  const tw=document.createElement('div');tw.style.cssText='display:flex;gap:4px;overflow-x:auto;flex:1;padding-bottom:2px';
+  const tw=document.createElement('div');tw.style.cssText='display:flex;gap:4px;flex-wrap:wrap;flex:1;padding-bottom:2px';
   for(const [k,n] of tabs){const b=document.createElement('button');b.textContent=n;b.style.cssText='white-space:nowrap;font-size:12px;padding:5px 9px;border-radius:5px;border:0;cursor:pointer;color:#fff;background:'+(tab===k?'#3e8bff':'#ffffff22');b.onclick=()=>{tab=k;R()};tw.appendChild(b)}
   top.appendChild(tw);const mo=document.createElement('b');mo.style.cssText='color:#9dff9d;font-size:15px;white-space:nowrap';mo.textContent='$ '+money;top.appendChild(mo);const xb=document.createElement('button');xb.textContent='✕';xb.style.cssText='font-size:16px;padding:3px 10px;border:0;border-radius:5px;background:#d02a2a;color:#fff;cursor:pointer';xb.onclick=()=>closeShop();top.appendChild(xb);root.appendChild(top);
   const body=document.createElement('div');body.style.cssText='flex:1;display:grid;grid-template-columns:86px 1fr 200px;gap:8px;min-height:0;overflow:hidden';root.appendChild(body);
@@ -2108,7 +2106,7 @@ function garageUI(l){paused=true;$('shop').style.display='flex';$('shT').style.d
   const root=document.createElement('div');root.style.cssText='width:min(1100px,99vw);height:calc(100vh - 10px);display:flex;flex-direction:column;background:linear-gradient(160deg,#1b2a6b,#2a1458 60%,#14123a);border:2px solid #7fb4ff55;border-radius:10px;padding:8px;box-sizing:border-box;text-align:left';L.appendChild(root);
   const top=document.createElement('div');top.style.cssText='display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap';top.innerHTML='<b style="font-size:20px;letter-spacing:2px;color:#fff;text-shadow:0 2px 0 #0008;margin-right:6px">GARAGE</b>';
   const tabs=[['alle','Alle'],['lager','📦 Lager'],...VCL.filter(c=>c!=='Flugzeug'||mafia).map(c=>[c,c])];
-  const tw=document.createElement('div');tw.style.cssText='display:flex;gap:4px;overflow-x:auto;flex:1;padding-bottom:2px';
+  const tw=document.createElement('div');tw.style.cssText='display:flex;gap:4px;flex-wrap:wrap;flex:1;padding-bottom:2px';
   for(const [k,n] of tabs){const b=document.createElement('button');b.textContent=n;b.style.cssText='white-space:nowrap;font-size:12px;padding:5px 9px;border-radius:5px;border:0;cursor:pointer;color:#fff;background:'+(tab===k?'#3e8bff':'#ffffff22');b.onclick=()=>{tab=k;R()};tw.appendChild(b)}
   top.appendChild(tw);const mo=document.createElement('b');mo.style.cssText='color:#9dff9d;font-size:15px;white-space:nowrap';mo.textContent='$ '+money;top.appendChild(mo);const xb=document.createElement('button');xb.textContent='✕';xb.style.cssText='font-size:16px;padding:3px 10px;border:0;border-radius:5px;background:#d02a2a;color:#fff;cursor:pointer';xb.onclick=()=>closeShop();top.appendChild(xb);root.appendChild(top);
   const body=document.createElement('div');body.style.cssText='flex:1;display:grid;grid-template-columns:96px 1fr 210px;gap:8px;min-height:0;overflow:hidden';root.appendChild(body);
