@@ -1821,6 +1821,25 @@ function startReload(w){if(RL.t>0&&RL.id===w.id)return;RL.id=w.id;RL.t=MAGT[w.id
   const f0=fcd,r=_fm.apply(this,arguments);if(fcd>f0+.001||(f0<=0&&fcd>0)){mag[w.id]=magOf(w.id)-1;if(mag[w.id]<=0)startReload(w)}return r}return _fm.apply(this,arguments)}}
 {const _wm=weatherUpdate;weatherUpdate=function(dt){const r=_wm.apply(this,arguments);try{if(running&&!paused){const w=curW();if(RL.t>0){if(RL.id!==w.id||!onFoot)RL.t=0;else{RL.t-=DTR;if(RL.t<=0){RL.t=0;mag[RL.id]=MAG[RL.id];try{if(SND.ctx){tn(520,.05,.12,'square');tn(700,.05,.1,'square',undefined,.07)}}catch(e){}}}}
   else if(onFoot&&MAG[w.id]&&own[w.id]!==undefined&&magOf(w.id)<=0)startReload(w)}}catch(er){globalThis.OLERR=er.stack}return r}}
+
+// ===== RPG / Panzergranaten: Annaeherungszuender an Fahrzeugen + Explosion trifft auch Boote, Flugzeuge, Jets =====
+function rktProx(){for(let i=gr.length-1;i>=0;i--){const g=gr[i];if(!g.sh)continue;const p=g.m.position;let hit=false;
+ const hv=(q,R,dh)=>q&&q.visible!==false&&!(q.userData&&q.userData.dead>0)&&Math.hypot(q.position.x-p.x,q.position.z-p.z)<R&&Math.abs(p.y-q.position.y-1)<dh;
+ for(const n of traf)if(hv(n,2.8,2.8)){hit=true;break}
+ if(!hit)for(const n of parked)if(hv(n,2.8,2.8)){hit=true;break}
+ if(!hit)for(const n of pcars)if(hv(n,2.8,2.8)){hit=true;break}
+ if(!hit)for(const n of nboats)if(hv(n,3.4,3.5)){hit=true;break}
+ if(!hit)for(const n of cgs)if(hv(n,3.4,3.5)){hit=true;break}
+ if(!hit)for(const n of airs)if(Math.hypot(n.position.x-p.x,n.position.z-p.z)<n.userData.r&&Math.abs(n.position.y-p.y)<n.userData.r*.6){hit=true;break}
+ if(!hit&&heli&&hv(heli,5,5))hit=true;
+ if(!hit&&ejet&&hv(ejet,7,7))hit=true;
+ if(!hit&&OL.on){for(const e of OL.rem.values()){if(e.a&&e.g.visible&&e.v&&Math.hypot(e.x-p.x,e.z-p.z)<2.8&&Math.abs(p.y-e.y-1)<3){hit=true;break}}
+  if(!hit)for(const q of nzG()){const k=q.kind;if(k!=='c'&&k!=='k'&&k!=='h'&&k!=='n'&&k!=='w')continue;const R=k==='w'?14:k==='h'?5:k==='n'?3.4:2.8,yy=q.ya!==undefined?q.ya:H(q.x,q.z);if(Math.hypot(q.x-p.x,q.z-p.z)<R&&Math.abs(p.y-yy-1)<(k==='w'||k==='h'?R:3)){hit=true;break}}}
+ if(hit){const sm=g.smoke;scene.remove(g.m);gr.splice(i,1);boom(p.x,p.z,sm?12:13,true,p.y)}}}
+{const _bm4=boom;boom=function(x,z,r,byP,y){const rv=_bm4.apply(this,arguments);try{for(const b of nboats.slice())if(near(b,x,z,r*1.2))boatDmg(b,160,'n');
+ for(const q of airs.slice())if(Math.hypot(q.position.x-x,q.position.z-z)<r+q.userData.r*.6&&(y===undefined||Math.abs(q.position.y-y)<q.userData.r*1.2)){q.userData.hp-=60;if(q.userData.hp<=0)killAir(q)}
+ if(ejet&&near(ejet,x,z,r*1.2)&&(y===undefined||Math.abs(ejet.position.y-y)<14)){ejet.userData.hp-=60;if(ejet.userData.hp<=0){const e=ejet;ejet=null;scene.remove(e);jetT=60;chaos+=8;boom(e.position.x,e.position.z,10,true,e.position.y)}}}catch(er){}return rv}}
+{const _w12=weatherUpdate;weatherUpdate=function(dt){const r=_w12.apply(this,arguments);try{if(gr.length)rktProx()}catch(er){globalThis.OLERR=er.stack}return r}}
 // Hooks fuer Schuesse und Explosionen
 {const _fo=fire;fire=function(){const f0=fcd;const r=_fo.apply(this,arguments);try{if(OL.tp&&OL.on&&(fcd>f0+.001||(f0<=0&&fcd>0))){const P=pp();OL.sh={n:++OL.nf,w:onFoot?String(curW().id):(vk.tank?'tank':vk.t==='a'?'air':'pistol'),x:r20(P.position.x),y:r20(P.position.y),z:r20(P.position.z),r:Math.round((onFoot?fh:ang)*100)/100};(OL.shl=OL.shl||[]).push(Object.assign({t:performance.now()},OL.sh));if(OL.shl.length>8)OL.shl.shift()}}catch(e){}return r}}
 {const _bo=boom;boom=function(x,z,r){try{if(OL.tp&&OL.on){OL.bm={n:++OL.nb,x:r20(x),z:r20(z),r:Math.round((r||8)*10)/10};(OL.bml=OL.bml||[]).push(Object.assign({t:performance.now()},OL.bm));if(OL.bml.length>8)OL.bml.shift()}}catch(e){}return _bo.apply(this,arguments)}}
