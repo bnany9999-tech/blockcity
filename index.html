@@ -3281,6 +3281,8 @@ function lbMakeVariants(){try{rr(WP[1])}catch(e){}
   try{if(INSP[b.n])INSP[w.n]=INSP[b.n]}catch(e){}
   try{HBI[id]=wIcon(w)}catch(e){HBI[id]=HBI[b.id]}}}}
 lbMakeVariants();
+// Spielstand nachladen: Varianten entstehen erst nach dem ersten Laden
+try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv){if(Array.isArray(sv.w))for(const id of sv.w)if(WIX[id]&&WIX[id].lbv)own[id]=Infinity;if(Array.isArray(sv.hb))hbLoad(sv.hb);if(sv.wm&&typeof sv.wm==='object')for(const id in sv.wm){const w=WIX[id],q=sv.wm[id];if(!w||!w.lbv||!q||typeof q!=='object')continue;const o={};for(const sl of MSL)if(MID[q[sl]]&&MID[q[sl]].slot===sl&&modOK(w,MID[q[sl]]))o[sl]=q[sl];WM[id]=o;try{applyMods(w)}catch(e){}}}}catch(e){}
 function lbMut(bx,w){if(!w||w.lbv||w.rar!==4)return w;const k=bx.id==='legi'?2:bx.id==='diam'?1.5:1;const r=Math.random();const x=WIX[w.id+'x'],m=WIX[w.id+'m'];if(x&&r<.025*k)return x;if(m&&r<.025*k+.12*k)return m;return w}
 {const _f2=fire;let lt=0;fire=function(){const w=curW(),n0=bul.length;const r=_f2.apply(this,arguments);try{if(w&&w.lbv&&onFoot){const t=performance.now();if(t-lt>=Math.max(100,(w.cd||.3)*800)&&(w.melee||bul.length>n0)){lt=t;lbFx(w)}}}catch(e){}return r}}
 function lbFx(w){const lv=w.lbv;hp=Math.min(100,hp+(lv===5?1.5:lv===6?3:5));if(Math.random()<(lv===5?.2:lv===6?.4:.6)){const P0=pp().position;const L=[];for(const f of foes){if(f.userData.dead)continue;const d=Math.hypot(f.position.x-P0.x,f.position.z-P0.z);if(d<30)L.push([d,f])}L.sort((a,b)=>a[0]-b[0]);const cl=lv===5?0xff4d78:lv===6?0x3dffe0:[0xff8a1f,0xff3d9a,0xffe14a,0xffffff][(Math.random()*4)|0];let first=true;
