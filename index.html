@@ -1884,7 +1884,7 @@ const WPARTS={
  pick:k=>[[0,0,13,1,1,'w'],[11,-2.4,1.5,1.5,6,'m'],[11,-.4,2.2,2.4,1.2,'m']],
  knuck:k=>[[0,0,2,1.6,4.5,'m'],[2,-.4,.7,.7,.7,'g'],[2,.2,.7,.7,.7,'g']]};
 const WPART2={pistol:'pist',smg:'smg',ar:'ar',rpg:'laun'};
-function wParts(w){const cl=w.melee?w.sub:(WPART2[w.id]||w.cls),f=WPARTS[cl];if(!f)return null;const k={s:Math.round((w.v||0)*4)-1,sc:w.cls==='dmr'||w.cls==='snip'||(w.cls==='ar'&&(w.k||0)%2===1),dr:w.cls==='shot'&&(w.k||0)%2===0&&w.tier>0,pl:w.id&&w.sub==='sword'&&w.n==='Plasmaklinge'};if(w.cls==='snip'&&k.s>2)k.s=2;return f(k)}
+function wParts(w){const cl=w.melee?w.sub:(WPART2[w.id]||w.cls),f=WPARTS[cl];if(!f)return null;const k={s:Math.round((w.v||0)*4)-1,sc:w.cls==='dmr'||w.cls==='snip'||(w.cls==='ar'&&(w.k||0)%2===1),dr:w.cls==='shot'&&(w.k||0)%2===0&&w.tier>0,pl:w.id&&w.sub==='sword'&&/Plasma|Neon|Laser/.test(w.n)};if(w.cls==='snip'&&k.s>2)k.s=2;return f(k)}
 const WGL=[0x39e6ff,0xff4fd8,0x4dff6a,0xffa23a];
 function wCol(w,r){const t=TIERS[w.tier||0];switch(r){case'm':return'#6b6b6b';case'b':return'#262626';case'g':return'#a6a6a6';case'f':return(w.k||0)%3===0?'#7a4a22':'#333333';case'w':return'#7a4a22';case'a':return t.c;case's':return'#6ec6ff';case'e':return'#'+WGL[(w.k||0)%4].toString(16).padStart(6,'0')}return'#888'}
 const WMC={};function wMat(w,r){const c=wCol(w,r),k=c;if(!WMC[k])WMC[k]=r==='e'?new T.MeshBasicMaterial({color:c}):M(c);return WMC[k]}
@@ -1922,7 +1922,7 @@ function lkClose(){try{const p=$('shL').parentElement;if(p&&lkSave!==null){p.sty
 function lkFit(gr,n,asp){try{const W=gr.clientWidth-14;if(!(W>0))return;const c=8,bw=(W-6*(c-1))/c;gr.style.gridTemplateColumns='repeat('+c+',minmax(0,1fr))';gr.style.gridAutoRows=Math.floor(bw*asp)+'px';gr.style.overflowX='hidden';gr.dataset.tw=Math.floor(bw);gr.style.setProperty('--fs',Math.max(8,Math.min(13,Math.floor(bw/8.5)))+'px')}catch(e){}}
 function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL');$('shT').style.display='none';$('shM').style.display='none';
  lkOpen();let tab='alle',selW=wi>0?wi:1,selS=1,modW=-1;const GR=['#7d828c,#3a3d44','#3a8be0,#173f7a','#b46cf5,#4b1f87','#ffb840,#8a4a0b'];
- const mx={d:1,r:1,m:1};for(const w of WP){if(w.id==='fist'||w.cls==='thr')continue;mx.d=Math.max(mx.d,(w.dmg||0)*(w.pel||1));mx.r=Math.max(mx.r,1/(w.cd||1));mx.m=Math.max(mx.m,MAG[w.id]||0)}
+ const mx={d:1,r:1,m:1};for(const w of WP){if(w.id==='fist')continue;mx.d=Math.max(mx.d,(w.dmg||0)*(w.pel||1));mx.r=Math.max(mx.r,1/(w.cd||1));mx.m=Math.max(mx.m,MAG[w.id]||0)}
  const bar=(n,v,mxv,c)=>'<div style="display:flex;align-items:center;gap:6px;margin:3px 0;font-size:11px"><span style="width:62px;text-align:left;color:#cde">'+n+'</span><div style="flex:1;height:7px;background:#0007;border-radius:4px"><div style="width:'+Math.max(4,Math.min(100,v/mxv*100))+'%;height:100%;background:'+c+';border-radius:4px"></div></div></div>';
  const R=()=>{let sc=0;try{const old=document.getElementById('lkG');sc=old?old.scrollTop:0}catch(e){}L.innerHTML='';
   const root=document.createElement('div');root.style.cssText='position:relative;width:min(1100px,99vw);height:calc(100vh - 10px);display:flex;flex-direction:column;background:linear-gradient(160deg,#1b2a6b,#2a1458 60%,#14123a);border:2px solid #7fb4ff55;border-radius:10px;padding:8px;box-sizing:border-box;text-align:left';L.appendChild(root);
@@ -1941,7 +1941,7 @@ function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL'
    d.onclick=()=>{if(i>0)selS=i;if(x>=0)selW=x;R()};lo.appendChild(d)}
   body.appendChild(lo);
   // Raster
-  const list=WP.filter(w=>w.id!=='fist'&&w.cls!=='thr'&&(tab==='alle'||(tab==='lager'?own[w.id]!==undefined&&HB.indexOf(WP.indexOf(w))<0:w.cls===tab)));
+  const list=WP.filter(w=>w.id!=='fist'&&(tab==='alle'||(tab==='lager'?own[w.id]!==undefined&&HB.indexOf(WP.indexOf(w))<0:w.cls===tab)));
   list.sort((a,b)=>((a.tier||0)-(b.tier||0))||((a.price||0)-(b.price||0)));
   const gr=document.createElement('div');gr.id='lkG';gr.style.cssText='overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));grid-auto-rows:92px;gap:6px;align-content:start;padding:2px;min-height:0';
   if(!list.length)gr.innerHTML='<div style="grid-column:1/-1;color:#cde;padding:20px;text-align:center">'+(tab==='lager'?'Das Lager ist leer. Gekaufte Waffen ohne Platz in der Ausrüstung landen hier.':'Keine Waffen.')+'</div>';
@@ -2132,7 +2132,7 @@ const MODS={
  grp:[{id:'p1',n:'Senkrechtgriff',p:500,spr:.85},{id:'p2',n:'Laser-Modul',p:650,spr:.8},{id:'p3',n:'Winkelgriff',p:550,cd:.92}]};
 const MSL=['opt','mus','mag','grp'],MSN={opt:'Visier',mus:'Mündung',mag:'Magazin',grp:'Griff'},MID={};for(const s of MSL)for(const m of MODS[s])MID[m.id]=Object.assign({slot:s},m);
 const ownM={},WM={};let WTMP=null;
-const modOK0=w=>!!w&&!w.melee&&!w.rpg&&w.cls&&w.cls!=='thr'&&w.cls!=='mel'&&MAG[w.id]!==undefined;
+const modOK0=w=>!!w&&!w.melee&&!w.rpg&&w.cls&&w.cls!=='thr'&&w.cls!=='mel'&&w.cls!=='bow'&&w.cls!=='flam'&&MAG[w.id]!==undefined;
 const modOK=(w,m)=>modOK0(w)&&(!m.shot||w.cls==='shot');
 function modsFromCode(c){const o={};for(let i=0;i<4;i++){const j=+(c||'')[i]||0;if(j>0&&MODS[MSL[i]][j-1])o[MSL[i]]=MODS[MSL[i]][j-1].id}return o}
 function wTag(id){const m=WM[id];if(!m)return String(id);let c='',any=0;for(const s of MSL){const x=m[s],j=x?MODS[s].findIndex(q=>q.id===x)+1:0;c+=j;if(j)any=1}return any?id+'|'+c:String(id)}
@@ -2186,6 +2186,129 @@ function modPanel(ix,redraw,closeFn){const w=WP[ix];modStart(w);const ov=documen
   cf.firstChild.appendChild(row);ov.appendChild(cf)}
  return ov}
 for(const w of WP)applyMods(w);
+
+// ===== Erweiterung: Wurfwaffen, Boegen, Flammenwerfer, Themen-Waffen und -Fahrzeuge (Fantasy, Sci-Fi, Western, Piraten, Zombie, Agenten ...) =====
+WCB.bow={n:'Bögen',dmg:48,cd:.8,spr:.01,price:2000,mag:1,rl:.7,spd:90,life:1.2,col:0xc9a36b,thin:1};
+WCB.flam={n:'Flammenwerfer',dmg:6,cd:.05,spr:.12,auto:1,price:5200,mag:150,rl:3.5,spd:34,life:.45,col:0xff7a1a,big:1};
+WCB.thr={n:'Wurfwaffen'};WCL.push('bow','flam','thr');
+Object.assign(WPARTS,{
+ mace:k=>[[0,0,11,1,1,'w'],[10,-2.2,3.5,4.5,4.5,'m'],[13.4,-.4,1,1,1,'g'],[11,-2.8,1,.8,.8,'g'],[11,1.4,1,.8,.8,'g']],
+ spear:k=>[[0,0,18,1,1,'w'],[18,-.4,5,1.8,.5,'g'],[17,-.2,1,1.4,1.4,'a']],
+ halb:k=>[[0,0,17,1,1,'w'],[14,-3,3,6,.8,'g'],[17,-.3,3,1,.6,'g']],
+ chain:k=>[[0,0,6,3.5,2,'a'],[6,.6,10,1.6,.5,'g'],[1,3.5,2,3,1.2,'b'],[6.2,.2,9.6,.5,.7,'m']],
+ bow:k=>[[0,0,1.4,3,1.2,'w'],[.3,-4,.8,4,.8,'w'],[1,-7,.8,3,.8,'w'],[.3,3,.8,4,.8,'w'],[1,6,.8,3,.8,'w'],[1.4,-7,.2,16,.2,'g'],[-1,1,10,.3,.3,'m']],
+ flam:k=>[[-2,.5,4,6,3.2,'a'],[2,0,9,2,1.5,'b'],[11,.2,3,1.6,1.6,'m'],[14,.2,.6,1.6,1.6,'x'],[1,2,2,3.6,1.4,'f'],[6,1.6,1.2,2,1.2,'m']]});
+{const _w=wParts;void _w}
+// Plasma/Neon/Laser-Klingen leuchten
+{const _wp0=wParts;wParts=function(w){const ps=_wp0(w);if(ps&&w.melee&&w.sub==='sword'&&/Neon|Laser/.test(w.n)){return ps.map(p=>p[5]==='g'?[p[0],p[1],p[2],p[3],p[4],'e']:p)}return ps}}
+// --- Zweite Generierungsrunde (Indizes der ersten bleiben gleich -> alte Speicherstaende gueltig) ---
+{const hs=n=>{let h=(n+1)*2654435761>>>0;h^=h>>>13;h=Math.imul(h,1274126177)>>>0;return h/4294967296},WCOL={'Railgun':0x39e6ff,'Phantom-Rifle':0xb25cff,'Strahlen-Sniper':0xff4fd8,'Space-Gatling':0x39e6ff,'Plasma-Revolver':0x4dff6a,'Fusions-Kanone':0xffa23a};
+ const addW=(n,cls,tier,sub,st)=>{const i=WP.length,b=WCB[cls],t=TIERS[tier],r1=.9+hs(i)*.2,r2=.92+hs(i+500)*.16,id='w'+i.toString(36);const w={id,n,cls,tier,v:hs(i+900),k:Math.floor(hs(i+1300)*4)};
+  if(cls==='mel'){Object.assign(w,{melee:1,sub,dmg:st[0],cd:st[1],price:st[3]})}
+  else{Object.assign(w,b);w.n=n;w.dmg=b.rpg?0:Math.max(2,Math.round(b.dmg*t.dm*r1));w.cd=Math.max(.05,+(b.cd*r2/(tier>=2?1.06:1)).toFixed(3));w.price=Math.round(b.price*t.pr*(.9+hs(i+77)*.2)/10)*10;w.spr=b.spr?+(b.spr*(1.15-tier*.1)).toFixed(4):0;w.sub=sub;if(WCOL[n])w.col=WCOL[n];
+   if(b.mag){MAG[id]=b.mag+(tier>=2?Math.round(b.mag*.2):0);MAGT[id]=Math.max(.6,+(b.rl*(1-tier*.05)).toFixed(2))}}
+  WP.push(w);WIX[id]=w;WC[id]=cls;return w};
+ const M2=[['Streitaxt',2,'axe',55,.8,1700],['Morgenstern',2,'mace',50,.75,1500],['Streitkolben',1,'mace',40,.7,900],['Zweihänder',3,'sword',65,.65,3800],['Ritterschwert',2,'sword',42,.5,1600],['Hellebarde',2,'halb',58,.85,2000],['Speer',1,'spear',44,.6,850],['Dreizack',2,'spear',52,.65,1700],['Kettensäge',3,'chain',30,.12,4500],['Dachlatte mit Nägeln',0,'bat',30,.55,260],['Rohrzange',0,'bat',24,.45,200],['Neon-Klinge',3,'sword',50,.3,4000],['Entermesser',1,'sword',32,.4,700],['Wikinger-Axt',2,'axe',48,.7,1500],['Samurai-Wakizashi',2,'knife',34,.3,1300],['Laser-Schwert',3,'sword',60,.3,5000],['Baseballkeule Gold',3,'bat',50,.5,2500],['Eishacke',1,'pick',38,.6,700],['Spaten-Schaufel',0,'pick',24,.6,160],['Katana Schwarz',3,'sword',48,.38,3600],['Teppichmesser',0,'knife',16,.25,110],['Krallen-Handschuh',2,'knuck',32,.25,1100],['Eisenfaust',1,'knuck',26,.28,500],['Kriegshammer',2,'hammer',62,.95,1900]];
+ for(const e of M2)addW(e[0],'mel',e[1],e[2],[e[3],e[4],e[1],e[5]]);
+ const L2={pist:'Agenten-Pistole:3,Sheriff-Pistole:1,Schrott-Pistole:0,Neon-Pistole:2,Goldfinger:3,Taschenwaffe:0,Duellant:2,Nachtwache:1',rev:'Revolverheld:2,Cowboy-Colt:1,Saloon-Schreck:0,Kopfgeldjäger:3',smg:'Aktenkoffer-MP:2,Mafia-Tommy:1,Straßenfeger MP:0,Cyber-SMG:3,Piratenschreck:0,Dschungel-Kolibri:1,Koffer-Killer:3,Wüstenwespe:2',
+  ar:'Space-Marine-Gewehr:3,Zombie-Jäger:1,Ranger-AR:1,Wüsten-Sturm:0,Pulsgewehr:2,Scharfwind:1,Kriegsgott:3,Eissturm:2,Dschungel-Karabiner:0,Phantom-Ops:3',shot:'Western-Flinte:1,Piraten-Steinschloss:0,Zombie-Pumpe:1,Jäger-Doppellauf:0,Kampf-Kanone:2,Sturmflinte:3',
+  snip:'Railgun:3,Kopfgeld-Büchse:2,Alpen-Scharfschütze:1,Phantom-Rifle:3,Jagdgewehr:0,Mondlicht:2',lmg:'Söldner-Kanone:1,Space-Gatling:3,Kriegs-MG:2,Wüstenschreck:0',dmr:'Ranger-Marksman:1,Sheriff-Büchse:1,Elite-Jäger:2,Karabiner 98:0,Marine-DMR:3',
+  laun:'Feuerlanze:2,Panzerknacker:3,Mini-Bazooka:0,Raketen-Rucksack:3,Space-Launcher:3',enrg:'Photonen-Blaster:1,Plasma-Revolver:2,Alien-Zersetzer:3,Neon-Knarre:0,Laser-Pistole X:1,Blitz-Gewehr:2,Ionen-SMG:2,Nova-Strahler:3,Strahlen-Sniper:3,Fusions-Kanone:3',
+  bow:'Kurzbogen:0,Jagdbogen:1,Wald-Langbogen:1,Armbrust:1,Repetierarmbrust:2,Elfenbogen:3,Kriegsbogen:2,Schattenbogen:3',flam:'Flammenwerfer:1,Drachenspeier:3,Brandwerfer:2,Hitzewelle:2'};
+ for(const c in L2)for(const s of L2[c].split(',')){const p=s.split(':');addW(p[0],c,+p[1],'')}
+ // Wurfwaffen: [Name,Stufe,Typ,Farbe,Zuendzeit,Radius,Schaden,Vorrat max,Nachschub s,Preis]
+ const TH=[['Mini-Granate',0,'bm',0x6a7a3a,.9,8,60,5,7,150],['Nuss-Granate',1,'bm',0x8a6a3a,1.1,10,80,4,8,320],['Panzergranate',2,'bm',0x3a3f46,1.5,17,140,2,14,900],['Pulsgranate',2,'bm',0x39e6ff,1.2,12,100,3,10,700],['Goldene Granate',3,'bm',0xffb52e,1.4,15,130,3,12,1800],['Mega-Granate',3,'bm',0xd02a2a,1.8,21,170,1,24,2600],
+  ['Splitterbombe',1,'cl',0x6a6a6a,1.6,6,90,2,14,600],['Clusterbombe',2,'cl',0x9a4a2a,1.8,7,120,2,16,1200],['Hagel-Granate',2,'cl',0x4a7aa0,1.5,6,110,2,15,1100],['Kettenreaktion',3,'cl',0xff6a1a,2,7,150,1,26,3000],
+  ['Rauchgranate',0,'sm',0xc8c8c8,1.2,10,0,3,12,120],['Nebelkapsel',1,'sm',0x9ab0c0,1,14,0,2,16,280],['Schwefelnebel',2,'sm',0xe6d23a,1,16,0,2,18,500],
+  ['Blendgranate',0,'fl',0xf5f5f5,1.1,14,30,3,12,200],['Schockgranate',1,'fl',0xffe14a,1.1,16,40,3,14,420],['Frostgranate',2,'fl',0x6ec6ff,1.1,16,50,2,16,800],['Sirenengranate',1,'fl',0xff4a4a,1.2,15,35,2,14,450],
+  ['Dynamitstange',0,'dy',0xcc2a2a,3,14,110,3,14,260],['Bündel-Dynamit',1,'dy',0xcc4a2a,3,17,140,2,20,700],['Mega-Dynamit',2,'dy',0xee2a2a,3.5,22,170,1,30,1500],['Pulverfass',3,'dy',0x6a4a22,4,26,200,1,40,3200],
+  ['Haftbombe',1,'hb',0x55aa55,2,15,130,2,18,800],['Klebe-C4',2,'hb',0xbfb27a,2.5,19,160,1,24,1500],['Magnetbombe',3,'hb',0x6a6aff,2.2,22,180,1,26,2800],
+  ['Tretmine',1,'mi',0x6a5a3a,.8,13,120,3,18,600],['Laser-Mine',2,'mi',0xff3a3a,.8,15,140,2,22,1200],['Bewegungsmine',3,'mi',0x3aff7a,.8,18,170,2,26,2400],
+  ['Wurfmesser',0,'pr',0xd8d8d8,0,0,40,8,1.6,140],['Wurfbeil',1,'pr',0x9a9a9a,0,0,70,5,2.5,380],['Shuriken',1,'pr',0xcfcfcf,0,0,35,12,1,300],['Kunai',1,'pr',0x2a2a2a,0,0,50,8,1.5,350],['Tomahawk',2,'pr',0x8a5a2a,0,0,95,4,3,900],['Wurfstern Gold',3,'pr',0xffd21f,0,0,115,6,2,1700],
+  ['Tränengas',0,'gs',0xd8e8d8,1.2,10,10,3,14,180],['Giftgranate',1,'gs',0x7aff3a,1.2,9,40,2,16,520],['Nervengas',2,'gs',0xb23aff,1.2,12,60,2,20,1100],
+  ['Brandflasche',0,'fi',0xcc6a1a,0,6,0,3,10,130],['Napalm-Flasche',2,'fi',0xff4a1a,0,10,0,2,16,900],['Fackelbombe',3,'fi',0xffd21f,0,13,0,1,22,2000]];
+ for(const e of TH){const i=WP.length,id='w'+i.toString(36),w={id,n:e[0],cls:'thr',tier:e[1],thrown:1,tt:e[2],col:e[3],fz:e[4],r:e[5],dmg:e[6]||Math.round(e[5]*4),cd:1.2,price:e[9],stx:{max:e[7],t:e[8]},v:.5,k:i%4,sub:''};WP.push(w);WIX[id]=w;WC[id]='thr'}}
+for(const w of WP)if(!HBI[w.id]||w.id.length>0&&w.tier!==undefined&&HBI[w.id]===undefined)HBI[w.id]=wIcon(w);
+for(const w of WP){if(modOK0(w))applyMods(w)}
+// Mods nicht fuer Boegen / Flammenwerfer
+// Icons / Modelle fuer Wurfwaffen
+{const _wi=wIcon;wIcon=function(w){if(!(w.cls==='thr'&&w.tt))return _wi(w);const c=document.createElement('canvas');c.width=36;c.height=24;const x=c.getContext('2d');if(!x)return '';const col=hexc(w.col),dk='#222',tt=w.tt;
+  if(tt==='dy'){x.fillStyle=col;for(let i=0;i<3;i++)x.fillRect(10+i*6,6,5,15);x.fillStyle='#e8d8a8';x.fillRect(11,5,3,2);x.fillStyle='#ff9a1f';x.fillRect(12,2,1,3);x.fillStyle=dk;x.fillRect(10,12,17,2)}
+  else if(tt==='pr'){if(/Shuriken|Stern/.test(w.n)){x.fillStyle=col;x.fillRect(16,3,4,18);x.fillRect(7,10,22,4);x.fillStyle=dk;x.fillRect(16,10,4,4)}else{x.fillStyle=col;x.fillRect(5,10,20,4);x.fillStyle=dk;x.fillRect(25,9,8,6);if(/beil|Tomahawk/.test(w.n)){x.fillStyle=col;x.fillRect(6,4,8,12)}}}
+  else if(tt==='mi'){x.fillStyle='#444';x.fillRect(6,13,24,7);x.fillStyle=col;x.fillRect(10,10,16,4);x.fillStyle='#f33';x.fillRect(17,8,3,3)}
+  else if(tt==='fi'){x.fillStyle='#d8d8d8';x.fillRect(14,9,9,12);x.fillStyle=col;x.fillRect(14,13,9,8);x.fillRect(16,4,5,5);x.fillStyle='#ffd21f';x.fillRect(17,0,3,5)}
+  else if(tt==='sm'||tt==='gs'||tt==='fl'){x.fillStyle=col;x.fillRect(11,6,14,15);x.fillStyle=dk;x.fillRect(11,4,14,3);x.fillRect(11,12,14,2);x.fillStyle='#aaa';x.fillRect(24,5,4,2);if(tt==='gs'){x.fillStyle=dk;x.fillRect(16,15,4,3)}}
+  else if(tt==='hb'){x.fillStyle=col;x.fillRect(8,7,20,13);x.fillStyle='#222';x.fillRect(10,9,16,3);x.fillStyle='#f33';x.fillRect(24,15,3,3)}
+  else{x.fillStyle=col;x.beginPath();x.arc(18,14,9,0,6.3);x.fill();x.fillStyle='#777';x.fillRect(15,2,6,5);x.fillStyle='#ddd';x.fillRect(22,3,5,2);if(tt==='cl'){x.fillStyle='#222';for(let i=0;i<5;i++)x.fillRect(11+(i%3)*5,10+((i/3)|0)*6,2,2)}}
+  return c.toDataURL()}}
+{const _gm=gunMesh;gunMesh=function(s){const id=typeof s==='string'?s.split('|')[0]:s,w=WIX[id];if(w&&w.cls==='thr'&&w.tt){const d=w.tt==='dy'?[.1,.3,.1]:w.tt==='pr'?[.06,.06,.3]:w.tt==='mi'?[.25,.08,.25]:[.14,.14,.14];const m=new T.Mesh(box,M(w.col));m.scale.set(d[0],d[1],d[2]);m.position.set(0,-.82,0);return m}return _gm(s)}}
+for(const w of WP)if(w.cls==='thr'&&w.tt){HBI[w.id]=wIcon(w)}
+// --- Wurf-Logik ---
+const STX={},STXT={},MINES=[],SMKS=[],GASS=[];
+const stxGet=w=>STX[w.id]===undefined?(STX[w.id]=w.stx.max):STX[w.id];
+function throwX(w){if(stxGet(w)<1){story('Keine '+w.n+' mehr – nächste in '+Math.max(1,Math.ceil(w.stx.t-(STXT[w.id]||0)))+' s.',2);return}STX[w.id]--;
+ const P=pp(),d=onFoot?fh:ang,fp=onFoot&&FPV(),a=fp?fpA():0,ca=Math.cos(a),dx=Math.sin(d)*ca,dz=Math.cos(d)*ca,dy=fp?-Math.sin(a):0,s=(onFoot?7:Math.abs(spd))+15;
+ if(w.tt==='mi'){const x=P.position.x+Math.sin(d)*1.2,z=P.position.z+Math.cos(d)*1.2,m=new T.Mesh(box,M(w.col));m.scale.set(.6,.14,.6);m.position.set(x,H(x,z)+.1,z);scene.add(m);MINES.push({m,x,z,w,arm:.9});crime(5);story(w.n+' gelegt – scharf in 1 s.',2);return}
+ if(w.tt==='pr'){const n0=bul.length;pshot(P.position.x+dx*.8,P.position.y+1.5,P.position.z+dz*.8,dx,dy,dz,62,w.dmg);const b=bul[bul.length-1];if(bul.length>n0&&b){b.m.material=colMat(w.col);b.m.scale.set(.1,.1,.7);b.l=.6}crime(6);return}
+ const m=new T.Mesh(w.tt==='dy'?box:sphG,M(w.col));if(w.tt==='dy')m.scale.set(.16,.5,.16);else m.scale.setScalar(.28);m.position.set(P.position.x,P.position.y+1.8,P.position.z);scene.add(m);
+ gr.push({m,vx:dx*s,vy:7+dy*s*.6,vz:dz*s,t:(w.fz||1)+1.5,kx:w,ct:w.fz||0});crime(8)}
+{const _tg=throwG;throwG=function(kind){const w=WIX[kind];if(w&&w.tt)return throwX(w);return _tg.apply(this,arguments)}}
+{const _wt=wpTxt;wpTxt=function(w){if(w.tt){const s=stxGet(w);return w.n+' '+s+'/'+w.stx.max+(s<w.stx.max?' ⟳':'')}return _wt.apply(this,arguments)}}
+function kxEffect(g){const p=g.m.position,w=g.kx,x=p.x,z=p.z,y=p.y,gy=H(x,z);
+ switch(w.tt){
+  case'bm':case'dy':case'hb':boom(x,z,w.r,true,y);break;
+  case'cl':{boom(x,z,w.r,true,y);const n=w.n==='Kettenreaktion'?10:w.n==='Clusterbombe'?8:6;for(let i=0;i<n;i++){const a=rnd()*6.28,dd=4+rnd()*8;pend.push({t:.12+i*.12,x:x+Math.cos(a)*dd,z:z+Math.sin(a)*dd,r:w.r*.85,y:gy+1})}break}
+  case'sm':SMKS.push({x,z,r:w.r,t:w.n==='Nebelkapsel'?14:10,c:w.col});break;
+  case'fl':{for(let i=0;i<30;i++){const a=rnd()*6.28,s2=3+rnd()*9;spawn(x,y,z,Math.cos(a)*s2,2+rnd()*6,Math.sin(a)*s2,w.col,.3,.7)}flash.position.set(x,y+4,z);flash.intensity=18;peds.forEach(q=>{const u=q.userData;if(!u.fly&&!u.lie&&near(q,x,z,w.r)){const a=Math.atan2(q.position.x-x,q.position.z-z);launch(q,Math.sin(a)*4,Math.cos(a)*4,4)}});foes.forEach(c=>{const u=c.userData;if(!u.dead&&near(c,x,z,w.r)){u.hp-=w.dmg;if(u.hp<=0)killFoe(c)}});crime(10);break}
+  case'gs':GASS.push({x,z,r:w.r,t:8,c:w.col,d:w.dmg});break;
+  case'fi':fires.push({x,z,t:w.n==='Brandflasche'?8:w.n==='Napalm-Flasche'?12:16,r:w.r});crime(10);break}}
+{const _wx=weatherUpdate;weatherUpdate=function(dt){const r=_wx.apply(this,arguments);try{if(!running||paused)return r;const dd=DTR*DTS;
+  for(let i=gr.length-1;i>=0;i--){const g=gr[i];if(!g.kx)continue;if(g.kx.tt==='hb'&&g.m.position.y<=H(g.m.position.x,g.m.position.z)+.35){g.vx=0;g.vz=0}g.ct-=dd;if(g.ct<=0){kxEffect(g);scene.remove(g.m);gr.splice(i,1)}}
+  for(let i=MINES.length-1;i>=0;i--){const m=MINES[i];m.arm-=dd;if(m.arm>0)continue;let hit=false;
+   for(const q of peds)if(!q.userData.fly&&near(q,m.x,m.z,2.8)){hit=true;break}
+   if(!hit)for(const c of foes)if(!c.userData.dead&&near(c,m.x,m.z,3)){hit=true;break}
+   if(!hit)for(const n of traf)if(!n.userData.dead&&near(n,m.x,m.z,3.5)){hit=true;break}
+   if(!hit)for(const n of pcars)if(near(n,m.x,m.z,3.5)){hit=true;break}
+   if(!hit)for(const q of animals)if(!q.userData.dead&&near(q,m.x,m.z,2.8)){hit=true;break}
+   if(hit){boom(m.x,m.z,m.w.r,true,H(m.x,m.z)+.6);scene.remove(m.m);MINES.splice(i,1)}}
+  for(let i=SMKS.length-1;i>=0;i--){const s=SMKS[i];s.t-=dd;for(let k=0;k<4;k++)spawn(s.x+(rnd()-.5)*s.r*1.6,H(s.x,s.z)+.4+rnd()*3.5,s.z+(rnd()-.5)*s.r*1.6,0,.25,0,s.c,.9,1.3);const P=pp();if(Math.hypot(P.position.x-s.x,P.position.z-s.z)<s.r)unseenT=Math.max(unseenT,2);if(s.t<=0)SMKS.splice(i,1)}
+  for(let i=GASS.length-1;i>=0;i--){const s=GASS[i];s.t-=dd;for(let k=0;k<3;k++)spawn(s.x+(rnd()-.5)*s.r*1.6,H(s.x,s.z)+.3+rnd()*2,s.z+(rnd()-.5)*s.r*1.6,0,.6,0,s.c,.5,.8);
+   peds.forEach(q=>{const u=q.userData;if(!u.fly&&near(q,s.x,s.z,s.r)){u.hp-=(s.d||20)*dd;if(u.hp<=0)launch(q,0,0,5)}});foes.forEach(c=>{const u=c.userData;if(!u.dead&&near(c,s.x,s.z,s.r)){u.hp-=(s.d||20)*dd;if(u.hp<=0)killFoe(c)}});
+   const P=pp();if(Math.hypot(P.position.x-s.x,P.position.z-s.z)<s.r&&P.position.y<H(s.x,s.z)+3)hurt(3*dd);if(s.t<=0)GASS.splice(i,1)}
+  for(const id in STX){const w=WIX[id];if(STX[id]<w.stx.max){STXT[id]=(STXT[id]||0)+DTR;if(STXT[id]>=w.stx.t){STXT[id]=0;STX[id]++}}}
+ }catch(er){globalThis.OLERR=er.stack}return r}}
+// Geschoss-Optik fuer Boegen/Flammen/farbige Geschosse
+{const _p2=pshot;pshot=function(){const n0=bul.length,r=_p2.apply(this,arguments);try{const w=curW();if(FIRING&&onFoot&&!w.melee&&w.cls!=='thr')for(let i=n0;i<bul.length;i++){const b=bul[i];if(w.col)b.m.material=colMat(w.col);if(w.thin)b.m.scale.set(.06,.06,1.6);if(w.big)b.m.scale.set(.45,.45,.45)}}catch(e){}return r}}
+{const _ss=sndShot;sndShot=function(id,v){const c=WC[String(id).split('|')[0]];if(c==='bow'){tn(320,.08,.12*(v===undefined?1:v),'triangle',140);nz(.06,.2*(v===undefined?1:v),2500,1,'bandpass',900);return}if(c==='flam'){nz(.12,.32*(v===undefined?1:v),500,1,'lowpass',200);return}return _ss.apply(this,arguments)}}
+// --- Fahrzeuge: zweite Runde ---
+Object.assign(VT,{
+ Zukunft:{o:{w:2.4,l:4.8,bh:.5,by:.4,ch:.45,cl:2.2,cz:-.2,wz:1.65,wr:.42},max:48,acc:34,turn:2.2,rw:1.4,price:12000},
+ 'Film & Serie':{o:{w:2.3,l:4.7,bh:.7,by:.45,ch:.6,cl:2.2,cz:-.2,wz:1.55,wr:.44},max:40,acc:26,turn:2,rw:1.4,price:9000},
+ 'Bau & Farm':{o:{w:2.7,l:6,bh:1.8,by:1,ch:1,cl:1.8,cz:1.8,wz:2,wr:.9},max:16,acc:8,turn:1.2,rw:2.4,price:4000},
+ Rallye:{o:{w:2.2,l:4.2,bh:.8,by:.6,ch:.6,cl:1.9,cz:-.1,wz:1.4,wr:.5},max:42,acc:28,turn:2.3,rw:1.4,price:6500},
+ Western:{o:{w:2.2,l:4.6,bh:1,by:.6,ch:1,cl:2.1,cz:-.2,wz:1.5,wr:.62},max:20,acc:10,turn:1.6,rw:1.5,price:2400}});
+VCL.splice(VCL.indexOf('Motorrad'),0,'Zukunft','Film & Serie','Western','Bau & Farm','Rallye');
+{const vh=n=>{let h=(n+7)*2246822519>>>0;h^=h>>>15;h=Math.imul(h,2654435761)>>>0;return h/4294967296};let vi=Object.values(KD).filter(k=>k.nv).length;
+ const V2={
+ Zukunft:'Neon-Gleiter:2:gs,Cyber-Coupé:3:gs,Photon GT:3:gs,Quantum X:3:gst,Hover-Flitzer:2:g,Mars-Rover:1:rb:Offroad,Mondbuggy:1:r:Offroad,Raumhafen-Taxi:1:gl:Limousine:f5c518,Plasma-Racer:3:gs:Rennwagen,Orbit-Van:2:g:Van:cfd8dc,Stern-Kreuzer:3:gs:Limousine:222a44,Android-SUV:2:gb:SUV:9aa3ad',
+ 'Film & Serie':'Zeitreise-Coupé:3:g:Sportwagen:c0c0c0,Geisterjäger-Kombi:2:rl:Van:f2f2f2,Agentenwagen:3:s:Supersport:9aa3ad,Mystery-Van:1:t:Van:4fb3a3,Heldenmobil Nachtfalke:3:gs:Supersport:15171c,Rotes Rennmonster:2:s:Sportwagen:d01c2a,Kult-Käfer:1:t:Kleinwagen:f5c518,Mafia-Limousine:2:f:Oldtimer:111111,Dino-Safari-Jeep:1:rb:SUV:7a5a2a,Wüsten-Racer:2:rs:Rallye:d9a05b,Blechbüchse:0:f:Oldtimer:8a8a8a,Piraten-Buggy:1:r:Offroad:5a3a1a,Schulbus-Gelb:0:c:Lkw & Bus:f5c518,Kuchen-Lieferwagen:0:c:Van:f4b6c8,Bank-Fluchtwagen:2:s:Muscle:2a2a2a,Streifen-Flitzer:1:t:Sportwagen:d01c2a,Rallye-Legende:3:ts:Rallye:1e66e0,Taxi Gold:3:g:Limousine:d4a017,Hollywood-Cabrio:2:ft:Oldtimer:e87aa5,Muskel-Held:3:ths:Muscle:1a1a1a,Kommissar-Wagen:1:l:Limousine:2a3a5a,Superhelden-Truck:2:gb:SUV:2a4aa0,Zombie-Pickup:2:brc:Pickup:4a4a3a,Apokalypse-Interceptor:3:sbh:Muscle:2a2a2a,Kriegs-Rig:3:brc:Lkw & Bus:5a4a3a',
+ Western:'Planwagen-Pickup:0:rc:Pickup:8a6a3a,Sheriff-Wagen:1:f:Oldtimer:3a2a1a,Goldgräber-Karre:0:r,Postkutschen-Bus:1:c:Western:7a4a22,Saloon-Cabrio:2:ft:Oldtimer:a02a2a,Viehtransporter:1:c:Lkw & Bus:8a6a3a,Planwagen Premium:2:rc:Western:d8c8a0,Banditenross:2:b',
+ 'Bau & Farm':'Bagger:0:b:Bau & Farm:e6c229,Radlader:1:b:Bau & Farm:e69a29,Kipper XL:1:c:Bau & Farm:d8d8d8,Mähdrescher:1:c:Bau & Farm:3a9a3a,Betonmischer:0:c:Bau & Farm:aaaaaa,Kranwagen:2:r:Bau & Farm:e6c229,Dumper:2:c:Bau & Farm:e69a29,Straßenwalze:0:b:Bau & Farm:e6c229,Müll-Presse:1:c:Bau & Farm:2e8b3a,Schneepflug:1:b:Bau & Farm:e66a29',
+ Rallye:'Schotter-Schreck:1:rs,Dakar-Jäger:2:rb,Waldrennen:1:s,Dünen-Rakete:2:s,Eis-Rallye:2:ts,Pistenkönig:3:gts,Safari-Rallye:2:rb,Berg-Hupfer:1:s',
+ Kleinwagen:'Mini-Cabrio:1:t,Stadtfuchs:0,Zuckerwürfel:1,Knutschkugel:2:g',Limousine:'Staatskarosse:3:g,Geschäftsmann:1,Hochzeitswagen:2:t:Limousine:f8f8f8,Ministerlimo:2',SUV:'Safari-Titan:2:rb,Polar-SUV:1:b,Schlossherr:3:bg,Förster:0:r',
+ Sportwagen:'Drift-Teufel:2:s,Nacht-GT:2:t,Blitzkomet:3:sg,Straßenpirat:1:s,Gelbe Gefahr:1:s:Sportwagen:f5c518,Silberstreif:2:t',Supersport:'Hyperion:3:sg,Titanium R:3:s,Chimera:2:st,Nebula:3:g',Muscle:'Straßenkönig:2:th,Höllenschlund:3:thg,Rostlaube V8:0:h,Blitzableiter:1:t',
+ Elektro:'Voltaris:2:g,Eco-Flitzer:0:g,Strom-SUV:2:g:SUV,Prisma:3:gt',Rennwagen:'Silberpfeil F1:3:s,Grand-Prix-Legende:2:s,Sprint-Kart:0:s:Rennwagen',Offroad:'Dschungelbulle:1:b,Gletscherkrabbe:2:br,Felsbrecher:3:brg,Sumpfbuggy:0:r',
+ 'Lkw & Bus':'Doppeldecker-Bus:1:c,Panzerlaster:3:cb,Kühl-LKW:1:c,Rennstall-Truck:2:c',
+ Spezial:'Eiscreme-Wagen:0:c:Spezial:f5e6c8,Foodtruck:1:c:Spezial:e6a23a,Leiter-Feuerwehr:2:lr:Spezial:c41e1e,Pannenhelfer:0:r:Spezial:f5c518,Zirkus-Lieferwagen:1:t:Spezial:a03a8a,Polizeitransporter:1:l:Spezial:2a3a5a,Wüsten-Taxi:0:r:Spezial:e6c23a,Kranken-Express:2:lg:Spezial:f5f5f5',
+ Militär:'Panzerwagen:2:b,Mannschaftswagen:1:c,Geländekraftwagen:1:r,Küstenpanzer:3:b,Gefechts-Quad:2',
+ Motorrad:'Café-Racer Gold:3,Chopper Eagle:3,Zeitreise-Bike:3,Cyber-Bike:3,Rallye-Moto:2,Quad:1,Schneemobil:1,Postbote-Roller:0,Straßenfeger-Bike:2,Neon-Roller:2,Rennmoped:0,Geisterreiter:3'};
+ for(const gc in V2){for(const e of V2[gc].split(',')){vi++;const p=e.split(':'),nm=p[0],tr=+p[1],fl=p[2]||'',tpl=p[3]||gc,T0=VT[tpl]||VT[gc],B0=VT[gc]||T0,r1=vh(vi),r2=vh(vi+300),r3=vh(vi+600),id='v'+vi.toString(36);
+  const k={n:nm,cls:gc,gc,tier:tr,nv:1,fl,t:'g',max:+(T0.max*(1+.06*tr)*(.94+r1*.12)).toFixed(1),acc:+(T0.acc*(1+.1*tr)*(.94+r2*.12)).toFixed(1),turn:+(T0.turn*(1+.03*tr)).toFixed(2),rw:T0.rw,price:Math.round(B0.price*TIERS[tr].pr*(.85+r3*.3)/10)*10,sc:.92+r1*.2};
+  if(gc==='Motorrad'){k.bike=1;k.max=+(B0.max*(1+.18*tr)*(.9+r1*.2)).toFixed(1);k.price=Math.round(B0.price*TIERS[tr].pr*(.6+r3*.9)/10)*10;if(/Moped|Roller/.test(nm)){k.sc=.85;k.max=Math.min(k.max,26)}if(nm==='Quad'||nm==='Schneemobil'){k.sc=1.15}}
+  else{k.o=Object.assign({},T0.o);const o=k.o,sw=.95+r1*.1,sl=.95+r2*.1;o.w=+(o.w*sw).toFixed(2);o.l=+(o.l*sl).toFixed(2);o.cl=+(o.cl*sl).toFixed(2);if(nm==='Sprint-Kart'){o.w=1.5;o.l=2.4;o.cl=.6;o.bh=.3;o.wr=.3;o.wz=.9;k.max=40;k.rw=1}
+   if(nm==='Doppeldecker-Bus'){o.l=9.5;o.cl=7;o.cz=0;o.bh=3.2;o.wz=3.2;o.w=2.7}if(nm==='Panzerlaster'||nm==='Kühl-LKW')o.l=8;if(fl.includes('l'))o.bar=1;if(p[4])k.c=parseInt(p[4],16);if(gc==='Militär')k.c=0x4b5d2a;
+   if(nm==='Bagger'||nm==='Radlader'){o.l=5.4;o.cl=1.6}}
+  KD[id]=k}}}
 
 // ===== RPG / Panzergranaten: Annaeherungszuender an Fahrzeugen + Explosion trifft auch Boote, Flugzeuge, Jets =====
 function rktProx(){for(let i=gr.length-1;i>=0;i--){const g=gr[i];if(!g.sh)continue;const p=g.m.position;let hit=false;
