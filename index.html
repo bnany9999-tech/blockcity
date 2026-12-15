@@ -1198,7 +1198,7 @@ function buildBase(ck,cx,cz){const y=H(cx,cz),fn=M(0x6a6f55),co=M(0x555a50),rw=M
  {const l=lms[lms.length-1];l.type='mafia';l.name='MAFIA-GARAGE';l.sx=gx;l.sz=gz+16;l.sa=PI}
  // Hof: Gratisfahrzeuge + Jet + Kisten
  [['sedan',0xd01c2a,-14,26],['scooter',0xffcc00,-4,26],['pickup',0x2e6f40,6,26]].forEach(([id,c,x,z])=>{const v=mkKind(id,c);v.position.set(x,0,z);v.rotation.y=PI;Object.assign(v.userData,{id,color:c,dead:0});scene.add(v);parked.push(v)});
- {const j=mkKind('jet');j.position.set(0,0,-20);j.rotation.y=PI;Object.assign(j.userData,{id:'jet',color:0,dead:0});scene.add(j);parked.push(j);bx(dark,0,.1,-20,18,.2,16)}
+ 
  for(let i=0;i<8;i++){const x=-38+i*3.2,m=bx(M(0x7a5a3a),x,.9,38,2,1.8,2,true);addCol(x,38,2,2,1.8,m,1e9)}
  for(let i=0;i<4;i++){const m=bx(M(0x555a60),30+i*3,.9,-38,1.6,1.8,1.6,true);addCol(30+i*3,-38,1.6,1.6,1.8,m,1e9)}
  [[-12,40],[12,40]].forEach(([x,z])=>{const g=mkPed(0x222222,0x111111,true);g.position.set(x,0,z);g.rotation.y=PI;scene.add(g);anim(g,0,0,true)});
