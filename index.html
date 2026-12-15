@@ -669,7 +669,7 @@ function spawnAmbient(){const P=pp(),a=rnd()*6.28,d=60+rnd()*130,x=P.position.x+
 $('hotbar').addEventListener('pointerdown',e=>{try{const t=e.target.closest&&e.target.closest('[data-i]');if(!t||paused||!running)return;e.preventDefault();const w=+t.dataset.i;if(WP[w]){if(own[WP[w].id]!==undefined){wi=w;holdW()}else story('Nicht gekauft – im Waffenladen erhältlich.')}}catch(er){}});
 // ===== Handy-Joystick (wie Brawl Stars) =====
 const JOY={on:false,x:0,y:0,m:0,id:null,cx:0,cy:0,R:52,en:true,kk:0,over:false,jt:0,
- k(){if(JOY.on&&JOY.over&&onFoot){const n=performance.now();if(n-JOY.jt>450){JOY.jt=n;jump()}}if(JOY.on&&!onFoot){K.w=JOY.y>.3;K.s=JOY.y<-.3;K.a=JOY.x<-.3;K.d=JOY.x>.3;JOY.kk=1}else if(JOY.kk){K.w=K.s=K.a=K.d=0;JOY.kk=0}}};
+ k(){if(JOY.on&&!onFoot){K.w=JOY.y>.3;K.s=JOY.y<-.3;K.a=JOY.x<-.3;K.d=JOY.x>.3;JOY.kk=1}else if(JOY.kk){K.w=K.s=K.a=K.d=0;JOY.kk=0}}};
 (function(){const z=$('jz'),b=$('jb'),k=$('jk');if(!z||!b||!k)return;
  const idle=()=>{JOY.cx=Math.max(70,innerWidth*.12);JOY.cy=innerHeight-185;put()};
  function put(){b.style.left=(JOY.cx-56)+'px';b.style.top=(JOY.cy-56)+'px'}
@@ -735,7 +735,7 @@ function foot(dt){const dd=pdead>0;
   else if(stun>0){stun-=dt}
   else{me.rotation.x=0;let mv=(K.w||K.arrowup?1:0)-(K.s||K.arrowdown?1:0),tr=(K.a||K.arrowleft?1:0)-(K.d||K.arrowright?1:0);
    if(JOY.on&&JOY.m>0){const des=camYaw+Math.atan2(-JOY.x,JOY.y),da=Math.atan2(Math.sin(des-fh),Math.cos(des-fh));fh+=da*Math.min(1,14*dt);mv=JOY.m*Math.max(0,1-Math.abs(da)/1.9);tr=0}else if(JOY.on){mv=0;tr=0}else fh+=tr*2.4*dt;
-   const wat0=H(me.position.x,me.position.z)<WL,sp=mv*(mv>0?(K.shift||sprintB?12:6.5):3.5)*(wat0?.45:1),nx=me.position.x+Math.sin(fh)*sp*dt,nz=me.position.z+Math.cos(fh)*sp*dt,bl=colAt(nx,nz,.5,me.position.y+.4),vb=!bl&&vehTop(nx,nz,.4)>me.position.y+.3;
+   const wat0=H(me.position.x,me.position.z)<WL,sp=mv*(mv>0?(K.shift||sprintB||(JOY.on&&JOY.over)?12:6.5):3.5)*(wat0?.45:1),nx=me.position.x+Math.sin(fh)*sp*dt,nz=me.position.z+Math.cos(fh)*sp*dt,bl=colAt(nx,nz,.5,me.position.y+.4),vb=!bl&&vehTop(nx,nz,.4)>me.position.y+.3;
    if(!bl&&!vb){me.position.x=nx;me.position.z=nz;stuckT=0}
    else if(vb&&mv<=0){stuckT=0}
    else if(bl&&mv>0&&bl.top>me.position.y+.6&&!bl.soft){climbing=true;jOff+=5.5*dt;mvy=0;stuckT=0;if(me.position.y+.4+5.5*dt*2>=bl.top){me.position.x+=Math.sin(fh)*1.0;me.position.z+=Math.cos(fh)*1.0;jOff=Math.max(jOff,bl.top-H(me.position.x,me.position.z)+.05)}}
@@ -1514,7 +1514,7 @@ function p2pRun(id){const hubId='blockcity6v1-'+id;let peer=null,conn=null,myId=
    c.on('close',retry);c.on('error',retry)});
   p.on('error',e=>{if(e&&e.type==='peer-unavailable'){stop();becomeHub()}else if(e&&(e.type==='network'||e.type==='server-error'||e.type==='socket-error'||e.type==='socket-closed')){if(++tries>3){if(!OL.okR)OL.st='fail';olTitle();dead=true;stop()}else retry()}})};
  OL.p2={up:0,send:o=>{mine=o},leave:()=>{dead=true;stop()}};becomeHub()}
-const PS={u:''};
+const PS={u:'',callT:0};
 const PVP={on:true,inv:0,lastU:'',lastN:'',lastT:0,hitT:new Map(),dpd:0,ram:new Map(),kills:0};
 function olSend(){const T0=OL.tp;if(!T0||OL.full||!OL.on)return;try{const P=pp(),o={u:OL.uid,n:OL.name,c:OL.col,t:OL.t,a:running?1:0,x:r20(P.position.x),y:r20(P.position.y),z:r20(P.position.z),r:Math.round(P.rotation.y*100)/100,v:onFoot?'':curId,vc:onFoot?0:(curCol|0),w:onFoot?String(curW().id):'',hp:Math.max(0,Math.round(hp)),pd:pdead>0?1:0,ap:apStr(AP),ps:PS.u||'',pv:PVP.on?1:0};OL.nzC=(OL.nzC||0)+1;if(OL.pz&&(OL.pz.n!==OL.pzS||OL.nzC%4===0)){o.pz=OL.pz;OL.pzS=OL.pz.n}if(OL.nz&&(OL.nz.n!==OL.nzS||OL.nzC%4===0)){o.nz=OL.nz;OL.nzS=OL.nz.n}if(NZ.out.length){const nn=performance.now();NZ.out=NZ.out.filter(q=>nn-q[7]<1500);if(NZ.out.length)o.hx={t:NZ.host?NZ.host.u:'',l:NZ.out.map(q=>q.slice(0,7))}}if(OL.sh)o.sh=OL.sh;{const nn=performance.now();if(OL.shl&&OL.shl.length){OL.shl=OL.shl.filter(q=>nn-q.t<700).slice(-6);if(OL.shl.length)o.sl=OL.shl.map(q=>[q.n,q.w,q.x,q.y,q.z,q.r])}if(OL.bml&&OL.bml.length){OL.bml=OL.bml.filter(q=>nn-q.t<900).slice(-5);if(OL.bml.length)o.bl=OL.bml.map(q=>[q.n,q.x,q.z,q.r])}}o.vd=onFoot?0:Math.round(dmg);if(OL.bm)o.bm=OL.bm;if(OL.ch)o.ch=OL.ch;T0.send(o)}catch(e){}}
 function olPeers(ch){if(!OL.on)return;const all=[];for(const p of ch.peers){if(p.kind!=='viewer'||!p.presence)continue;all.push(p)}
@@ -1561,7 +1561,18 @@ function psExit(msg){const e=psFind(PS.u);let x=me.position.x,z=me.position.z;if
   if(best){const k=KD[best.v],seats=(k.o&&k.o.l>=6)?3:1;let n=0;for(const e of OL.rem.values())if(e.ps===best.u)n++;
    if(n>=seats){story('Das Fahrzeug ist voll.',3);return}
    PS.u=best.u;PS.d0=dmg;PS.lv=undefined;me.visible=false;mvy=0;story('Du sitzt bei '+best.name+' im Fahrzeug. [E] = Aussteigen',4);try{olSend()}catch(er){}return}}}catch(er){globalThis.OLERR=er.stack}
- return _tc.apply(this,arguments)}}
+ const was=onFoot,r=_tc.apply(this,arguments);try{if(was&&onFoot&&running&&!paused&&pdead<=0&&!railRide&&!PS.u){if(!nzJack())psCall()}}catch(er){globalThis.OLERR=er.stack}return r}}
+// Gast: NPC-Auto des Gastgebers klauen (Gastgeber entfernt es, Gast faehrt es lokal)
+function nzJack(){if(!OL.on||!NZ.guest||!onFoot)return false;let best=null,bd=5;
+ for(const [key,g] of NZ.gh){if(g.kind!=='c'||g.st||!KD[g.k2]||KD[g.k2].t!=='g')continue;const d=Math.hypot(g.x-me.position.x,g.z-me.position.z);if(d<bd){bd=d;best=[key,g]}}
+ if(!best)return false;const key=best[0],g=best[1];nzSend(g,'j',0,0,0);NZ.jk.set(key,performance.now()+2500);NZ.grp.remove(g.m);NZ.gh.delete(key);
+ const col=Number.isFinite(g.col)?g.col:0xd01c2a,v=mkKind(g.k2,col);Object.assign(v.userData,{id:g.k2,color:col});v.position.set(g.x,0,g.z);v.rotation.y=g.r;take(v,'park');crime(12);return true}
+// Kein Fahrzeug in der Naehe und eigenes Auto weit weg: zweimal E ruft das eigene Auto
+function psCall(){const n=performance.now();if(!car.visible||cdead||vk.t!=='g')return;if(Math.hypot(car.position.x-me.position.x,car.position.z-me.position.z)<=40)return;
+ if(n<PS.callT){let x=me.position.x+Math.sin(fh)*5,z=me.position.z+Math.cos(fh)*5;if(colAt(x,z,1.5)||H(x,z)<WL+.3){x=me.position.x-Math.sin(fh)*5;z=me.position.z-Math.cos(fh)*5}
+  if(colAt(x,z,1.5)||H(x,z)<WL+.3){story('Hier ist kein Platz für dein Auto.',3);return}
+  car.position.set(x,H(x,z),z);ang=fh;mang=ang;car.rotation.set(0,ang,0);spd=0;cAir=false;cvy=0;PS.callT=0;story('Dein Auto wurde zu dir gebracht. Einsteigen mit [E].',4);return}
+ PS.callT=n+4000;story('Kein Fahrzeug in der Nähe. Nochmal [E] drücken: Dein Auto wird zu dir gebracht.',4)}
 {const _w7=weatherUpdate;weatherUpdate=function(dt){const r=_w7.apply(this,arguments);try{if(PS.u&&running){const e=psFind(PS.u);
  if(!e||!e.v||!e.a||pdead>0){const wr=PS.lv>=85&&pdead<=0;psExit(pdead>0?'':wr?'Das Auto ist explodiert!':'Der Fahrer ist ausgestiegen – du steigst aus.');if(wr)hurt(70)}
  else{const vd=e.vd||0;if(PS.lv===undefined)PS.lv=vd;if(vd>PS.lv)hurt((vd-PS.lv)*.8);PS.lv=vd;dmg=vd;me.position.set(e.x,e.y,e.z);me.visible=false;fh=e.r;mvy=0;jOff=0;for(const k of ['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' ','shift'])K[k]=0}}}catch(er){globalThis.OLERR=er.stack}return r}}
@@ -1611,7 +1622,7 @@ function nzApplyEv(ev){const id=+ev[1],how=String(ev[2]),dm=+ev[3]||0,vx=+ev[4]|
   if(k==='p'){if(u.lie||u.dead||u.fly)return;if(how==='b'){u.hp-=dm;bloodAt(o.position.x,o.position.y+1.2,o.position.z,5,.5);if(u.hp<=0)launch(o,vx*.05,vz*.05,5)}else launch(o,vx,vz,how==='x'?12:how==='r'?8:4)}
   else if(k==='a'){if(u.dead)return;if(how==='x'){if(u.big){u.hp-=160;if(u.hp<=0)killAnimal(o)}else killAnimal(o)}else{u.hp-=how==='r'?999:dm;bloodAt(o.position.x,o.position.y+.8,o.position.z,5,.5);if(u.hp<=0)killAnimal(o)}}
   else if(k==='f'){if(u.dead)return;if(how==='x'||how==='r')killFoe(o);else{u.hp-=dm;if(u.hp<=0)killFoe(o);else if(u.team==='thug')u.guard=0}}
-  else if(k==='c'){if(u.dead)return;if(how==='x')killNpcCar(o);else{u.hp-=how==='r'?dm:dm*.3;spawn(o.position.x,o.position.y+1,o.position.z,0,3,0,0xffaa33,.3,.3);if(u.hp<=0)killNpcCar(o)}}
+  else if(k==='c'){if(u.dead)return;if(how==='j'){const i=traf.indexOf(o);if(i<0)return;if(u.driver){if(u.patrol)dropCopCorpse(o);else ejectDriver(o)}traf.splice(i,1);scene.remove(o)}else if(how==='x')killNpcCar(o);else{u.hp-=how==='r'?dm:dm*.3;spawn(o.position.x,o.position.y+1,o.position.z,0,3,0,0xffaa33,.3,.3);if(u.hp<=0)killNpcCar(o)}}
   else if(k==='h'){if(heli!==o)return;hitHeli(how==='x'?30:dm*.3)}
   else if(k==='n'){if(nboats.indexOf(o)<0)return;boatDmg(o,how==='x'?160:how==='r'?dm:dm*.6,'n')}
   else if(k==='w'){if(airs.indexOf(o)<0)return;u.hp-=(how==='x'?60:dm);if(u.hp<=0)killAir(o)}
@@ -1636,7 +1647,8 @@ function nzClear2(){for(const g of NZ2.gh.values())NZ2.grp.remove(g.m);NZ2.gh.cl
 function nzIngest(M,nz,now,pre,owner){const sm=M===NZ?NZ.snm:NZ2.snm;if(sm.get(pre)===nz.n)return;sm.set(pre,nz.n);
  M.mk=0;const seen=new Set();
  const up=(key,kind,id,x,z,r,col,k2,stt,vx,vz,yy,hpv)=>{key=pre+key;if(![x,z,r].every(Number.isFinite))return;vx=Number.isFinite(vx)?vx:0;vz=Number.isFinite(vz)?vz:0;seen.add(key);let g=M.gh.get(key);
-  if(!g){if(M.mk>=6)return;M.mk++;const m=nzMake(kind,id,col,k2);if(!m)return;M.grp.add(m);g={m,kind,id,k2,o:owner||'',x,z,r,tx:x,tz:z,tr:r,vx:0,vz:0,at:now,ex:0,ez:0,hc:0,st:0,ph:0,ya:undefined};m.position.set(x,H(x,z),z);M.gh.set(key,g)}
+  if(!g&&M===NZ&&NZ.jk&&NZ.jk.get(key)>now)return;
+  if(!g){if(M.mk>=6)return;M.mk++;const m=nzMake(kind,id,col,k2);if(!m)return;M.grp.add(m);g={m,kind,id,k2,col,o:owner||'',x,z,r,tx:x,tz:z,tr:r,vx:0,vz:0,at:now,ex:0,ez:0,hc:0,st:0,ph:0,ya:undefined};m.position.set(x,H(x,z),z);M.gh.set(key,g)}
   else{g.ex=g.x-x;g.ez=g.z-z;if(Math.hypot(g.ex,g.ez)>25){g.ex=g.ez=0}}
   g.miss=0;g.tx=x;g.tz=z;g.tr=r;g.vx=vx;g.vz=vz;g.at=now;g.st=stt?1:0;if(Number.isFinite(yy))g.ya=yy;g.hp=Number.isFinite(hpv)?hpv:undefined};
  const L=(a,n)=>Array.isArray(a)?a.slice(0,n):[];
@@ -1698,7 +1710,7 @@ function ghostBullet(p,b){const gl=nzG();if(!gl.length)return false;
 {const _f2=fire;fire=function(){const w=curW(),f0=fcd;const r=_f2.apply(this,arguments);try{if(w&&w.melee&&onFoot&&(fcd>f0+.001||(f0<=0&&fcd>0))){const P=pp(),dx=Math.sin(fh),dz=Math.cos(fh),mx=P.position.x+dx*1.2,mz=P.position.z+dz*1.2;
  for(const g of nzG()){if(g.st)continue;const R=(g.kind==='p'||g.kind==='f')?1.4:g.kind==='a'?1.9:0;if(!R||Math.hypot(g.x-mx,g.z-mz)>R)continue;if(g.kind==='p')crime(6);nzSend(g,'m',w.dmg||10,dx*6,dz*6)}}}catch(e){}return r}}
 {const _bm=boom;boom=function(x,z,r,byP){const rv=_bm.apply(this,arguments);try{if(byP)for(const g of nzG()){if(g.st)continue;if(g.kind==='w')continue;const R=g.kind==='p'?r*1.5:(g.kind==='c'||g.kind==='k')?r:g.kind==='h'?r*1.5:r*1.3;if(Math.hypot(g.x-x,g.z-z)>=R)continue;const a=Math.atan2(g.x-x,g.z-z);if(g.kind==='p')crime(4);nzSend(g,'x',30,Math.sin(a)*16,Math.cos(a)*16)}}catch(e){}return rv}}
-NZ.cl=0;
+NZ.cl=0;NZ.jk=new Map();
 function nzFrame(dt){if(!OL.on||!running){if(NZ.gh.size)nzClear();NZ.guest=false;OL.nz=null;OL.pz=null;nzClear2();return}
  NZ.chk-=dt;if(NZ.chk<=0){NZ.chk=.5;NZ.host=nzHost()}
  const h=NZ.host,fresh=!!(h&&h.nz&&performance.now()-h.nzAt<1500);
