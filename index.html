@@ -1813,7 +1813,7 @@ function tapVeh(cx,cy){if(!running||paused||!onFoot||pdead>0||railRide||PS.u)ret
   _t-=dt;if(_t<=0){_t=.25;_ns=false;if(onFoot&&!PS.u&&!railRide){for(const l of lms)if((l.type==='garage'||l.type==='gun'||l.type==='super'||l.type==='club'||l.type==='mafia'||l.type==='clothes'||l.type==='salon')&&near(me,l.cx,l.cz-3,10)){_ns=true;break}if(!_ns&&nearTrainStop())_ns=true}}
   setB('be',!onFoot||!!PS.u||!!railRide||_ns);setB('bn',!onFoot);setB('bd',!onFoot);setB('bk',onFoot&&!PS.u)}catch(er){}return r}}
 // Waffe in der Hand anderer Spieler sichtbar machen
-{const _of3=olFrame;olFrame=function(dt){_of3.apply(this,arguments);try{for(const e of OL.rem.values()){if(!e.ped)continue;const w=(!e.v&&e.a&&!e.pd)?(e.w||''):'';if(e.wH===w)continue;e.wH=w;const a=e.ped.userData&&e.ped.userData.arms&&e.ped.userData.arms[1];if(!a)continue;if(e.hm){a.remove(e.hm);e.hm=null}const m=gunMesh(w);if(m){a.add(m);e.hm=m}}}catch(er){}}}
+{const _of3=olFrame;olFrame=function(dt){_of3.apply(this,arguments);try{for(const e of OL.rem.values()){if(!e.ped)continue;const w=(!e.v&&e.a&&!e.pd)?(e.w||''):'';if(e.wH===w)continue;e.wH=w;const a=e.ped.userData&&e.ped.userData.arms&&e.ped.userData.arms[1];if(!a)continue;if(e.hm){a.remove(e.hm);e.hm=null}const m=gunMesh(w);a.rotation.z=m&&m.userData.hand||0;if(m){a.add(m);e.hm=m}}}catch(er){}}}
 
 // ===== Magazine: unendlich Munition, aber nachladen wenn das Magazin leer ist (automatisch) =====
 const MAG={pistol:12,smg:40,ar:30,rpg:2},MAGT={pistol:1.2,smg:1.8,ar:2,rpg:2.4},mag={},RL={id:'',t:0};
@@ -1889,11 +1889,11 @@ const WGL=[0x39e6ff,0xff4fd8,0x4dff6a,0xffa23a];
 function wCol(w,r){const t=TIERS[w.tier||0];switch(r){case'm':return'#6b6b6b';case'b':return'#262626';case'g':return'#a6a6a6';case'f':return(w.k||0)%3===0?'#7a4a22':'#333333';case'w':return'#7a4a22';case'a':return t.c;case's':return'#6ec6ff';case'e':return'#'+WGL[(w.k||0)%4].toString(16).padStart(6,'0')}return'#888'}
 const WMC={};function wMat(w,r){const c=wCol(w,r),k=c;if(!WMC[k])WMC[k]=r==='e'?new T.MeshBasicMaterial({color:c}):M(c);return WMC[k]}
 function gunMesh(id){const w=WIX[id];if(!w)return null;const g=new T.Group();
- if(id==='gren'||id==='molo'){const m=new T.Mesh(box,M(id==='molo'?0xcc6a1a:0x2f5d2f));const d=id==='molo'?[.12,.28,.12]:[.14,.14,.14];m.scale.set(d[0],d[1],d[2]);m.position.set(0,-.78,d[2]/2-.1);return m}
+ if(id==='gren'||id==='molo'){const m=new T.Mesh(box,M(id==='molo'?0xcc6a1a:0x2f5d2f));const d=id==='molo'?[.12,.28,.12]:[.14,.14,.14];m.scale.set(d[0],d[1],d[2]);m.position.set(0,-.82,0);return m}
  const ps=wParts(w);if(!ps)return null;const u=.05;
  for(const p of ps){const m=new T.Mesh(box,wMat(w,p[5]));m.scale.set(p[4]*u,p[3]*u,p[2]*u);m.position.set(0,-(p[1]+p[3]/2)*u,(p[0]+p[2]/2)*u);g.add(m)}
- g.position.set(0,-.72,-.1);return g}
-holdW=function(){const a=me.userData.arms[1];if(handM){a.remove(handM);handM=null}const m=gunMesh(curW().id);if(m){a.add(m);handM=m}};
+ g.rotation.x=w.melee?.9:Math.PI/2;g.position.set(0,-.7,0);g.userData.hand=w.melee?0:-.2;return g}
+holdW=function(){const a=me.userData.arms[1];if(handM){a.remove(handM);handM=null}const m=gunMesh(curW().id);a.rotation.z=m&&m.userData.hand||0;if(m){a.add(m);handM=m}};
 function wIcon(w){const c=document.createElement('canvas');c.width=36;c.height=24;const x=c.getContext('2d');
  if(w.id==='fist'){x.fillStyle='#e0b48a';x.fillRect(10,6,16,12);x.fillStyle='#b98a62';x.fillRect(10,14,16,4);return c.toDataURL()}
  if(w.id==='gren'||w.id==='molo'){x.fillStyle=w.id==='molo'?'#d8d8d8':'#3c7a2c';x.fillRect(13,6,10,14);x.fillStyle=w.id==='molo'?'#d33':'#27561c';x.fillRect(13,6,10,4);x.fillStyle='#ff9a1f';x.fillRect(16,2,4,4);return c.toDataURL()}
