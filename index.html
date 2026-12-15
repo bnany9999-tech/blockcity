@@ -1811,6 +1811,16 @@ function tapVeh(cx,cy){if(!running||paused||!onFoot||pdead>0||railRide||PS.u)ret
   setB('be',!onFoot||!!PS.u||!!railRide||_ns);setB('bn',!onFoot);setB('bd',!onFoot);setB('bk',onFoot&&!PS.u)}catch(er){}return r}}
 // Waffe in der Hand anderer Spieler sichtbar machen
 {const _of3=olFrame;olFrame=function(dt){_of3.apply(this,arguments);try{for(const e of OL.rem.values()){if(!e.ped)continue;const w=(!e.v&&e.a&&!e.pd)?(e.w||''):'';if(e.wH===w)continue;e.wH=w;const a=e.ped.userData&&e.ped.userData.arms&&e.ped.userData.arms[1];if(!a)continue;if(e.hm){a.remove(e.hm);e.hm=null}const d=HW[w];if(d){const m=new T.Mesh(box,M(w==='molo'?0xcc6a1a:w==='gren'?0x2f5d2f:0x222222));m.scale.set(d[0],d[1],d[2]);m.position.set(0,-.78,d[2]/2-.1);a.add(m);e.hm=m}}}catch(er){}}}
+
+// ===== Magazine: unendlich Munition, aber nachladen wenn das Magazin leer ist (automatisch) =====
+const MAG={pistol:12,smg:40,ar:30,rpg:2},MAGT={pistol:1.2,smg:1.8,ar:2,rpg:2.4},mag={},RL={id:'',t:0};
+const magOf=id=>mag[id]===undefined?MAG[id]:mag[id];
+function wpTxt(w){if(w.melee)return w.n;if(MAG[w.id])return w.n+' '+(RL.t>0&&RL.id===w.id?'⟳ lädt nach …':magOf(w.id)+'/'+MAG[w.id])+' · ∞';return w.n+' · ∞'}
+function startReload(w){if(RL.t>0&&RL.id===w.id)return;RL.id=w.id;RL.t=MAGT[w.id]||1.5;try{if(SND.ctx){tn(240,.07,.14,'square');tn(180,.06,.1,'square',undefined,.09)}}catch(e){}}
+{const _fm=fire;fire=function(){const w=curW();if(onFoot&&MAG[w.id]&&own[w.id]!==undefined){if(RL.t>0)return;if(magOf(w.id)<=0){startReload(w);return}
+  const f0=fcd,r=_fm.apply(this,arguments);if(fcd>f0+.001||(f0<=0&&fcd>0)){mag[w.id]=magOf(w.id)-1;if(mag[w.id]<=0)startReload(w)}return r}return _fm.apply(this,arguments)}}
+{const _wm=weatherUpdate;weatherUpdate=function(dt){const r=_wm.apply(this,arguments);try{if(running&&!paused){const w=curW();if(RL.t>0){if(RL.id!==w.id||!onFoot)RL.t=0;else{RL.t-=DTR;if(RL.t<=0){RL.t=0;mag[RL.id]=MAG[RL.id];try{if(SND.ctx){tn(520,.05,.12,'square');tn(700,.05,.1,'square',undefined,.07)}}catch(e){}}}}
+  else if(onFoot&&MAG[w.id]&&own[w.id]!==undefined&&magOf(w.id)<=0)startReload(w)}}catch(er){globalThis.OLERR=er.stack}return r}}
 // Hooks fuer Schuesse und Explosionen
 {const _fo=fire;fire=function(){const f0=fcd;const r=_fo.apply(this,arguments);try{if(OL.tp&&OL.on&&(fcd>f0+.001||(f0<=0&&fcd>0))){const P=pp();OL.sh={n:++OL.nf,w:onFoot?String(curW().id):(vk.tank?'tank':vk.t==='a'?'air':'pistol'),x:r20(P.position.x),y:r20(P.position.y),z:r20(P.position.z),r:Math.round((onFoot?fh:ang)*100)/100};(OL.shl=OL.shl||[]).push(Object.assign({t:performance.now()},OL.sh));if(OL.shl.length>8)OL.shl.shift()}}catch(e){}return r}}
 {const _bo=boom;boom=function(x,z,r){try{if(OL.tp&&OL.on){OL.bm={n:++OL.nb,x:r20(x),z:r20(z),r:Math.round((r||8)*10)/10};(OL.bml=OL.bml||[]).push(Object.assign({t:performance.now()},OL.bm));if(OL.bml.length>8)OL.bml.shift()}}catch(e){}return _bo.apply(this,arguments)}}
@@ -2245,7 +2255,7 @@ function frame(t){if(!BG.on)requestAnimationFrame(frame);let dt=Math.min((t-last
   const nc=nearCity(P.position.x,P.position.z),inC=isCity(Math.floor(P.position.x/CELL),Math.floor(P.position.z/CELL));
   $('where').textContent=WXL+(inC&&nc?nc.c.name:'Wildnis')+' · '+(BN[biomeAt(P.position.x,P.position.z)]||'')+(wanted>0?' · '+(wanted>=5?'Militär':'Polizei'):'')+(oxy<12?' · Luft '+Math.max(0,Math.ceil(oxy)):'')+(gps?' · Navi '+Math.round(Math.hypot(gps.x-P.position.x,gps.z-P.position.z))+' m':'')+(hidden&&wanted>0?' · versteckt':'');
   $('money').textContent='$ '+money+' · Chaos '+chaos;$('stars').textContent='★'.repeat(wanted)+'☆'.repeat(5-wanted);$('stars').style.color=wanted?(wanted>=5?'#9f9':'#ff5252'):'#fff8';
-  const w=curW();$('wp').textContent=w.n+(w.melee?'':' · ∞');
+  const w=curW();$('wp').textContent=wpTxt(w);
   $('speed').textContent=onFoot?'':Math.round(Math.abs(spd)*3.6)+' km/h'+(air?' · '+Math.round(car.position.y-H(car.position.x,car.position.z))+' m · Schub '+Math.round(thr*100)+'%':'');
   $('hp').children[0].style.width=Math.max(0,hp)+'%';$('cd').children[0].style.width=(100-dmg)+'%';$('nt').children[0].style.width=nitro+'%';
   updHotbar();mmT-=dt;if(mmT<=0){mmT=.25;drawMM()}
