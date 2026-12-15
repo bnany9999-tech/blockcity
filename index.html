@@ -1235,6 +1235,8 @@ function buildBase(ck,cx,cz){const y=H(cx,cz),fn=M(0x6a6f55),co=M(0x555a50),rw=M
  // Garage (Festungshalle)
  const gx=-26,gz=-22;shop({ents:[],lm:[],cols:fixed},'garage',gx,gz);
  {const l=lms[lms.length-1];l.type='mafia';l.name='MAFIA-GARAGE';l.sx=gx;l.sz=gz+16;l.sa=PI}
+ // Waffenladen (V164) direkt neben der Garage
+ shop({ents:[],lm:[],cols:fixed},'gun',-gx,gz);{const l=lms[lms.length-1];l.name='WAFFENLADEN'}
  // Hof: Gratisfahrzeuge + Jet + Kisten
  [['sedan',0xd01c2a,-14,26],['scooter',0xffcc00,-4,26],['pickup',0x2e6f40,6,26]].forEach(([id,c,x,z])=>{const v=mkKind(id,c);v.position.set(x,0,z);v.rotation.y=PI;Object.assign(v.userData,{id,color:c,dead:0});scene.add(v);parked.push(v)});
  
