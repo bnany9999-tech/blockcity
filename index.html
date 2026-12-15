@@ -433,7 +433,7 @@ const me=mkPed(0xff8a1a,0x2c3e50,false,false);scene.add(me);const chuteM=new T.G
 // ===== Zustand =====
 let running=false,paused=false,last=performance.now(),ang=PI,mang=PI,spd=0,money=500,heat=0,hp=100,pdead=0,chaos=0,shake=0,fcd=0,gcd=0,tm=0,alarm=0,aimT=0,nitro=100,dmg=0,cdead=false,skinDirty=false,onFoot=true,fh=0,mph=0,mvy=0,chute=false,mgr=true,jOff=0,jp=0,jr=0,thr=0,stun=0,mfly=0,mvx=0,mvz=0,sprintB=false,boostB=false,driftB=false,mdown=false,stolen=0,copStolen=0,robbed=0,bountyDone=0,crimeT=99,skT=0,heliCd=0,copT=0,carT=0,spawnT=0;
 let lastG=null,lastX=0,lastZ=0,insideT=0,hbSig='',hidden=false,cAir=false,cvy=0,unseenT=0,lastKnown={x:0,z:0},oxy=12,stuckT=0,drownT=0,carried=null,gps=null,cargo=[],heist=null,ejet=null,jetT=15;
-let camYaw=0,camPitch=.35,camDist=1,camIdle=9,drag=false;
+let fpHid=false,camYaw=0,camPitch=.35,camDist=1,camIdle=9,drag=false;
 const K={},parts=[],fbs=[],gr=[],pend=[],bul=[],ebul=[],spl=[],fires=[],foes=[],pcars=[],parked=[],traf=[],peds=[],cgs=[];let heli=null;
 // Waffen
 const WP=[
@@ -2266,24 +2266,27 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='o'||(k==='esc
 addEventListener('keyup',e=>K[e.key.toLowerCase()]=0);
 addEventListener('mousedown',e=>{if(e.target.tagName!=='CANVAS')return;if(e.button===0)mdown=true;if(e.button===2){drag=true;camIdle=0}});addEventListener('mouseup',e=>{mdown=false;drag=false});addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('mousemove',e=>{if(drag){camYaw-=e.movementX*.005*SET.sens;camPitch=Math.max(.05,Math.min(1.3,camPitch+e.movementY*.004*SET.sens));camIdle=0}});
-addEventListener('wheel',e=>{if(e.ctrlKey||paused)return;if(e.shiftKey){camDist=Math.max(.5,Math.min(2.5,camDist+e.deltaY*.001))}else{cycleW(e.deltaY>0?1:-1)}},{passive:true});
+addEventListener('wheel',e=>{if(e.ctrlKey||paused)return;if(e.shiftKey){camDist=Math.max(.1,Math.min(2.5,camDist+e.deltaY*.001))}else{cycleW(e.deltaY>0?1:-1)}},{passive:true});
 let tdrag=null;addEventListener('touchstart',e=>{if(e.target.tagName==='CANVAS'&&!tdrag){const t=e.changedTouches[0];tdrag={x:t.clientX,y:t.clientY,id:t.identifier,x0:t.clientX,y0:t.clientY,t0:performance.now()}}});
 addEventListener('touchmove',e=>{if(tdrag){let t=null;for(const q of e.changedTouches)if(q.identifier===tdrag.id)t=q;if(!t)return;camYaw-=(t.clientX-tdrag.x)*.006*SET.sens;camPitch=Math.max(.05,Math.min(1.3,camPitch+(t.clientY-tdrag.y)*.004*SET.sens));tdrag.x=t.clientX;tdrag.y=t.clientY;camIdle=0}});addEventListener('touchend',e=>{if(tdrag)for(const q of e.changedTouches)if(q.identifier===tdrag.id){const td=tdrag;tdrag=null;try{if(performance.now()-td.t0<350&&Math.hypot(q.clientX-td.x0,q.clientY-td.y0)<14)tapVeh(q.clientX,q.clientY)}catch(er){globalThis.OLERR=er.stack}}});addEventListener('touchcancel',()=>tdrag=null);
 [['bl','a'],['br','d'],['bg','w'],['bb','s']].forEach(([id,k])=>{const el=$(id),on=e=>{e.preventDefault();K[k]=1},off=e=>{e.preventDefault();K[k]=0};el.addEventListener('touchstart',on);el.addEventListener('touchend',off);el.addEventListener('touchcancel',off)});
 [['bs',v=>mdown=v],['bsp',v=>{sprintB=v;K.shift=v}],['bn',v=>boostB=v],['bd',v=>{driftB=v;K[' ']=v}]].forEach(([id,f])=>{const el=$(id);el.addEventListener('touchstart',e=>{e.preventDefault();f(true)});el.addEventListener('touchend',()=>f(false))});
 $('bf').addEventListener('touchstart',e=>{e.preventDefault();throwG('gren')});$('be').addEventListener('touchstart',e=>{e.preventDefault();toggleCar()});$('bj').addEventListener('touchstart',e=>{e.preventDefault();jump();K[' ']=1});$('bj').addEventListener('touchend',()=>K[' ']=0);$('bk').addEventListener('touchstart',e=>{e.preventDefault();startBounty()});$('bq').addEventListener('touchstart',e=>{e.preventDefault();cycleW(1)});
 $('go').onclick=()=>{try{if(coarse){const de=document.documentElement,r=de.requestFullscreen?de.requestFullscreen():null;Promise.resolve(r).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}}catch(er){}sndInit();$('go').textContent='Lade Welt …';setTimeout(()=>{const P=me;for(let i=0;i<60;i++)streamChunks(P,10);$('title').style.display='none';running=true;last=performance.now();holdW();story(MS[0].t+'\n'+MS[0].s)},30)};
+// Pinch-Zoom + V = Ego-Perspektive
+{let pd0=0;addEventListener('touchmove',e=>{if(e.touches.length>=2&&e.touches[0].target.tagName==='CANVAS'&&e.touches[1].target.tagName==='CANVAS'){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pd0>0&&d>0)camDist=Math.max(.1,Math.min(2.5,camDist*pd0/d));pd0=d}else pd0=0},{passive:true});addEventListener('touchend',()=>{pd0=0})}
+addEventListener('keydown',e=>{if(e.key&&e.key.toLowerCase()==='v'&&running&&!paused&&!e.repeat&&onFoot)camDist=camDist<.25?1:.1});
 // ===== Kamera + Schleife =====
 let DTR=.016,DTS=1,DK=0,DKs=-1;
 function deathFx(r){const tg=pdead>0?.2:1;DTS+=(tg-DTS)*Math.min(1,r*(pdead>0?2.2:7));DK+=((pdead>0?1:0)-DK)*Math.min(1,r*(pdead>0?1.6:6));if(Math.abs(DK-DKs)>.02||(DK<.01&&DKs!==0)){DKs=DK<.01?0:DK;try{ren.domElement.style.filter=DK<.01?'':'grayscale('+DK.toFixed(2)+') contrast('+(1+.15*DK).toFixed(2)+')'}catch(e){}}}
 function frame(t){if(!BG.on)requestAnimationFrame(frame);let dt=Math.min((t-last)/1000,.05);last=t;DTR=dt;deathFx(dt);dt*=DTS;
  try{
  if(running&&!paused){update(dt);camIdle+=dt;
-  const P=pp(),air=!onFoot&&vk.t==='a',fa=onFoot?fh:ang;if((camIdle>2.5||!drag&&camIdle>2.5)&&!(onFoot&&JOY.en&&coarse)){let d=Math.atan2(Math.sin(fa-camYaw),Math.cos(fa-camYaw));camYaw+=d*Math.min(1,3*dt)}
+  const P=pp(),air=!onFoot&&vk.t==='a',fa=onFoot?fh:ang;const FP=onFoot&&camDist<.25;if(FP&&me.visible&&!PS.u&&!railRide){me.visible=false;fpHid=true}else if(!FP&&fpHid){fpHid=false;if(!PS.u&&!railRide&&onFoot)me.visible=true}if((camIdle>2.5||!drag&&camIdle>2.5)&&!FP&&!(onFoot&&JOY.en&&coarse)){let d=Math.atan2(Math.sin(fa-camYaw),Math.cos(fa-camYaw));camYaw+=d*Math.min(1,3*dt)}
   const DD=(onFoot?6:air?24:(vk.t==='s'?14:11))*camDist,pit=air?.2:camPitch,cy=Math.cos(pit);
   let cx=P.position.x-Math.sin(camYaw)*cy*DD,cz=P.position.z-Math.cos(camYaw)*cy*DD,cyy=P.position.y+(onFoot?1.8:2.5)+Math.sin(pit)*DD;
   cyy=Math.max(cyy,H(cx,cz)+1.5);cam.position.x+=(cx-cam.position.x)*Math.min(1,10*dt);cam.position.z+=(cz-cam.position.z)*Math.min(1,10*dt);cam.position.y+=(cyy-cam.position.y)*Math.min(1,10*dt);
-  cam.lookAt(P.position.x,P.position.y+1.8,P.position.z);
+  if(FP){const a=(camPitch-.5)*1.2,ca=Math.cos(a);cam.position.set(P.position.x+Math.sin(camYaw)*.25,P.position.y+1.75,P.position.z+Math.cos(camYaw)*.25);cam.lookAt(cam.position.x+Math.sin(camYaw)*ca*10,cam.position.y-Math.sin(a)*10,cam.position.z+Math.cos(camYaw)*ca*10)}else cam.lookAt(P.position.x,P.position.y+1.8,P.position.z);
   if(shake>0){cam.position.x+=(rnd()-.5)*shake;cam.position.y+=(rnd()-.5)*shake;shake=Math.max(0,shake-dt*2)}
   cam.fov=70+(onFoot?0:Math.abs(spd)*.35);cam.updateProjectionMatrix();
   const nc=nearCity(P.position.x,P.position.z),inC=isCity(Math.floor(P.position.x/CELL),Math.floor(P.position.z/CELL));
