@@ -86,6 +86,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <label><input type="checkbox" id="s4k"> 4K-Rendering (braucht starke GPU)</label>
 <label><input type="checkbox" id="sSh" checked> Schatten</label>
 <label><input type="checkbox" id="sJoy" checked> Joystick (Handy)</label>
+<button id="sReset" style="font-size:13px;padding:6px 10px">Spielstand löschen (Geld &amp; Waffen)</button>
 <label><input type="checkbox" id="sPvp" checked> PvP online (Spieler können sich gegenseitig treffen)</label>
 <label>Kamera-Empfindlichkeit <input type="range" id="sSens" min="0.3" max="2.5" step="0.1" value="1"></label>
 <label><input type="checkbox" id="sSnd" checked> Sound</label>
@@ -1840,6 +1841,14 @@ function rktProx(){for(let i=gr.length-1;i>=0;i--){const g=gr[i];if(!g.sh)contin
  for(const q of airs.slice())if(Math.hypot(q.position.x-x,q.position.z-z)<r+q.userData.r*.6&&(y===undefined||Math.abs(q.position.y-y)<q.userData.r*1.2)){q.userData.hp-=60;if(q.userData.hp<=0)killAir(q)}
  if(ejet&&near(ejet,x,z,r*1.2)&&(y===undefined||Math.abs(ejet.position.y-y)<14)){ejet.userData.hp-=60;if(ejet.userData.hp<=0){const e=ejet;ejet=null;scene.remove(e);jetT=60;chaos+=8;boom(e.position.x,e.position.z,10,true,e.position.y)}}}catch(er){}return rv}}
 {const _w12=weatherUpdate;weatherUpdate=function(dt){const r=_w12.apply(this,arguments);try{if(gr.length)rktProx()}catch(er){globalThis.OLERR=er.stack}return r}}
+
+// ===== Spielstand: Geld und gekaufte Waffen bleiben nach Neustart erhalten (localStorage dieses Browsers) =====
+const SAVEK='bc6save';
+function saveGame(){try{if(!running||!Number.isFinite(money))return;const w=[];for(const x of WP)if(own[x.id]!==undefined&&x.id!=='fist')w.push(x.id);localStorage.setItem(SAVEK,JSON.stringify({m:Math.max(0,Math.floor(money)),w,t:Date.now()}))}catch(e){}}
+try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv&&Number.isFinite(sv.m)){money=Math.max(0,Math.min(1e9,Math.floor(sv.m)));if(Array.isArray(sv.w))for(const id of sv.w)if(WP.some(x=>x.id===id))own[id]=Infinity}}catch(e){}
+{let _sv=0;const _w13=weatherUpdate;weatherUpdate=function(dt){const r=_w13.apply(this,arguments);try{_sv+=DTR;if(_sv>3){_sv=0;saveGame()}}catch(er){}return r}}
+addEventListener('pagehide',saveGame);addEventListener('visibilitychange',()=>{if(typeof document!=='undefined'&&document.hidden)saveGame()});
+{let ar=false;const b=$('sReset');if(b)b.onclick=()=>{if(!ar){ar=true;b.textContent='Wirklich löschen? Nochmal tippen';setTimeout(()=>{ar=false;b.textContent='Spielstand löschen (Geld & Waffen)'},4000);return}try{localStorage.removeItem(SAVEK)}catch(e){}location.reload()}}
 // Hooks fuer Schuesse und Explosionen
 {const _fo=fire;fire=function(){const f0=fcd;const r=_fo.apply(this,arguments);try{if(OL.tp&&OL.on&&(fcd>f0+.001||(f0<=0&&fcd>0))){const P=pp();OL.sh={n:++OL.nf,w:onFoot?String(curW().id):(vk.tank?'tank':vk.t==='a'?'air':'pistol'),x:r20(P.position.x),y:r20(P.position.y),z:r20(P.position.z),r:Math.round((onFoot?fh:ang)*100)/100};(OL.shl=OL.shl||[]).push(Object.assign({t:performance.now()},OL.sh));if(OL.shl.length>8)OL.shl.shift()}}catch(e){}return r}}
 {const _bo=boom;boom=function(x,z,r){try{if(OL.tp&&OL.on){OL.bm={n:++OL.nb,x:r20(x),z:r20(z),r:Math.round((r||8)*10)/10};(OL.bml=OL.bml||[]).push(Object.assign({t:performance.now()},OL.bm));if(OL.bml.length>8)OL.bml.shift()}}catch(e){}return _bo.apply(this,arguments)}}
