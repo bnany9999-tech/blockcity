@@ -99,6 +99,12 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 .rv7::after{content:'';position:absolute;top:-10%;bottom:-10%;width:35%;left:-60%;background:linear-gradient(100deg,transparent,#fffc,transparent);transform:skewX(-18deg);animation:rvsh 1.1s ease-in-out infinite;pointer-events:none;z-index:3}
 .rv7::before{content:'✦ ✧ ✦';position:absolute;right:4px;top:2px;font-size:12px;color:#fff;text-shadow:0 0 6px #fff,0 0 12px #ff8a1f;animation:rvtw .7s ease-in-out infinite;z-index:4;pointer-events:none}
 @keyframes rvg7{0%,100%{box-shadow:0 0 10px #ff8a1f,0 0 20px #ff3d9a,inset 0 0 10px #fff8}50%{box-shadow:0 0 28px #ffe14a,0 0 44px #ff3d9a,inset 0 0 20px #fffc}}
+.rs{position:relative!important;overflow:hidden}
+.rs5{background-image:linear-gradient(135deg,#ff4d78,#6e0c33)!important;box-shadow:inset 0 0 10px #ff9ab0aa;border-color:#ff8fab!important}
+.rs6{background-image:linear-gradient(120deg,#3dffe0,#7a5cff,#ff5ce1)!important;box-shadow:inset 0 0 10px #fff9;border-color:#fff!important}
+.rs7{background-image:linear-gradient(120deg,#ff8a1f,#ff3d9a,#ffe14a)!important;box-shadow:inset 0 0 12px #fffb;border-color:#fff!important}
+.rs::before{content:'✦';position:absolute;right:4px;top:2px;font-size:12px;color:#fff;text-shadow:0 0 6px #fff;z-index:4;pointer-events:none}
+.rs:hover{animation:rvg5 1.2s ease-in-out infinite}
 </style></head><body>
 <div id="hud"><canvas id="mm" width="150" height="150"></canvas><button id="gear" title="Einstellungen (O)">⚙</button><div id="where"></div>
 <div id="money">$ 0</div><div id="stars"></div><div id="wp"></div><div id="speed"></div>
@@ -1970,10 +1976,10 @@ function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL'
   const gr=document.createElement('div');gr.id='lkG';gr.style.cssText='overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));grid-auto-rows:92px;gap:6px;align-content:start;padding:2px;min-height:0';
   if(!list.length)gr.innerHTML='<div style="grid-column:1/-1;color:#cde;padding:20px;text-align:center">'+(tab==='lager'?'Das Lager ist leer. Gekaufte Waffen ohne Platz in der Ausrüstung landen hier.':'Keine Waffen.')+'</div>';
   for(const w of list){const ix=WP.indexOf(w),has=own[w.id]!==undefined,eq=HB.indexOf(ix),g=GRR[rr(w)].split(','),d=document.createElement('div');
-   d.style.cssText='content-visibility:auto;contain-intrinsic-size:92px 92px;position:relative;height:100%;border-radius:6px;cursor:pointer;overflow:hidden;background:linear-gradient(160deg,'+g[0]+','+g[1]+');border:3px solid '+(ix===selW?'#fff':'transparent')+';box-sizing:border-box;'+(has?'':'filter:saturate(.55) brightness(.85)');
+   d.style.cssText='content-visibility:auto;contain-intrinsic-size:92px 92px;position:relative;height:100%;border-radius:6px;cursor:pointer;overflow:hidden;background:linear-gradient(160deg,'+g[0]+','+g[1]+');border:3px solid '+(ix===selW?'#fff':'transparent')+';box-sizing:border-box;'+(has?'':'opacity:.75');
    d.innerHTML='<img src="'+HBI[w.id]+'" style="position:absolute;left:6%;top:6%;width:88%;height:62%;object-fit:contain;image-rendering:pixelated"><div style="position:absolute;left:0;right:0;bottom:0;background:#000a;color:#fff;font:bold var(--fs,11px) sans-serif;text-align:center;padding:3px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+w.n+'</div>'+
     (eq>=0?'<span style="position:absolute;left:3px;top:2px;background:#ffe14a;color:#000;font:bold 10px monospace;padding:0 4px;border-radius:3px">'+(eq+1)+'</span>':'')+(has?'':w.lbv?'<span style="position:absolute;right:3px;top:2px;background:#222c;color:#fff;font:bold 12px sans-serif;padding:0 5px;border-radius:8px;z-index:5">🔒</span>':'<span style="position:absolute;right:3px;top:2px;background:#1a8f2e;color:#fff;font:bold 10px sans-serif;padding:1px 5px;border-radius:8px">$'+w.price+'</span>');
-   if(rr(w)>=5)d.className='rv'+rr(w);d.onclick=()=>{selW=ix;R()};d.ondblclick=()=>act(ix);gr.appendChild(d)}
+   if(rr(w)>=5)d.className='rs rs'+rr(w);d.onclick=()=>{selW=ix;R()};d.ondblclick=()=>act(ix);gr.appendChild(d)}
   body.appendChild(gr);
   lkFit(gr,list.length,1.0);
   // Detail
