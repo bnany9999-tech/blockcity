@@ -56,6 +56,15 @@ body.joy #jz,body.joy #jb{display:block}body.joy #bl,body.joy #br,body.joy #bg,b
 #rot{display:none;position:fixed;inset:0;z-index:60;background:#102a43;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:20px;text-align:center;padding:20px}#rot i{font-style:normal;font-size:64px;display:block;animation:rotp 1.6s ease-in-out infinite}@keyframes rotp{0%,30%{transform:rotate(0)}70%,100%{transform:rotate(-90deg)}}
 @media(pointer:coarse) and (orientation:portrait){#rot{display:flex}}
 @media(pointer:coarse){#hotbar{transform:translateX(-50%) scale(.8);transform-origin:bottom center}}
+@media(pointer:coarse) and (orientation:landscape){
+#title{display:grid;grid-template-columns:1fr minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:18px;row-gap:6px;align-content:center;justify-items:center;padding:8px 14px;overflow:auto;-webkit-overflow-scrolling:touch}
+#title h1{font-size:clamp(26px,9vh,40px);text-shadow:3px 3px 0 #1b3a1b;grid-column:1;grid-row:1;align-self:end}
+#title p{font-size:12px;line-height:1.35;max-width:36ch;grid-column:1;grid-row:2}
+#title #go{grid-column:1;grid-row:3;align-self:start;font-size:18px;padding:8px 26px}
+#title #olbox{grid-column:2;grid-row:1/4;align-self:center;width:100%;max-width:340px;padding:6px 10px;gap:4px;font-size:12px}
+#title #olbox input{padding:5px;font-size:13px}#title #olbox button{font-size:13px;padding:5px 10px}#title #olst{font-size:11px}
+#title #olsv{max-height:34vh;overflow:auto}
+}
 body.joy #pad b{border-radius:50%;width:42px;height:42px;font-size:18px;background:#0008;border:3px solid #fffd;box-shadow:0 3px 0 #0007}
 body.joy #pad>div:nth-child(2){position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 176px);grid-template-columns:repeat(5,42px);gap:6px}
 body.joy #pad>div:nth-child(1){position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);display:flex}
