@@ -56,6 +56,7 @@ body.joy #jz,body.joy #jb{display:block}body.joy #bl,body.joy #br,body.joy #bg,b
 #rot{display:none;position:fixed;inset:0;z-index:60;background:#102a43;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:20px;text-align:center;padding:20px}#rot i{font-style:normal;font-size:64px;display:block;animation:rotp 1.6s ease-in-out infinite}@keyframes rotp{0%,30%{transform:rotate(0)}70%,100%{transform:rotate(-90deg)}}
 @media(pointer:coarse) and (orientation:portrait){#rot{display:flex}}
 @media(pointer:coarse){#hotbar{transform:translateX(-50%) scale(.8);transform-origin:bottom center}}
+@media(pointer:coarse){#story{font-size:11px;line-height:1.3;padding:5px 9px;width:min(52vw,400px);max-height:32vh;overflow:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 94px);border-width:1px}#mis{font-size:11px;padding:4px 7px;max-width:30vw;line-height:1.3}}
 @media(pointer:coarse) and (orientation:landscape){
 #title{display:grid;grid-template-columns:1fr minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:18px;row-gap:6px;align-content:center;justify-items:center;padding:8px 14px;overflow:auto;-webkit-overflow-scrolling:touch}
 #title h1{font-size:clamp(26px,9vh,40px);text-shadow:3px 3px 0 #1b3a1b;grid-column:1;grid-row:1;align-self:end}
@@ -570,7 +571,8 @@ const MS=MS0.map((m,i)=>Object.assign({},m,{t:'Kapitel '+(i+1)+'/'+MS0.length+':
 let prog=0;snap();
 const MT=[[/Nimm dir ein Fahrzeug \(E\)/g,'Tippe ein Auto an, um einzusteigen'],[/Raube einen Laden aus \(R mit Waffe\)/g,'Raube einen Laden aus (Waffe ziehen, Verkäufer antippen)'],[/Waffe ziehen, hineingehen, R drücken\./g,'Waffe in die Hand nehmen (Hotbar), in den Laden gehen und den Verkäufer antippen.'],[/E am fremden Auto/g,'ein fremdes Auto antippen'],[/Mit J nimmst du/g,'Mit dem 🎯-Knopf nimmst du'],[/\(J\)/g,'(🎯-Knopf)'],[/\(R an der Kasse\)/g,'(Kassierer antippen)'],[/drück R, um die Sprengladung zu legen/g,'tippe dort auf den Bildschirm, um die Sprengladung zu legen'],[/drücke E zum Einsteigen/g,'tippe auf den 🚪-Knopf zum Einsteigen'],[/E am Auto \(einladen\)/g,'🚪 am Auto (einladen)'],[/\[E\]/g,'[🚪]'],[/\bE: /g,'🚪: '],[/\(E\)/g,'(🚪)']];
 function mt(t){if(!MOB||typeof t!=='string')return t;for(const [a,b] of MT)t=t.replace(a,b);return t}
-function story(t,sec){$('story').textContent=mt(t);$('story').style.opacity=1;stT=sec||8}
+function story(t,sec){$('story').textContent=mt(t);$('story').style.opacity=1;$('story').style.pointerEvents=MOB?'auto':'';stT=(sec||8)*(MOB?.6:1)}
+$('story').addEventListener('pointerdown',()=>{stT=.01});
 function mDone(){if(mi>=MS.length)return;const m=MS[mi],r=m.r||500;mi++;prog=0;mT=null;snap();money+=r;const e=m.e?m.e+'\n\n':'';
  if(mi<MS.length)story('✔ geschafft! +$'+r+'\n'+e+MS[mi].t+'\n'+MS[mi].s,16);else story('ENDE\nDon Quadrat ist erledigt. Ottos Erbe gehört wieder der Familie. Max Klotz hat die Stadt, die Polizei und das Militär überlebt. Chaos: '+chaos+'. Spiel weiter, die Welt ist endlos!',22)}
 function findCity(minD,pred){const P=pp(),i0=Math.floor(P.position.x/CELL),j0=Math.floor(P.position.z/CELL);let b=null,bd=1e9;for(let di=-9;di<=9;di++)for(let dj=-9;dj<=9;dj++){const i=i0+di,j=j0+dj;if(!isCity(i,j)||(pred&&!pred(i,j)))continue;const c=cityOf(i,j),d=Math.hypot(c.x-P.position.x,c.z-P.position.z);if(d>=minD&&d<bd){bd=d;b=c}}return b}
@@ -597,7 +599,7 @@ function curTarget(){if(heist&&heist.target)return{x:heist.target.x,z:heist.targ
  if(m.k==='bigfoot'){if(BF&&!BF.userData.dead)return{x:BF.position.x,z:BF.position.z,c:'#ff3030'};return LAIR?{x:LAIR.x,z:LAIR.z,c:'#ffd21f'}:null}
  if(m.k==='boss'){if(mBoss&&!mBoss.userData.dead)return{x:mBoss.position.x,z:mBoss.position.z,c:'#ff3030'};return{x:0,z:0,c:'#ffd21f'}}
  return null}
-function mis(dt){stT-=dt;if(stT<=0)$('story').style.opacity=0;if(!running)return;
+function mis(dt){stT-=dt;if(stT<=0){$('story').style.opacity=0;$('story').style.pointerEvents='none'}if(!running)return;
  if(mi>=MS.length){$('mis').textContent=bTarget?'Kopfgeld: $'+bReward:'Freies Spiel';return}
  const m=MS[mi],P=pp();let o=m.o;
  if(!m.began){m.began=true;if(m.on==='ambush')ambush()}
