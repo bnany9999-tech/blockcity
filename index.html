@@ -1908,10 +1908,10 @@ function hbLoad(a){try{const n=[0];for(let i=1;i<9;i++){const id=a[i],ix=WP.find
 function hbPlace(ix){if(HB.indexOf(ix)>=0)return true;for(let i=1;i<9;i++)if(slotW(i)<0){HB[i]=ix;hbSig='';return true}return false}
 cycleW=function(dir){let s=HB.indexOf(wi);if(s<0)s=0;for(let k=0;k<9;k++){s=(s+dir+9)%9;if(slotW(s)>=0){wi=slotW(s);break}}holdW()};
 updHotbar=function(){const el=$('hotbar'),sig=wi+'|'+HB.map((x,i)=>slotW(i)).join(',');if(sig===hbSig)return;hbSig=sig;
- let h='<div style="position:absolute;left:50%;bottom:62px;transform:translateX(-50%);white-space:nowrap;color:'+TIERS[WP[wi].tier||0].c+';font:16px monospace;text-shadow:2px 2px 0 #3f3f3f">'+WP[wi].n+'</div>';
+ let h='<div style="position:absolute;left:50%;bottom:62px;transform:translateX(-50%);white-space:nowrap;color:'+RAR[rr(WP[wi])].c+';font:16px monospace;text-shadow:2px 2px 0 #3f3f3f">'+WP[wi].n+'</div>';
  for(let i=0;i<9;i++){const x=slotW(i),w=x>=0?WP[x]:null,sel=x===wi&&x>=0;
  h+='<div data-i="'+i+'" style="position:relative;width:50px;height:50px;box-sizing:border-box;background:#8b8b8b;border:3px solid;border-color:#373737 #fff #fff #373737;'+(sel?'outline:4px solid #fff;outline-offset:-1px;z-index:2;box-shadow:0 0 0 2px #000;':'')+'">'+
- (w?'<img src="'+HBI[w.id]+'" style="position:absolute;left:3px;top:6px;width:38px;height:26px;image-rendering:pixelated">'+(w.tier?'<i style="position:absolute;left:3px;right:3px;bottom:2px;height:3px;background:'+TIERS[w.tier].c+'"></i>':''):'')+
+ (w?'<img src="'+HBI[w.id]+'" style="position:absolute;left:3px;top:6px;width:38px;height:26px;image-rendering:pixelated">'+(rr(w)?'<i style="position:absolute;left:3px;right:3px;bottom:2px;height:3px;background:'+RAR[rr(w)].c+'"></i>':''):'')+
  '<span style="position:absolute;left:2px;top:0;font:bold 11px monospace;color:#fff;text-shadow:1px 1px 0 #3f3f3f">'+(i+1)+'</span></div>'}
  el.innerHTML=h};
 // --- Waffenladen mit Lager ---
@@ -1942,10 +1942,10 @@ function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL'
   body.appendChild(lo);
   // Raster
   const list=WP.filter(w=>w.id!=='fist'&&(tab==='alle'||(tab==='lager'?own[w.id]!==undefined&&HB.indexOf(WP.indexOf(w))<0:w.cls===tab)));
-  list.sort((a,b)=>((a.tier||0)-(b.tier||0))||((a.price||0)-(b.price||0)));
+  list.sort((a,b)=>(rr(a)-rr(b))||((a.price||0)-(b.price||0)));
   const gr=document.createElement('div');gr.id='lkG';gr.style.cssText='overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));grid-auto-rows:92px;gap:6px;align-content:start;padding:2px;min-height:0';
   if(!list.length)gr.innerHTML='<div style="grid-column:1/-1;color:#cde;padding:20px;text-align:center">'+(tab==='lager'?'Das Lager ist leer. Gekaufte Waffen ohne Platz in der Ausrüstung landen hier.':'Keine Waffen.')+'</div>';
-  for(const w of list){const ix=WP.indexOf(w),has=own[w.id]!==undefined,eq=HB.indexOf(ix),g=GR[w.tier||0].split(','),d=document.createElement('div');
+  for(const w of list){const ix=WP.indexOf(w),has=own[w.id]!==undefined,eq=HB.indexOf(ix),g=GRR[rr(w)].split(','),d=document.createElement('div');
    d.style.cssText='content-visibility:auto;contain-intrinsic-size:92px 92px;position:relative;height:100%;border-radius:6px;cursor:pointer;overflow:hidden;background:linear-gradient(160deg,'+g[0]+','+g[1]+');border:3px solid '+(ix===selW?'#fff':'transparent')+';box-sizing:border-box;'+(has?'':'filter:saturate(.55) brightness(.85)');
    d.innerHTML='<img src="'+HBI[w.id]+'" style="position:absolute;left:6%;top:6%;width:88%;height:62%;object-fit:contain;image-rendering:pixelated"><div style="position:absolute;left:0;right:0;bottom:0;background:#000a;color:#fff;font:bold var(--fs,11px) sans-serif;text-align:center;padding:3px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+w.n+'</div>'+
     (eq>=0?'<span style="position:absolute;left:3px;top:2px;background:#ffe14a;color:#000;font:bold 10px monospace;padding:0 4px;border-radius:3px">'+(eq+1)+'</span>':'')+(has?'':'<span style="position:absolute;right:3px;top:2px;background:#1a8f2e;color:#fff;font:bold 10px sans-serif;padding:1px 5px;border-radius:8px">$'+w.price+'</span>');
@@ -1953,11 +1953,11 @@ function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL'
   body.appendChild(gr);
   lkFit(gr,list.length,1.0);
   // Detail
-  const w=WP[selW]||WP[1],ix=WP.indexOf(w),has=own[w.id]!==undefined,eq=HB.indexOf(ix),g=GR[w.tier||0].split(','),dp=document.createElement('div');
+  const w=WP[selW]||WP[1],ix=WP.indexOf(w),has=own[w.id]!==undefined,eq=HB.indexOf(ix),g=GRR[rr(w)].split(','),dp=document.createElement('div');
   dp.style.cssText='border-radius:8px;padding:8px;min-height:0;overflow:hidden;background:linear-gradient(170deg,'+g[0]+'44,#0008);border:2px solid '+g[0]+';display:flex;flex-direction:column';
   const dm=(w.dmg||0)*(w.pel||1);
   dp.innerHTML='<div style="flex:1 1 0;min-height:90px;max-height:170px;border-radius:6px;background:linear-gradient(160deg,'+g[0]+','+g[1]+');position:relative"><img class="sp3" data-k="w:'+w.id+'" src="'+HBI[w.id]+'" style="position:absolute;left:5%;top:6%;width:90%;height:88%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 4px 3px #0009)"></div>'+
-   '<div style="font:bold 16px sans-serif;color:#fff;margin-top:6px">'+w.n+'</div><div style="font-size:11px;color:'+TIERS[w.tier||0].c+';margin-bottom:4px">'+TIERS[w.tier||0].n+' · '+(w.cls==='mel'?'Nahkampf':WCB[w.cls]?WCB[w.cls].n:'')+'</div>'+insp(w.n)+
+   '<div style="font:bold 16px sans-serif;color:#fff;margin-top:6px">'+w.n+'</div><div style="font-size:11px;color:'+RAR[rr(w)].c+';margin-bottom:4px">'+RAR[rr(w)].n+' · '+(w.cls==='mel'?'Nahkampf':WCB[w.cls]?WCB[w.cls].n:'')+'</div>'+insp(w.n)+
    (w.rpg?bar('Wirkung',3,3,'#ff7a3a')+bar('Feuerrate',1/w.cd,mx.r,'#7ad')+bar('Magazin',MAG[w.id]||1,mx.m,'#9d7'):bar('Schaden',dm,mx.d,'#ff6a5a')+bar('Feuerrate',1/w.cd,mx.r,'#7ad')+(MAG[w.id]?bar('Magazin',MAG[w.id],mx.m,'#9d7'):''))+
    '<div style="font-size:10px;color:#bcd;margin:4px 0">'+(has?(eq>=0?'In Slot '+(eq+1)+' ausgerüstet':'Im Lager'):'Nicht im Besitz')+'</div>';
   const ab=document.createElement('button');ab.style.cssText='margin-top:6px;padding:9px;border:0;border-radius:6px;font:bold 14px sans-serif;cursor:pointer;color:#fff;background:'+(!has?'#1a8f2e':eq>=0?'#b3402f':'#2f7be0');
@@ -2100,19 +2100,19 @@ function garageUI(l){paused=true;$('shop').style.display='flex';$('shT').style.d
   const body=document.createElement('div');body.style.cssText='flex:1;display:grid;grid-template-columns:1fr 210px;gap:8px;min-height:0;overflow:hidden';root.appendChild(body);
 
   const list=ids.filter(id=>{const k=KD[id];return tab==='alle'||k.gc===tab});
-  list.sort((a,b)=>((KD[a].tier||0)-(KD[b].tier||0))||((KD[a].price||0)-(KD[b].price||0)));
+  list.sort((a,b)=>(rr(KD[a])-rr(KD[b]))||((KD[a].price||0)-(KD[b].price||0)));
   const gr=document.createElement('div');gr.id='lkG';gr.style.cssText='overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));grid-auto-rows:84px;gap:6px;align-content:start;padding:2px;min-height:0';
   if(!list.length)gr.innerHTML='<div style="grid-column:1/-1;color:#cde;padding:20px;text-align:center">'+'Keine Fahrzeuge.'+'</div>';
-  for(const id of list){const k=KD[id],has=ownV[id]!==undefined,eq=VB.indexOf(id),g=GR[k.tier||0].split(','),d=document.createElement('div');
+  for(const id of list){const k=KD[id],has=ownV[id]!==undefined,eq=VB.indexOf(id),g=GRR[rr(k)].split(','),d=document.createElement('div');
    d.style.cssText='content-visibility:auto;contain-intrinsic-size:110px 84px;position:relative;height:100%;border-radius:6px;cursor:pointer;overflow:hidden;background:linear-gradient(160deg,'+g[0]+','+g[1]+');border:3px solid '+(id===selV?'#fff':'transparent')+';box-sizing:border-box;'+(has?'':'filter:saturate(.55) brightness(.85)');
    d.innerHTML='<img src="'+vicon(id,vcolOf(id))+'" style="position:absolute;left:5%;top:5%;width:90%;height:64%;object-fit:contain" decoding="async"><div style="position:absolute;left:0;right:0;bottom:0;background:#000a;color:#fff;font:bold var(--fs,11px) sans-serif;text-align:center;padding:3px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+k.n+'</div>'+
     (has?'':'<span style="position:absolute;right:3px;top:2px;background:#1a8f2e;color:#fff;font:bold 10px sans-serif;padding:1px 5px;border-radius:8px">$'+k.price+'</span>');
    d.onclick=()=>{selV=id;R()};d.ondblclick=()=>go(id);gr.appendChild(d)}
   body.appendChild(gr);lkFit(gr,list.length,.78);
-  const id=KD[selV]?selV:ids[0],k=KD[id],has=ownV[id]!==undefined,eq=VB.indexOf(id),g=GR[k.tier||0].split(','),dp=document.createElement('div');
+  const id=KD[selV]?selV:ids[0],k=KD[id],has=ownV[id]!==undefined,eq=VB.indexOf(id),g=GRR[rr(k)].split(','),dp=document.createElement('div');
   dp.style.cssText='border-radius:8px;padding:8px;min-height:0;overflow:hidden;background:linear-gradient(170deg,'+g[0]+'44,#0008);border:2px solid '+g[0]+';display:flex;flex-direction:column';
   dp.innerHTML='<div style="flex:1 1 0;min-height:90px;max-height:170px;border-radius:6px;background:linear-gradient(160deg,'+g[0]+','+g[1]+');position:relative"><img class="sp3" data-k="v:'+id+':'+vcolOf(id)+'" src="'+vicon(id,vcolOf(id))+'" style="position:absolute;left:5%;top:6%;width:90%;height:88%;object-fit:contain;filter:drop-shadow(0 4px 3px #0009)"></div>'+
-   '<div style="font:bold 15px sans-serif;color:#fff;margin-top:5px">'+k.n+'</div><div style="font-size:11px;color:'+TIERS[k.tier||0].c+';margin-bottom:3px">'+TIERS[k.tier||0].n+' · '+k.gc+'</div>'+insp(k.n)+
+   '<div style="font:bold 15px sans-serif;color:#fff;margin-top:5px">'+k.n+'</div><div style="font-size:11px;color:'+RAR[rr(k)].c+';margin-bottom:3px">'+RAR[rr(k)].n+' · '+k.gc+'</div>'+insp(k.n)+
    bar('Tempo',k.max,mx.m,'#ff6a5a')+bar('Beschl.',k.acc||1,mx.a,'#7ad')+bar('Lenkung',k.turn||1,mx.t,'#9d7')+'<div style="font-size:11px;color:#cde">'+Math.round(k.max*3.6)+' km/h</div>';
   if(!k.c&&k.t==='g'){const sw=document.createElement('div');sw.style.cssText='display:flex;flex-wrap:wrap;gap:3px;margin:4px 0';for(const pc of PAL){const s=document.createElement('i');s.style.cssText='width:16px;height:16px;border-radius:3px;cursor:pointer;background:'+hexc(pc)+';border:2px solid '+(vcolOf(id)===pc?'#fff':'#0008');s.onclick=()=>{vcol[id]=pc;R()};sw.appendChild(s)}dp.appendChild(sw)}
   const bt=(txt,bg,fn)=>{const b=document.createElement('button');b.textContent=txt;b.style.cssText='margin-top:4px;padding:7px;border:0;border-radius:6px;font:bold 13px sans-serif;cursor:pointer;color:#fff;background:'+bg;b.onclick=fn;dp.appendChild(b)};
@@ -2355,6 +2355,13 @@ function admHud(){try{if(ADM.hud&&!ADM.hudEl){const e=document.createElement('di
 {const _dfx=deathFx;deathFx=function(r){_dfx.apply(this,arguments);if(ADM.slow<1&&pdead<=0)DTS=ADM.slow}}
 {const _bo=bmc.onclick;bmc.onclick=function(e){if(!ADM.tp)return _bo.apply(this,arguments);if(bmMoved){bmMoved=false;return}const r=bmc.getBoundingClientRect(),S=560,R=bmR,x=bmX+((e.clientX-r.left)/r.width*S-S/2)*(2*R/S),z=bmZ+((e.clientY-r.top)/r.height*S-S/2)*(2*R/S);const p=pp();p.position.set(x,Math.max(H(x,z),WL)+2,z);if(onFoot){mvy=0;jOff=0}else spd=0;$('bm').style.display='none';paused=false;story('Teleportiert nach '+Math.round(x)+' / '+Math.round(z))}}
 try{const h2=document.querySelector('#set p:last-of-type')||document.querySelector('#set h2');if(h2){const b=document.createElement('span');b.textContent='🍔';b.style.cssText='cursor:default;user-select:none;font-size:9px;opacity:.07;margin-left:2px;padding:8px 10px;filter:grayscale(1)';let n=0,t=0;b.onclick=()=>{const now=Date.now();n=now-t>1500?1:n+1;t=now;if(n>=7){n=0;admOpen()}};h2.appendChild(b)}}catch(e){}
+// ===== V142: Seltenheit "Ungewöhnlich" (grün) zwischen Gewöhnlich und Selten =====
+const RAR=[{n:'Gewöhnlich',c:'#b0b0b0'},{n:'Ungewöhnlich',c:'#5fd35f'},{n:'Selten',c:'#4aa3ff'},{n:'Episch',c:'#b25cff'},{n:'Legendär',c:'#ffb52e'}];
+const GRR=['#7d828c,#3a3d44','#4cc45a,#176b2a','#3a8be0,#173f7a','#b46cf5,#4b1f87','#ffb840,#8a4a0b'];
+let RARD=false;
+function rarInit(){RARD=true;const grp={};const add=(o,key)=>{(grp[key]=grp[key]||[]).push(o)};for(const w of WP)if(w.id!=='fist')add(w,'w'+w.cls);for(const id in KD){const k=KD[id];add(k,'v'+(k.gc||''))}
+ for(const key in grp){const L=grp[key];for(const o of L){const t=o.tier||0;o.rar=t>0?t+1:0}const g0=L.filter(o=>(o.tier||0)===0&&(o.price||0)>0).sort((a,b)=>(a.price||0)-(b.price||0));const from=Math.floor(g0.length*.55);for(let i=from;i<g0.length;i++)g0[i].rar=1}}
+function rr(o){if(!RARD)try{rarInit()}catch(e){RARD=true}return o.rar!==undefined?o.rar:(o.tier||0)}
 // ===== V136: 3D-Vorschau (langsam drehend) im Detailfeld von Spind/Garage/Mod-Menue =====
 const SP3={ren:null,sc:null,cam:null,piv:null,box:null,img:null,key:'',raf:0,ok:true,t:0};
 function sp3Init(){if(SP3.ren)return true;const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));r.domElement.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;display:block';
