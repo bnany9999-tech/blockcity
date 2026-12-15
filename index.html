@@ -1968,7 +1968,7 @@ function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL'
   else if(eq>=0){if(eq===0)return;HB[eq]=-1;if(wi===ix){wi=0;holdW()}hbSig=''}
   else{HB[selS]=ix;hbSig=''}R()};
  R()}
-{const _cs=closeShop;closeShop=function(){lkClose();try{$('shT').style.display='';$('shM').style.display=''}catch(e){}return _cs.apply(this,arguments)}}
+{const _cs=closeShop;closeShop=function(){try{modRevert()}catch(e){}lkClose();try{$('shT').style.display='';$('shM').style.display=''}catch(e){}return _cs.apply(this,arguments)}}
 $('shC').onclick=()=>closeShop();
 {const _osL=openShop;openShop=function(l){if(!(l&&l.type==='gun')){try{$('shT').style.display='';$('shM').style.display=''}catch(e){}}return _osL.apply(this,arguments)}}
 // --- Schuesse: Schrot, Reichweite, Energie-Leuchtspur, Klassen-Sound ---
@@ -2157,18 +2157,33 @@ function modsRefresh(w){applyMods(w);hbSig='';if(curW()===w)holdW()}
 {const _wc=wCol;wCol=function(w,r){if(r==='o')return'#1a1a1a';if(r==='x')return'#ff2a2a';return _wc(w,r)}}
 {const _wm=wMat;wMat=function(w,r){if(r==='x'){const k='#ff2a2a';if(!WMC[k])WMC[k]=new T.MeshBasicMaterial({color:k});return WMC[k]}return _wm(w,r)}}
 // Spind-Panel fuer Mods (wird von gunShopUI aufgerufen)
-function modPanel(ix,redraw,closeFn){const w=WP[ix],ov=document.createElement('div');ov.style.cssText='position:absolute;left:0;top:0;right:0;bottom:0;background:#000d;border-radius:10px;z-index:5;display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box';
+const MODD={w:null,orig:null,conf:0};
+function modStart(w){if(MODD.w!==w){MODD.w=w;MODD.orig=JSON.stringify(WM[w.id]||null);MODD.conf=0}}
+function modCost(w){let c=0;for(const s of MSL){const x=(WM[w.id]||{})[s];if(x&&!ownM[x])c+=MID[x].p}return c}
+function modRevert(){if(MODD.w){const w=MODD.w,o=JSON.parse(MODD.orig);if(o)WM[w.id]=o;else delete WM[w.id];MODD.w=null;MODD.conf=0;modsRefresh(w)}}
+function modCommit(){const w=MODD.w,c=modCost(w);if(money<c){story('Nicht genug Geld!');return false}money-=c;for(const s of MSL){const x=(WM[w.id]||{})[s];if(x)ownM[x]=1}MODD.w=null;MODD.conf=0;return true}
+function modPanel(ix,redraw,closeFn){const w=WP[ix];modStart(w);const ov=document.createElement('div');ov.style.cssText='position:absolute;left:0;top:0;right:0;bottom:0;background:#000d;border-radius:10px;z-index:5;display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box';
  const bx=document.createElement('div');bx.style.cssText='width:min(760px,96%);max-height:96%;overflow:hidden;background:linear-gradient(160deg,#1b2a6b,#2a1458);border:2px solid #7fb4ff88;border-radius:10px;padding:10px;display:grid;grid-template-columns:200px 1fr;gap:10px;color:#fff;text-align:left';ov.appendChild(bx);
- const left=document.createElement('div');const m=WM[w.id]||{},b=w.b0||{};
+ const left=document.createElement('div');const m=WM[w.id]||{},cost=modCost(w);
  left.innerHTML='<div style="height:100px;border-radius:6px;background:linear-gradient(160deg,#3a3d44,#16171a);position:relative"><img src="'+HBI[w.id]+'" style="position:absolute;left:4%;top:6%;width:92%;height:88%;object-fit:contain;image-rendering:pixelated"></div><div style="font:bold 15px sans-serif;margin:6px 0 2px">'+w.n+'</div>'+
-  '<div style="font-size:11px;color:#cde;line-height:1.5">Streuung: '+(((w.spr||0)*100).toFixed(1))+'%<br>Schaden: '+w.dmg+(w.pel>1?'×'+w.pel:'')+'<br>Feuerrate: '+(1/w.cd).toFixed(1)+'/s<br>Magazin: '+MAG[w.id]+' · Nachladen '+(MAGT[w.id]||0).toFixed(1)+' s'+(w.sil?'<br>🔇 leise':'')+'</div>';
+  '<div style="font-size:11px;color:#cde;line-height:1.5">Streuung: '+(((w.spr||0)*100).toFixed(1))+'%<br>Schaden: '+w.dmg+(w.pel>1?'×'+w.pel:'')+'<br>Feuerrate: '+(1/w.cd).toFixed(1)+'/s<br>Magazin: '+MAG[w.id]+' · Nachladen '+(MAGT[w.id]||0).toFixed(1)+' s'+(w.sil?'<br>🔇 leise':'')+'</div>'+
+  '<div style="margin-top:8px;font:bold 14px sans-serif;color:'+(cost>0?'#ffd21f':'#9dff9d')+'">'+(cost>0?'Kosten: $'+cost:'Keine Kosten')+'</div>';
  bx.appendChild(left);const right=document.createElement('div');right.style.cssText='overflow:hidden';
  for(const s of MSL){const row=document.createElement('div');row.style.cssText='margin-bottom:6px';row.innerHTML='<div style="font:bold 11px sans-serif;color:#9bd;letter-spacing:1px;margin-bottom:2px">'+MSN[s].toUpperCase()+'</div>';const ch=document.createElement('div');ch.style.cssText='display:flex;flex-wrap:wrap;gap:4px';
   const mk=(txt,on,fn,sub)=>{const b=document.createElement('button');b.innerHTML=txt+(sub?'<br><small style="font-size:10px;opacity:.85">'+sub+'</small>':'');b.style.cssText='font-size:12px;padding:4px 8px;border:0;border-radius:5px;cursor:pointer;color:#fff;background:'+(on?'#2f9e44':'#ffffff26')+';outline:'+(on?'2px solid #9dff9d':'none');b.onclick=fn;ch.appendChild(b)};
   mk('Keine',!m[s],()=>{if(WM[w.id])delete WM[w.id][s];modsRefresh(w);redraw()});
-  for(const d of MODS[s]){if(!modOK(w,d))continue;const has=ownM[d.id];mk(d.n,m[s]===d.id,()=>{if(!has){if(money<d.p){story('Nicht genug Geld!');return}money-=d.p;ownM[d.id]=1}(WM[w.id]||(WM[w.id]={}))[s]=d.id;modsRefresh(w);redraw()},has?'✔ im Besitz':'$'+d.p)}
+  for(const d of MODS[s]){if(!modOK(w,d))continue;mk(d.n,m[s]===d.id,()=>{(WM[w.id]||(WM[w.id]={}))[s]=d.id;modsRefresh(w);redraw()},ownM[d.id]?'✔ im Besitz':'$'+d.p)}
   row.appendChild(ch);right.appendChild(row)}
- const done=document.createElement('button');done.textContent='Fertig';done.style.cssText='padding:7px 18px;border:0;border-radius:6px;font:bold 13px sans-serif;background:#2f7be0;color:#fff;cursor:pointer';done.onclick=closeFn;right.appendChild(done);bx.appendChild(right);return ov}
+ const done=document.createElement('button');done.textContent='Fertig';done.style.cssText='padding:7px 18px;border:0;border-radius:6px;font:bold 13px sans-serif;background:#2f7be0;color:#fff;cursor:pointer';
+ done.onclick=()=>{if(modCost(w)>0){MODD.conf=1;redraw()}else{MODD.w=null;closeFn()}};right.appendChild(done);bx.appendChild(right);
+ if(MODD.conf&&cost>0){const cf=document.createElement('div');cf.style.cssText='position:absolute;left:0;top:0;right:0;bottom:0;background:#000c;border-radius:10px;z-index:6;display:flex;align-items:center;justify-content:center';
+  const names=MSL.map(s=>m[s]&&!ownM[m[s]]?MID[m[s]].n+' ($'+MID[m[s]].p+')':'').filter(Boolean).join('<br>');
+  cf.innerHTML='<div style="background:#1b1f4a;border:2px solid #ffd21f;border-radius:10px;padding:16px;text-align:center;color:#fff;max-width:92%"><div style="font:bold 17px sans-serif;margin-bottom:6px">Mods kaufen?</div><div style="font-size:12px;color:#cde;margin-bottom:8px">'+names+'</div><div style="font:bold 16px sans-serif;color:#ffd21f;margin-bottom:10px">Gesamt: $'+cost+'</div></div>';
+  const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;justify-content:center;flex-wrap:wrap';
+  const bt=(t,bg,fn)=>{const b=document.createElement('button');b.textContent=t;b.style.cssText='padding:8px 16px;border:0;border-radius:6px;font:bold 14px sans-serif;cursor:pointer;color:#fff;background:'+bg;b.onclick=fn;row.appendChild(b)};
+  bt('Kaufen','#1a8f2e',()=>{if(modCommit())closeFn();else redraw()});bt('Nicht kaufen','#b3402f',()=>{modRevert();closeFn()});bt('Zurück','#ffffff33',()=>{MODD.conf=0;redraw()});
+  cf.firstChild.appendChild(row);ov.appendChild(cf)}
+ return ov}
 for(const w of WP)applyMods(w);
 
 // ===== RPG / Panzergranaten: Annaeherungszuender an Fahrzeugen + Explosion trifft auch Boote, Flugzeuge, Jets =====
