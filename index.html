@@ -2405,6 +2405,18 @@ let _stT=0;
 let SWG=0;
 {const _fm=fire;fire=function(){const w=curW(),f0=fcd;const r=_fm.apply(this,arguments);try{if(w&&w.melee&&w.id!=='fist'&&onFoot&&(fcd>f0+.001||(f0<=0&&fcd>0)))SWG=.28}catch(e){}return r}}
 {const _ww=weatherUpdate;weatherUpdate=function(dt){const r=_ww.apply(this,arguments);try{if(handM&&onFoot){if(SWG>0){SWG-=DTR;const t=1-Math.max(0,SWG)/.28;handM.rotation.x=-1.1+t*3.2;handM.position.z=.14+Math.sin(t*3.14)*.4;handM.userData.sw=1}else if(handM.userData.sw){handM.rotation.x=.9;handM.position.z=.14;handM.userData.sw=0}}}catch(e){}return r}}
+// ===== V147: Nahkampf: Reichweite je Waffenart + Treffer-Rückmeldung =====
+const REACH={spear:1.3,halb:1.4,sword:.6,axe:.5,hammer:.4,mace:.4,chain:.4,pick:.3,bat:.3};
+{const _fr=fire;fire=function(){const w=curW(),f0=fcd;const r=_fr.apply(this,arguments);try{if(w&&w.melee&&w.id!=='fist'&&onFoot&&(fcd>f0+.001||(f0<=0&&fcd>0))){const P=pp(),dx=Math.sin(fh),dz=Math.cos(fh),ex=REACH[w.sub]||0,cx=P.position.x+dx*1.2,cz=P.position.z+dz*1.2;let hit=0;
+ const inO=(o,rad)=>Math.hypot(o.position.x-cx,o.position.z-cz)<rad;
+ if(ex>0){const ox=P.position.x+dx*(1.2+ex),oz=P.position.z+dz*(1.2+ex),inX=(o,rad)=>Math.hypot(o.position.x-ox,o.position.z-oz)<rad;
+  for(const q of animals){const u=q.userData,rad=u.big?2.6:1.9;if(!u.dead&&!inO(q,rad)&&inX(q,rad)){u.hp-=w.dmg;bloodAt(q.position.x,q.position.y+.8,q.position.z,5,.5);if(u.hp<=0)killAnimal(q);hit=1}}
+  for(const p of peds)if(!p.userData.fly&&!inO(p,1.4)&&inX(p,1.4)){launch(p,dx*6,dz*6,4);crime(6);hit=1}
+  for(const c of foes)if(!c.userData.dead&&!inO(c,1.4)&&inX(c,1.4)){c.userData.hp-=w.dmg;bloodAt(c.position.x,c.position.y+1.2,c.position.z,6,.6);if(c.userData.hp<=0)killFoe(c);hit=1}}
+ if(!hit){for(const q of animals)if(!q.userData.dead&&inO(q,q.userData.big?2.6:1.9)){hit=1;break}}
+ if(!hit){for(const p of peds)if(inO(p,1.6)||p.userData.fly>0&&inO(p,2.2)){hit=1;break}}
+ if(!hit){for(const c of foes)if(inO(c,1.6)){hit=1;break}}
+ if(hit){shake=Math.max(shake,.22);if(SND.ctx){try{tn(220,.07,.22,'square',90);nz(.06,.3,1800,1,'bandpass',700)}catch(e){}}}}}catch(e){}return r}}
 // ===== V136: 3D-Vorschau (langsam drehend) im Detailfeld von Spind/Garage/Mod-Menue =====
 const SP3={ren:null,sc:null,cam:null,piv:null,box:null,img:null,key:'',raf:0,ok:true,t:0};
 function sp3Init(){if(SP3.ren)return true;const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));r.domElement.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;display:block';
