@@ -1862,6 +1862,8 @@ function applyAP(g,ap){const u=g.userData;if(!u||!u.legs)return;
   case'band':add(am(0xd33a2c),0,2.2,0,.5,.07,.5,u.apA);break;default:break}}
 function apSave(){try{localStorage.setItem('bc6ap',JSON.stringify(AP))}catch(e){}}
 try{applyAP(me,AP)}catch(e){globalThis.APERR=e.stack}
+// Fahrer auf Zweirad bleibt sichtbar, wenn das Fahrzeug nach Reparatur neu aufgebaut wird
+{const _ss3=setSkin;setSkin=function(g){const r=_ss3.apply(this,arguments);try{if(!onFoot&&g&&g.userData&&g.userData.rider)g.userData.rider.visible=true}catch(e){}return r}}
 {const _ss=setSkin;setSkin=function(g){_ss.apply(this,arguments);try{if(g&&g.userData&&g.userData.rider)applyAP(g.userData.rider,AP)}catch(e){}}}
 // Vorschau
 function apDraw(cv,a){const g=cv.getContext('2d');if(!g)return;g.clearRect(0,0,cv.width,cv.height);const h=c=>'#'+('000000'+c.toString(16)).slice(-6),R=(c,x,y,w,hh)=>{g.fillStyle=c;g.fillRect(x,y,w,hh)},sk='#e8b48c';
