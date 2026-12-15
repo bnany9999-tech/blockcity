@@ -2322,7 +2322,7 @@ const insp=n=>INSP[n]?'<div style="font-size:11px;color:#ffd78a;margin:2px 0 4px
 // ===== V139: Admin-Menue (Einstellungen -> 🍔 7x antippen) =====
 const ADM={gold:0,tp:0,nostar:0,god:0,ammo:0,veh:0,hud:0,slow:1,m0:0,fps:0,fc:0,ft:0,open:null,hudEl:null};
 function admStars(n){let h=0;if(n>0){for(h=1;h<=480;h++)if(wantedOf(h)>=n)break}heat=Math.min(480,h);crimeT=0;story(n?('Fahndung: '+n+' Stern'+(n>1?'e':'')):'Fahndung gelöscht')}
-function admUnlock(){let a=0,b=0,c=0;for(const w of WP){if(own[w.id]===undefined){own[w.id]=Infinity;a++}}for(const id of Object.keys(KD)){if(ownV[id]===undefined){ownV[id]=KD[id].c||PAL[0];b++}}try{for(const s in MODS)for(const m of MODS[s]){if(!ownM[m.id]){ownM[m.id]=1;c++}}}catch(e){}story('Freigeschaltet: '+a+' Waffen, '+b+' Fahrzeuge, '+c+' Mods')}
+function admUnlock(){let a=0,b=0,c=0;for(const w of WP){if(own[w.id]===undefined){own[w.id]=Infinity;a++}}for(const id of Object.keys(KD)){if(ownV[id]===undefined){ownV[id]=KD[id].c||PAL[0];b++}}try{for(const s in MODS)for(const m of MODS[s]){if(!ownM[m.id]){ownM[m.id]=1;c++}}}catch(e){}story('Alles gekauft: '+a+' Waffen, '+b+' Fahrzeuge, '+c+' Mods')}
 function admClose(){if(ADM.open){try{ADM.open.remove()}catch(e){}ADM.open=null}paused=false}
 function admOpen(){try{openSet(false)}catch(e){}if(ADM.open)admClose();paused=true;
  const o=document.createElement('div');o.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;background:#000b;z-index:99999;display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box';
@@ -2332,7 +2332,7 @@ function admOpen(){try{openSet(false)}catch(e){}if(ADM.open)admClose();paused=tr
  for(const r of rows)h+='<label style="display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid #fff2"><input type="checkbox" data-k="'+r[0]+'"'+(ADM[r[0]]?' checked':'')+' style="width:20px;height:20px"> '+r[1]+'</label>';
  h+='<label style="display:block;padding:6px 0;border-bottom:1px solid #fff2">⏱ Spielgeschwindigkeit: <b id="admSv">'+ADM.slow+'×</b><input type="range" id="admSl" min="0.1" max="1" step="0.05" value="'+ADM.slow+'" style="width:100%"></label>';
  h+='<div style="padding:6px 0">⭐ Fahndung setzen: '+[0,1,2,3,4,5].map(n=>'<button data-s="'+n+'" style="margin:2px;padding:4px 9px">'+n+'</button>').join('')+'</div>';
- h+='<div style="padding:4px 0"><button id="admU" style="padding:6px 10px">🔓 Alle Waffen, Fahrzeuge &amp; Mods freischalten (bleibt im Spielstand)</button></div>';
+ h+='<div style="padding:4px 0"><button id="admU" style="padding:6px 10px">🛒 Alles kaufen: alle Waffen, Fahrzeuge &amp; Mods (kostenlos, bleibt im Spielstand)</button></div>';
  h+='<div style="padding:4px 0"><button id="admH" style="padding:6px 10px">❤ Voll heilen + Fahrzeug reparieren</button> <button id="admT" style="padding:6px 10px">🏠 Zum Startpunkt</button></div>';
  bx.innerHTML=h;o.appendChild(bx);document.body.appendChild(o);ADM.open=o;
  bx.querySelector('#admX').onclick=admClose;o.addEventListener('click',e=>{if(e.target===o)admClose()});
