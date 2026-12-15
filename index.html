@@ -75,6 +75,19 @@ body.joy #pad #bs:active,body.joy #pad #bj:active{transform:translateY(3px) scal
 body.joy #pad #bsp{position:fixed;right:196px;bottom:calc(env(safe-area-inset-bottom,0px) + 68px);width:54px;height:54px;font-size:24px;border:4px solid #fff;background:radial-gradient(circle at 35% 30%,#9ee6ff,#2a8fd0 70%);box-shadow:0 4px 0 #14507a,0 0 0 3px #0005}
 body.joy #pad #bsp:active{transform:translateY(3px) scale(.96)}
 body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}body.joy #nt{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 64px)}
+
+.rv5,.rv6{position:relative!important;background-size:300% 300%!important;overflow:hidden}
+.rv5{background-image:linear-gradient(135deg,#ff4d78,#6e0c33,#ff9ab0,#6e0c33,#ff4d78)!important;animation:rvs 5s linear infinite,rvg5 1.7s ease-in-out infinite;border-color:#ff8fab!important}
+.rv6{background-image:linear-gradient(120deg,#3dffe0,#4a6cff,#c04dff,#ff5ce1,#ffe14a,#3dffe0)!important;background-size:400% 400%!important;animation:rvs 3.2s linear infinite,rvg6 1.1s ease-in-out infinite;border-color:#fff!important}
+.rv5::after,.rv6::after{content:'';position:absolute;top:-10%;bottom:-10%;width:35%;left:-60%;background:linear-gradient(100deg,transparent,#fffa,transparent);transform:skewX(-18deg);animation:rvsh 2.2s ease-in-out infinite;pointer-events:none;z-index:3}
+.rv6::after{animation-duration:1.5s}
+.rv5::before,.rv6::before{content:'✦';position:absolute;right:5px;top:2px;font-size:12px;color:#fff;text-shadow:0 0 6px #fff,0 0 10px currentColor;animation:rvtw 1.2s ease-in-out infinite;z-index:4;pointer-events:none}
+.rv6::before{content:'✦ ✧';font-size:13px}
+@keyframes rvs{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@keyframes rvsh{0%{left:-60%}60%,100%{left:140%}}
+@keyframes rvtw{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes rvg5{0%,100%{box-shadow:0 0 6px #ff4d78,inset 0 0 8px #ff4d7888}50%{box-shadow:0 0 18px #ff4d78,inset 0 0 14px #ff9ab0aa}}
+@keyframes rvg6{0%,100%{box-shadow:0 0 8px #3dffe0,0 0 16px #c04dff,inset 0 0 8px #fff6}50%{box-shadow:0 0 22px #3dffe0,0 0 34px #ff5ce1,inset 0 0 16px #fffa}}
 </style></head><body>
 <div id="hud"><canvas id="mm" width="150" height="150"></canvas><button id="gear" title="Einstellungen (O)">⚙</button><div id="where"></div>
 <div id="money">$ 0</div><div id="stars"></div><div id="wp"></div><div id="speed"></div>
@@ -1949,13 +1962,13 @@ function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL'
    d.style.cssText='content-visibility:auto;contain-intrinsic-size:92px 92px;position:relative;height:100%;border-radius:6px;cursor:pointer;overflow:hidden;background:linear-gradient(160deg,'+g[0]+','+g[1]+');border:3px solid '+(ix===selW?'#fff':'transparent')+';box-sizing:border-box;'+(has?'':'filter:saturate(.55) brightness(.85)');
    d.innerHTML='<img src="'+HBI[w.id]+'" style="position:absolute;left:6%;top:6%;width:88%;height:62%;object-fit:contain;image-rendering:pixelated"><div style="position:absolute;left:0;right:0;bottom:0;background:#000a;color:#fff;font:bold var(--fs,11px) sans-serif;text-align:center;padding:3px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+w.n+'</div>'+
     (eq>=0?'<span style="position:absolute;left:3px;top:2px;background:#ffe14a;color:#000;font:bold 10px monospace;padding:0 4px;border-radius:3px">'+(eq+1)+'</span>':'')+(has?'':'<span style="position:absolute;right:3px;top:2px;background:#1a8f2e;color:#fff;font:bold 10px sans-serif;padding:1px 5px;border-radius:8px">$'+w.price+'</span>');
-   d.onclick=()=>{selW=ix;R()};d.ondblclick=()=>act(ix);gr.appendChild(d)}
+   if(rr(w)>=5)d.className='rv'+rr(w);d.onclick=()=>{selW=ix;R()};d.ondblclick=()=>act(ix);gr.appendChild(d)}
   body.appendChild(gr);
   lkFit(gr,list.length,1.0);
   // Detail
   const w=WP[selW]||WP[1],ix=WP.indexOf(w),has=own[w.id]!==undefined,eq=HB.indexOf(ix),g=GRR[rr(w)].split(','),dp=document.createElement('div');
   dp.style.cssText='border-radius:8px;padding:8px;min-height:0;overflow:hidden;background:linear-gradient(170deg,'+g[0]+'44,#0008);border:2px solid '+g[0]+';display:flex;flex-direction:column';
-  const dm=(w.dmg||0)*(w.pel||1);
+  const dm=(w.dmg||0)*(w.pel||1);if(rr(w)>=5)dp.className='rv'+rr(w);
   dp.innerHTML='<div style="flex:1 1 0;min-height:90px;max-height:170px;border-radius:6px;background:linear-gradient(160deg,'+g[0]+','+g[1]+');position:relative"><img class="sp3" data-k="w:'+w.id+'" src="'+HBI[w.id]+'" style="position:absolute;left:5%;top:6%;width:90%;height:88%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 4px 3px #0009)"></div>'+
    '<div style="font:bold 16px sans-serif;color:#fff;margin-top:6px">'+w.n+'</div><div style="font-size:11px;color:'+RAR[rr(w)].c+';margin-bottom:4px">'+RAR[rr(w)].n+' · '+(w.cls==='mel'?'Nahkampf':WCB[w.cls]?WCB[w.cls].n:'')+'</div>'+insp(w.n)+(w.lbv?lbDesc(w):'')+
    (w.rpg?bar('Wirkung',3,3,'#ff7a3a')+bar('Feuerrate',1/w.cd,mx.r,'#7ad')+bar('Magazin',MAG[w.id]||1,mx.m,'#9d7'):bar('Schaden',dm,mx.d,'#ff6a5a')+bar('Feuerrate',1/w.cd,mx.r,'#7ad')+(MAG[w.id]?bar('Magazin',MAG[w.id],mx.m,'#9d7'):''))+
@@ -2386,7 +2399,7 @@ function lbOpen(){lbClose();const P=lbPool();const ov=document.createElement('di
    d.innerHTML='<div style="font-size:46px">'+bx.e+'</div><b style="font-size:15px">'+bx.n+'</b><div style="font-size:11px;margin:6px 0;text-align:left">'+od+'</div>';
    const b=document.createElement('button');b.textContent='ÖFFNEN  $'+bx.p;b.style.cssText='width:100%;padding:8px;border:0;border-radius:6px;font:bold 13px sans-serif;cursor:pointer;color:#fff;background:'+(money>=bx.p?'#1a8f2e':'#6a3a3a');b.onclick=()=>roll(bx);d.appendChild(b);gr.appendChild(d)}
   ov.appendChild(gr)};
- const card=(w,big)=>{const g=GRR[Math.max(0,Math.min(4,rr(w)))].split(',');const c=document.createElement('div');c.style.cssText='flex:0 0 110px;width:110px;height:'+(big?130:100)+'px;margin-right:6px;border-radius:6px;position:relative;overflow:hidden;box-sizing:border-box;background:linear-gradient(160deg,'+g[0]+','+g[1]+');border-bottom:4px solid '+RAR[rr(w)].c;c.innerHTML='<img src="'+HBI[w.id]+'" style="position:absolute;left:6%;top:6%;width:88%;height:62%;object-fit:contain;image-rendering:pixelated"><div style="position:absolute;left:0;right:0;bottom:0;background:#000a;font:bold 10px sans-serif;text-align:center;padding:3px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+w.n+'</div>';return c};
+ const card=(w,big)=>{const g=GRR[Math.max(0,Math.min(4,rr(w)))].split(',');const c=document.createElement('div');if(rr(w)>=5)c.className='rv'+rr(w);c.style.cssText='flex:0 0 110px;width:110px;height:'+(big?130:100)+'px;margin-right:6px;border-radius:6px;position:relative;overflow:hidden;box-sizing:border-box;background:linear-gradient(160deg,'+g[0]+','+g[1]+');border-bottom:4px solid '+RAR[rr(w)].c;c.innerHTML='<img src="'+HBI[w.id]+'" style="position:absolute;left:6%;top:6%;width:88%;height:62%;object-fit:contain;image-rendering:pixelated"><div style="position:absolute;left:0;right:0;bottom:0;background:#000a;font:bold 10px sans-serif;text-align:center;padding:3px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+w.n+'</div>';return c};
  const roll=bx=>{if(LBBUSY)return;if(money<bx.p){story('Nicht genug Geld!');return}money-=bx.p;LBBUSY=true;const win=lbMut(bx,lbPick(bx,P));
   ov.innerHTML='';const t=document.createElement('b');t.style.cssText='font-size:20px;margin:6px';t.textContent=bx.e+' '+bx.n+' wird geöffnet …';ov.appendChild(t);
   const vp=document.createElement('div');vp.style.cssText='position:relative;width:min(1000px,98vw);height:110px;overflow:hidden;border-radius:8px;background:#000a;border:2px solid '+bx.c+';margin-top:30px';const strip=document.createElement('div');strip.style.cssText='display:flex;align-items:center;height:100%;padding-left:0;will-change:transform';vp.appendChild(strip);
@@ -2402,7 +2415,7 @@ function lbOpen(){lbClose();const P=lbPool();const ov=document.createElement('di
  const reveal=(bx,w)=>{if(!LBO)return;const had=own[w.id]!==undefined;let msg='';if(had){const g=Math.floor(bx.p*.4);money+=g;msg='Schon im Besitz – Tausch: +$'+g}else{own[w.id]=Infinity;const ix=WP.indexOf(w);let pl=false;try{pl=hbPlace(ix)}catch(e){}hbSig='';msg=pl?'Neu in deiner Ausrüstung!':'Neu im Lager (Ausrüstung voll).'}
   try{saveGame()}catch(e){}LBBUSY=false;
   try{if(SND.ctx){const r=rr(w);for(let i=0;i<2+r;i++)tn(660+i*220,.25,.12,'sine',null,i*.09)}}catch(e){}
-  LBD=true;const res=document.createElement('div');const col=RAR[rr(w)].c;res.style.cssText='text-align:center;margin:6px 0 14px;padding:12px 30px;border-radius:10px;border:2px solid '+col+';background:#0009;box-shadow:0 0 30px '+col+'88';{const bx3=document.createElement('div');bx3.style.cssText='position:relative;width:min(300px,80vw);height:170px;margin:0 auto 8px;border-radius:8px;background:linear-gradient(160deg,'+GRR[rr(w)].split(',')[0]+','+GRR[rr(w)].split(',')[1]+')';const im=document.createElement('img');im.className='sp3';im.setAttribute('data-k','w:'+w.id);im.src=HBI[w.id];im.style.cssText='position:absolute;left:5%;top:6%;width:90%;height:88%;object-fit:contain;image-rendering:pixelated';bx3.appendChild(im);res.appendChild(bx3)}res.insertAdjacentHTML('beforeend','<div style="font:bold 20px sans-serif;color:'+col+'">'+RAR[rr(w)].n+'</div><div style="font:bold 17px sans-serif">'+w.n+'</div><div style="font-size:12px;color:#bfc">'+msg+'</div>');draw(res)};
+  LBD=true;const res=document.createElement('div');const col=RAR[rr(w)].c;res.style.cssText='text-align:center;margin:6px 0 14px;padding:12px 30px;border-radius:10px;border:2px solid '+col+';background:#0009;box-shadow:0 0 30px '+col+'88';{const bx3=document.createElement('div');if(rr(w)>=5)bx3.className='rv'+rr(w);bx3.style.cssText='position:relative;width:min(300px,80vw);height:170px;margin:0 auto 8px;border-radius:8px;background:linear-gradient(160deg,'+GRR[rr(w)].split(',')[0]+','+GRR[rr(w)].split(',')[1]+')';const im=document.createElement('img');im.className='sp3';im.setAttribute('data-k','w:'+w.id);im.src=HBI[w.id];im.style.cssText='position:absolute;left:5%;top:6%;width:90%;height:88%;object-fit:contain;image-rendering:pixelated';bx3.appendChild(im);res.appendChild(bx3)}res.insertAdjacentHTML('beforeend','<div style="font:bold 20px sans-serif;color:'+col+'">'+RAR[rr(w)].n+'</div><div style="font:bold 17px sans-serif">'+w.n+'</div><div style="font-size:12px;color:#bfc">'+msg+'</div>');draw(res)};
  draw(null)}
 {const _cs2=closeShop;closeShop=function(){try{lbClose()}catch(e){}return _cs2.apply(this,arguments)}}
 // ===== V144: mehr Flugzeuge + Spawn auf dem Flughafen =====
