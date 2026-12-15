@@ -1938,7 +1938,7 @@ function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL'
   body.appendChild(lo);
   // Raster
   const list=WP.filter(w=>w.id!=='fist'&&w.cls!=='thr'&&(tab==='alle'||(tab==='lager'?own[w.id]!==undefined&&HB.indexOf(WP.indexOf(w))<0:w.cls===tab)));
-  list.sort((a,b)=>((own[b.id]!==undefined)-(own[a.id]!==undefined))||(b.tier-a.tier)||((a.price||0)-(b.price||0)));
+  list.sort((a,b)=>((a.tier||0)-(b.tier||0))||((a.price||0)-(b.price||0)));
   const gr=document.createElement('div');gr.id='lkG';gr.style.cssText='overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;align-content:start;padding:2px';
   if(!list.length)gr.innerHTML='<div style="grid-column:1/-1;color:#cde;padding:20px;text-align:center">'+(tab==='lager'?'Das Lager ist leer. Gekaufte Waffen ohne Platz in der Ausrüstung landen hier.':'Keine Waffen.')+'</div>';
   for(const w of list){const ix=WP.indexOf(w),has=own[w.id]!==undefined,eq=HB.indexOf(ix),g=GR[w.tier||0].split(','),d=document.createElement('div');
