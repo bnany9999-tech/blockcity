@@ -2176,14 +2176,16 @@ function garageUI(l){paused=true;$('shop').style.display='flex';$('shT').style.d
 
 // ===== Waffen-Mods (Visier, Muendung, Magazin, Griff) – sichtbar am Modell =====
 const MODS={
- opt:[{id:'o1',n:'Rotpunktvisier',p:400,spr:.85},{id:'o2',n:'Holo-Visier',p:700,spr:.78},{id:'o3',n:'ACOG 4x',p:1100,spr:.65,life:1.15},{id:'o4',n:'Zielfernrohr 8x',p:2000,spr:.45,dmg:1.05,life:1.3}],
- mus:[{id:'m1',n:'Schalldämpfer',p:900,sil:1,dmg:.95},{id:'m2',n:'Mündungsbremse',p:500,spr:.9},{id:'m3',n:'Kompensator',p:700,spr:.8},{id:'m4',n:'Choke (nur Schrot)',p:800,spr:.6,shot:1}],
- mag:[{id:'g1',n:'Erweitertes Magazin',p:600,mag:1.5},{id:'g2',n:'Schnellzieh-Magazin',p:800,rl:.6},{id:'g3',n:'Trommelmagazin',p:1500,mag:2.2,rl:1.25}],
- grp:[{id:'p1',n:'Senkrechtgriff',p:500,spr:.85},{id:'p2',n:'Laser-Modul',p:650,spr:.8},{id:'p3',n:'Winkelgriff',p:550,cd:.92}]};
+ opt:[{id:'o1',n:'Rotpunktvisier',p:400,spr:.85},{id:'o2',n:'Holo-Visier',p:700,spr:.78},{id:'o3',n:'ACOG 4x',p:1100,spr:.65,life:1.15,cl:['ar','smg','dmr','lmg','snip']},{id:'o4',n:'Zielfernrohr 8x',p:2000,spr:.45,dmg:1.05,life:1.3,cl:['ar','dmr','snip']},{id:'o5',n:'Pistolen-Kimme',p:300,spr:.88,cl:['pist','rev'],vis:'o1'},{id:'o6',n:'Wärmebild-Visier',p:2600,spr:.5,life:1.2,cl:['snip','dmr','lmg'],vis:'o4'},{id:'o7',n:'Schrot-Leuchtpunkt',p:350,spr:.85,cl:['shot'],vis:'o1'}],
+ mus:[{id:'m1',n:'Schalldämpfer',p:900,sil:1,dmg:.95},{id:'m2',n:'Mündungsbremse',p:500,spr:.9},{id:'m3',n:'Kompensator',p:700,spr:.8},{id:'m4',n:'Choke (nur Schrot)',p:800,spr:.6,shot:1},{id:'m5',n:'Flammenschutz',p:650,spr:.85,cl:['ar','smg','lmg','dmr'],vis:'m3'},{id:'m6',n:'Sniper-Bremse',p:1200,spr:.8,dmg:1.08,cl:['snip','dmr'],vis:'m2'}],
+ mag:[{id:'g1',n:'Erweitertes Magazin',p:600,mag:1.5},{id:'g2',n:'Schnellzieh-Magazin',p:800,rl:.6},{id:'g3',n:'Trommelmagazin',p:1500,mag:2.2,rl:1.25,cl:['pist','smg','ar','lmg']},{id:'g4',n:'Schnellladering',p:700,rl:.55,cl:['shot','rev'],vis:'g2'},{id:'g5',n:'Gurt-Magazin',p:1900,mag:2,rl:1.3,cl:['lmg'],vis:'g3'},{id:'g6',n:'Doppelmagazin',p:1000,mag:1.2,rl:.7,cl:['ar','smg'],vis:'g1'}],
+ grp:[{id:'p1',n:'Senkrechtgriff',p:500,spr:.85},{id:'p2',n:'Laser-Modul',p:650,spr:.8},{id:'p3',n:'Winkelgriff',p:550,cd:.92,cl:['ar','smg','lmg','dmr','shot']},{id:'p4',n:'Zweibein',p:900,spr:.6,cl:['lmg','snip','dmr'],vis:'p1'},{id:'p5',n:'Schaftverstärkung',p:700,spr:.8,cl:['shot','snip','dmr'],vis:'p3'},{id:'p6',n:'Pistolengriff-Kit',p:450,cd:.9,spr:.9,cl:['pist','rev'],vis:'p3'}]};
 const MSL=['opt','mus','mag','grp'],MSN={opt:'Visier',mus:'Mündung',mag:'Magazin',grp:'Griff'},MID={};for(const s of MSL)for(const m of MODS[s])MID[m.id]=Object.assign({slot:s},m);
 const ownM={},WM={};let WTMP=null;
 const modOK0=w=>!!w&&!w.melee&&!w.rpg&&w.cls&&w.cls!=='thr'&&w.cls!=='mel'&&w.cls!=='bow'&&w.cls!=='flam'&&MAG[w.id]!==undefined;
-const modOK=(w,m)=>modOK0(w)&&(!m.shot||w.cls==='shot');
+const modOK=(w,m)=>modOK0(w)&&(!m.shot||w.cls==='shot')&&(!m.cl||m.cl.indexOf(w.cls)>=0);
+const MIDV=x=>{const m=MID[x];return m&&m.vis?Object.assign({},m,{id:m.vis}):m};
+const mOwn=(w,x)=>!!ownM[w.id+':'+x];
 function modsFromCode(c){const o={};for(let i=0;i<4;i++){const j=+(c||'')[i]||0;if(j>0&&MODS[MSL[i]][j-1])o[MSL[i]]=MODS[MSL[i]][j-1].id}return o}
 function wTag(id){const m=WM[id];if(!m)return String(id);let c='',any=0;for(const s of MSL){const x=m[s],j=x?MODS[s].findIndex(q=>q.id===x)+1:0;c+=j;if(j)any=1}return any?id+'|'+c:String(id)}
 function applyMods(w){if(!modOK0(w))return;const b=w.b0||(w.b0={spr:w.spr||0,cd:w.cd,dmg:w.dmg,life:w.life,mag:MAG[w.id],rl:MAGT[w.id]}),m=WM[w.id]||{};let q={spr:1,cd:1,dmg:1,life:1,mag:1,rl:1},sil=0;
@@ -2196,13 +2198,13 @@ function modsRefresh(w){applyMods(w);hbSig='';if(curW()===w)holdW()}
   let end=ps[0];for(const p of ps)if((p[5]==='m'||p[5]==='b')&&p[0]+p[2]>end[0]+end[2])end=p;const zE=end[0]+end[2],ey=end[1],eh=end[3];
   let bot=B[1]+B[3];for(const p of ps)if(p[0]<B[0]+B[2]*.7&&p[0]+p[2]>B[0]+B[2]*.3)bot=Math.max(bot,p[1]+p[3]);
   const hasSc=ps.some(p=>p[5]==='s'),bz=B[0],by=B[1];
-  const o=MID[m.opt];if(o&&!hasSc){if(o.id==='o1'){out.push([bz+2,by-1.3,2,1.1,1,'o'],[bz+2.3,by-.3,1.2,.4,.8,'m'],[bz+3.6,by-1.1,.3,.6,.5,'x'])}
+  const o=MIDV(m.opt);if(o&&!hasSc){if(o.id==='o1'){out.push([bz+2,by-1.3,2,1.1,1,'o'],[bz+2.3,by-.3,1.2,.4,.8,'m'],[bz+3.6,by-1.1,.3,.6,.5,'x'])}
    else if(o.id==='o2'){out.push([bz+2,by-1.9,2.6,1.9,1.4,'o'],[bz+4.6,by-1.7,.3,1.5,1.2,'s'])}
    else if(o.id==='o3'){out.push([bz+1.5,by-1.9,5,1.8,1.3,'o'],[bz+6.5,by-1.8,.4,1.6,1.2,'s'],[bz+1.2,by-.2,5.6,.5,.8,'m'])}
    else{out.push([bz+.5,by-2.5,9.5,2.1,1.6,'o'],[bz+10,by-2.4,.5,1.9,1.4,'s'],[bz,by-2.4,.5,1.9,1.4,'s'],[bz+2,by-.4,1,.6,.8,'m'],[bz+7,by-.4,1,.6,.8,'m'])}}
-  const mu=MID[m.mus];if(mu&&modOK(w,mu)){if(mu.id==='m1')out.push([zE,ey-.4,6.5,eh+.8,eh+.8,'b'],[zE+.5,ey-.2,.5,eh+.4,eh+1,'g']);else if(mu.id==='m2')out.push([zE,ey-.3,1.8,eh+.6,eh+.9,'m'],[zE+.4,ey-.1,.3,eh+.2,eh+1.2,'b']);else if(mu.id==='m3')out.push([zE,ey-.3,2.4,eh+.5,eh+1.2,'m'],[zE+.6,ey-.5,.4,eh+1,eh+1.5,'a']);else out.push([zE,ey-.2,1.6,eh+.4,eh+.4,'g'],[zE+1.6,ey,.3,eh,eh,'b'])}
-  const mg=MID[m.mag];if(mg){const mz=bz+B[2]*.5-.8;if(mg.id==='g1')out.push([mz,bot-.8,1.7,6.4,1.4,'m'],[mz-.1,bot+5.4,1.9,.5,1.6,'a']);else if(mg.id==='g2')out.push([mz,bot-.8,1.7,4.4,1.4,'m'],[mz-.1,bot+3.4,1.9,.7,1.6,'a']);else out.push([mz-1,bot-.6,3.6,3.8,3.2,'g'],[mz-1,bot+1.2,3.7,.6,3.3,'a'])}
-  const gp=MID[m.grp];if(gp){const small=w.cls==='pist'||w.cls==='rev',gz=small?bz+B[2]-2.5:bz+B[2]+1.2,gy=B[1]+B[3]-(small?0:0);if(gp.id==='p1')out.push([gz,gy,1.2,3.6,1.2,'g']);else if(gp.id==='p2')out.push([gz-.5,gy,2.8,1.2,1.1,'b'],[gz+2.3,gy+.2,.5,.6,.6,'x']);else out.push([gz,gy,2.4,2.6,1.2,'g'],[gz+1.4,gy+2.2,1.1,.5,1.1,'g'])}
+  const mu=MIDV(m.mus);if(mu&&modOK(w,MID[m.mus])){if(mu.id==='m1')out.push([zE,ey-.4,6.5,eh+.8,eh+.8,'b'],[zE+.5,ey-.2,.5,eh+.4,eh+1,'g']);else if(mu.id==='m2')out.push([zE,ey-.3,1.8,eh+.6,eh+.9,'m'],[zE+.4,ey-.1,.3,eh+.2,eh+1.2,'b']);else if(mu.id==='m3')out.push([zE,ey-.3,2.4,eh+.5,eh+1.2,'m'],[zE+.6,ey-.5,.4,eh+1,eh+1.5,'a']);else out.push([zE,ey-.2,1.6,eh+.4,eh+.4,'g'],[zE+1.6,ey,.3,eh,eh,'b'])}
+  const mg=MIDV(m.mag);if(mg){const mz=bz+B[2]*.5-.8;if(mg.id==='g1')out.push([mz,bot-.8,1.7,6.4,1.4,'m'],[mz-.1,bot+5.4,1.9,.5,1.6,'a']);else if(mg.id==='g2')out.push([mz,bot-.8,1.7,4.4,1.4,'m'],[mz-.1,bot+3.4,1.9,.7,1.6,'a']);else out.push([mz-1,bot-.6,3.6,3.8,3.2,'g'],[mz-1,bot+1.2,3.7,.6,3.3,'a'])}
+  const gp=MIDV(m.grp);if(gp){const small=w.cls==='pist'||w.cls==='rev',gz=small?bz+B[2]-2.5:bz+B[2]+1.2,gy=B[1]+B[3]-(small?0:0);if(gp.id==='p1')out.push([gz,gy,1.2,3.6,1.2,'g']);else if(gp.id==='p2')out.push([gz-.5,gy,2.8,1.2,1.1,'b'],[gz+2.3,gy+.2,.5,.6,.6,'x']);else out.push([gz,gy,2.4,2.6,1.2,'g'],[gz+1.4,gy+2.2,1.1,.5,1.1,'g'])}
   return out}}
 {const _gm=gunMesh;gunMesh=function(s){if(typeof s==='string'&&s.indexOf('|')>0){const a=s.split('|'),w=WIX[a[0]];if(!w)return null;WTMP=modsFromCode(a[1]);try{return _gm(a[0])}finally{WTMP=null}}return _gm(s)}}
 {const _wc=wCol;wCol=function(w,r){if(r==='o')return'#1a1a1a';if(r==='x')return'#ff2a2a';return _wc(w,r)}}
@@ -2210,9 +2212,9 @@ function modsRefresh(w){applyMods(w);hbSig='';if(curW()===w)holdW()}
 // Spind-Panel fuer Mods (wird von gunShopUI aufgerufen)
 const MODD={w:null,orig:null,conf:0};
 function modStart(w){if(MODD.w!==w){MODD.w=w;MODD.orig=JSON.stringify(WM[w.id]||null);MODD.conf=0}}
-function modCost(w){let c=0;for(const s of MSL){const x=(WM[w.id]||{})[s];if(x&&!ownM[x])c+=MID[x].p}return c}
+function modCost(w){let c=0;for(const s of MSL){const x=(WM[w.id]||{})[s];if(x&&!mOwn(w,x))c+=MID[x].p}return c}
 function modRevert(){if(MODD.w){const w=MODD.w,o=JSON.parse(MODD.orig);if(o)WM[w.id]=o;else delete WM[w.id];MODD.w=null;MODD.conf=0;modsRefresh(w)}}
-function modCommit(){const w=MODD.w,c=modCost(w);if(money<c){story('Nicht genug Geld!');return false}money-=c;for(const s of MSL){const x=(WM[w.id]||{})[s];if(x)ownM[x]=1}MODD.w=null;MODD.conf=0;return true}
+function modCommit(){const w=MODD.w,c=modCost(w);if(money<c){story('Nicht genug Geld!');return false}money-=c;for(const s of MSL){const x=(WM[w.id]||{})[s];if(x)ownM[w.id+':'+x]=1}MODD.w=null;MODD.conf=0;return true}
 function modPanel(ix,redraw,closeFn){const w=WP[ix];modStart(w);const ov=document.createElement('div');ov.style.cssText='position:absolute;left:0;top:0;right:0;bottom:0;background:#000d;border-radius:10px;z-index:5;display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box';
  const bx=document.createElement('div');bx.style.cssText='width:min(760px,96%);max-height:96%;overflow:hidden;background:linear-gradient(160deg,#1b2a6b,#2a1458);border:2px solid #7fb4ff88;border-radius:10px;padding:10px;display:grid;grid-template-columns:200px 1fr;gap:10px;color:#fff;text-align:left';ov.appendChild(bx);
  const left=document.createElement('div');const m=WM[w.id]||{},cost=modCost(w);
@@ -2223,12 +2225,12 @@ function modPanel(ix,redraw,closeFn){const w=WP[ix];modStart(w);const ov=documen
  for(const s of MSL){const row=document.createElement('div');row.style.cssText='margin-bottom:6px';row.innerHTML='<div style="font:bold 11px sans-serif;color:#9bd;letter-spacing:1px;margin-bottom:2px">'+MSN[s].toUpperCase()+'</div>';const ch=document.createElement('div');ch.style.cssText='display:flex;flex-wrap:wrap;gap:4px';
   const mk=(txt,on,fn,sub)=>{const b=document.createElement('button');b.innerHTML=txt+(sub?'<br><small style="font-size:10px;opacity:.85">'+sub+'</small>':'');b.style.cssText='font-size:12px;padding:4px 8px;border:0;border-radius:5px;cursor:pointer;color:#fff;background:'+(on?'#2f9e44':'#ffffff26')+';outline:'+(on?'2px solid #9dff9d':'none');b.onclick=fn;ch.appendChild(b)};
   mk('Keine',!m[s],()=>{if(WM[w.id])delete WM[w.id][s];modsRefresh(w);redraw()});
-  for(const d of MODS[s]){if(!modOK(w,d))continue;mk(d.n,m[s]===d.id,()=>{(WM[w.id]||(WM[w.id]={}))[s]=d.id;modsRefresh(w);redraw()},ownM[d.id]?'✔ im Besitz':'$'+d.p)}
+  for(const d of MODS[s]){if(!modOK(w,d))continue;mk(d.n,m[s]===d.id,()=>{(WM[w.id]||(WM[w.id]={}))[s]=d.id;modsRefresh(w);redraw()},mOwn(w,d.id)?'✔ im Besitz':'$'+d.p)}
   row.appendChild(ch);right.appendChild(row)}
  const done=document.createElement('button');done.textContent='Fertig';done.style.cssText='padding:7px 18px;border:0;border-radius:6px;font:bold 13px sans-serif;background:#2f7be0;color:#fff;cursor:pointer';
  done.onclick=()=>{if(modCost(w)>0){MODD.conf=1;redraw()}else{MODD.w=null;closeFn()}};right.appendChild(done);bx.appendChild(right);
  if(MODD.conf&&cost>0){const cf=document.createElement('div');cf.style.cssText='position:absolute;left:0;top:0;right:0;bottom:0;background:#000c;border-radius:10px;z-index:6;display:flex;align-items:center;justify-content:center';
-  const names=MSL.map(s=>m[s]&&!ownM[m[s]]?MID[m[s]].n+' ($'+MID[m[s]].p+')':'').filter(Boolean).join('<br>');
+  const names=MSL.map(s=>m[s]&&!mOwn(w,m[s])?MID[m[s]].n+' ($'+MID[m[s]].p+')':'').filter(Boolean).join('<br>');
   cf.innerHTML='<div style="background:#1b1f4a;border:2px solid #ffd21f;border-radius:10px;padding:16px;text-align:center;color:#fff;max-width:92%"><div style="font:bold 17px sans-serif;margin-bottom:6px">Mods kaufen?</div><div style="font-size:12px;color:#cde;margin-bottom:8px">'+names+'</div><div style="font:bold 16px sans-serif;color:#ffd21f;margin-bottom:10px">Gesamt: $'+cost+'</div></div>';
   const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;justify-content:center;flex-wrap:wrap';
   const bt=(t,bg,fn)=>{const b=document.createElement('button');b.textContent=t;b.style.cssText='padding:8px 16px;border:0;border-radius:6px;font:bold 14px sans-serif;cursor:pointer;color:#fff;background:'+bg;b.onclick=fn;row.appendChild(b)};
@@ -2372,7 +2374,7 @@ const insp=n=>INSP[n]?'<div style="font-size:11px;color:#ffd78a;margin:2px 0 4px
 // ===== V139: Admin-Menue (Einstellungen -> 🍔 7x antippen) =====
 const ADM={gold:0,tp:0,nostar:0,god:0,ammo:0,veh:0,hud:0,slow:1,m0:0,fps:0,fc:0,ft:0,open:null,hudEl:null};
 function admStars(n){let h=0;if(n>0){for(h=1;h<=480;h++)if(wantedOf(h)>=n)break}heat=Math.min(480,h);crimeT=0;story(n?('Fahndung: '+n+' Stern'+(n>1?'e':'')):'Fahndung gelöscht')}
-function admUnlock(){let a=0,b=0,c=0;for(const w of WP){if(own[w.id]===undefined){own[w.id]=Infinity;a++}}for(const id of Object.keys(KD)){if(ownV[id]===undefined){ownV[id]=KD[id].c||PAL[0];b++}}try{for(const s in MODS)for(const m of MODS[s]){if(!ownM[m.id]){ownM[m.id]=1;c++}}}catch(e){}story('Alles gekauft: '+a+' Waffen, '+b+' Fahrzeuge, '+c+' Mods')}
+function admUnlock(){let a=0,b=0,c=0;for(const w of WP){if(own[w.id]===undefined){own[w.id]=Infinity;a++}}for(const id of Object.keys(KD)){if(ownV[id]===undefined){ownV[id]=KD[id].c||PAL[0];b++}}try{for(const w of WP)if(modOK0(w))for(const s in MODS)for(const m of MODS[s]){if(modOK(w,m)&&!ownM[w.id+':'+m.id]){ownM[w.id+':'+m.id]=1;c++}}}catch(e){}story('Alles gekauft: '+a+' Waffen, '+b+' Fahrzeuge, '+c+' Mods')}
 function admClose(){if(ADM.open){try{ADM.open.remove()}catch(e){}ADM.open=null}paused=false}
 function admOpen(){try{openSet(false)}catch(e){}if(ADM.open)admClose();paused=true;
  const o=document.createElement('div');o.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;background:#000b;z-index:99999;display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box';
@@ -2838,7 +2840,7 @@ function rktProx(){for(let i=gr.length-1;i>=0;i--){const g=gr[i];if(!g.sh)contin
 // ===== Spielstand: Geld und gekaufte Waffen bleiben nach Neustart erhalten (localStorage dieses Browsers) =====
 const SAVEK='bc6save';
 function saveGame(){try{if(globalThis.NOSAVE||!running||!Number.isFinite(money))return;const w=[];for(const x of WP)if(own[x.id]!==undefined&&x.id!=='fist')w.push(x.id);localStorage.setItem(SAVEK,JSON.stringify({m:Math.max(0,Math.floor(money)),w,hb:HB.map(i=>i>=0&&WP[i]?WP[i].id:''),vo:Object.keys(ownV),vc:vcol,vb:VB,mo:Object.keys(ownM),wm:WM,ex:EXTRA,el:ELM,t:Date.now()}))}catch(e){}}
-try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv&&Number.isFinite(sv.m)){money=Math.max(0,Math.min(1e9,Math.floor(sv.m)));if(Array.isArray(sv.w))for(const id of sv.w)if(WP.some(x=>x.id===id))own[id]=Infinity;if(Array.isArray(sv.hb))hbLoad(sv.hb);if(Array.isArray(sv.vo))for(const id of sv.vo)if(KD[id])ownV[id]=0;if(sv.vc&&typeof sv.vc==='object')for(const id in sv.vc)if(KD[id]&&Number.isFinite(sv.vc[id]))vcol[id]=sv.vc[id];if(Array.isArray(sv.vb))vbLoad(sv.vb);if(Array.isArray(sv.mo))for(const id of sv.mo)if(MID[id])ownM[id]=1;if(sv.wm&&typeof sv.wm==='object')for(const id in sv.wm){const w=WIX[id],q=sv.wm[id];if(!w||!q||typeof q!=='object')continue;const o={};for(const sl of MSL)if(MID[q[sl]]&&MID[q[sl]].slot===sl&&modOK(w,MID[q[sl]]))o[sl]=q[sl];WM[id]=o;applyMods(w)}}}catch(e){}
+try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv&&Number.isFinite(sv.m)){money=Math.max(0,Math.min(1e9,Math.floor(sv.m)));if(Array.isArray(sv.w))for(const id of sv.w)if(WP.some(x=>x.id===id))own[id]=Infinity;if(Array.isArray(sv.hb))hbLoad(sv.hb);if(Array.isArray(sv.vo))for(const id of sv.vo)if(KD[id])ownV[id]=0;if(sv.vc&&typeof sv.vc==='object')for(const id in sv.vc)if(KD[id]&&Number.isFinite(sv.vc[id]))vcol[id]=sv.vc[id];if(Array.isArray(sv.vb))vbLoad(sv.vb);if(Array.isArray(sv.mo))for(const id of sv.mo){const q=String(id).split(':');if(q.length===2?(WIX[q[0]]&&MID[q[1]]):MID[id])ownM[id]=1}if(sv.wm&&typeof sv.wm==='object')for(const id in sv.wm){const w=WIX[id],q=sv.wm[id];if(!w||!q||typeof q!=='object')continue;const o={};for(const sl of MSL)if(MID[q[sl]]&&MID[q[sl]].slot===sl&&modOK(w,MID[q[sl]]))o[sl]=q[sl];WM[id]=o;applyMods(w)}}}catch(e){}
 {let _sv=0;const _w13=weatherUpdate;weatherUpdate=function(dt){const r=_w13.apply(this,arguments);try{_sv+=DTR;if(_sv>3){_sv=0;saveGame()}}catch(er){}return r}}
 addEventListener('pagehide',saveGame);addEventListener('visibilitychange',()=>{if(typeof document!=='undefined'&&document.hidden)saveGame()});
 {let ar=false;const b=$('sReset');if(b)b.onclick=()=>{if(!ar){ar=true;b.textContent='Wirklich löschen? Nochmal tippen';setTimeout(()=>{ar=false;b.textContent='Spielstand löschen (Geld & Waffen)'},4000);return}globalThis.NOSAVE=true;try{localStorage.removeItem(SAVEK)}catch(e){}try{localStorage.removeItem('bc6save')}catch(e){}location.reload()}}
@@ -3479,6 +3481,9 @@ function lbFx(w){const lv=w.lbv;hp=Math.min(100,hp+(lv===5?1.5:lv===6?3:5));if(M
   if(lv===7){for(let t=1;t<=3;t++)setTimeout(()=>{try{const u=f.userData;if(u.dead)return;u.hp-=(w.dmg||20)*.25;spawn(f.position.x,f.position.y+2,f.position.z,0,3,0,0xff6a1a,.3,.5);if(u.hp<=0)killFoe(f)}catch(e){}},t*700);if(first&&Math.random()<.25)try{boom(f.position.x,f.position.z,5,true)}catch(e){}}
   first=false;if(f.userData.hp<=0)killFoe(f)}}}
 {const _h7=hurt;hurt=function(a){try{const w=curW();if(w&&w.lbv===7&&onFoot)a*=.65}catch(e){}return _h7.call(this,a)}}
+// ===== V184: Mods pro Waffe gekauft (Altspielstände übernehmen) =====
+try{for(const wid in WM){const q=WM[wid];if(!q)continue;for(const sl of MSL)if(q[sl]&&ownM[q[sl]])ownM[wid+':'+q[sl]]=1}for(const k of Object.keys(ownM))if(k.indexOf(':')<0)delete ownM[k]}catch(e){}
 requestAnimationFrame(frame);
 })();
+
 </script></body></html>
