@@ -2649,12 +2649,13 @@ function summon(g){const w=g.kx,p=g.m.position,tier=Math.min(2,Math.max(0,(w.tie
 {const _wm=weatherUpdate;weatherUpdate=function(dt){const r=_wm.apply(this,arguments);try{if(!running||paused||!COMP.length)return r;const dd=DTR*DTS,P=pp();
  for(let i=COMP.length-1;i>=0;i--){const c=COMP[i],m=c.m;c.t-=dd;c.cd-=dd;if(c.t<=0||pdead>0){for(let k=0;k<14;k++)spawn(m.position.x,m.position.y+1,m.position.z,(rnd()-.5)*5,rnd()*4,(rnd()-.5)*5,c.d[2],.25,.6);scene.remove(m);COMP.splice(i,1);continue}
   let tg=null,bd=28*28;for(const f of foes){if(f.userData.dead)continue;const dx=f.position.x-m.position.x,dz=f.position.z-m.position.z,q=dx*dx+dz*dz;if(q<bd){bd=q;tg=f}}
+  try{const RT=rcTarget(m);if(RT)tg=RT}catch(er){}
   let tx,tz,sp=c.sp;if(tg){tx=tg.position.x;tz=tg.position.z}else{const a=c.ph+i*2.1;tx=P.position.x+Math.sin(a)*4;tz=P.position.z+Math.cos(a)*4;const dp=Math.hypot(tx-m.position.x,tz-m.position.z);sp=dp>25?c.sp*2.2:dp>5?c.sp:0;if(dp>70){m.position.set(tx,H(tx,tz),tz)}}
   const dx=tx-m.position.x,dz=tz-m.position.z,dist=Math.hypot(dx,dz)||1;
   if(sp>0&&dist>(tg?1.8:.6)){const nx=m.position.x+dx/dist*sp*dd,nz=m.position.z+dz/dist*sp*dd;if(H(nx,nz)>WL+.3){m.position.x=nx;m.position.z=nz}m.rotation.y=Math.atan2(dx,dz);c.ba+=dd*sp*1.4}
   m.position.y+=(H(m.position.x,m.position.z)-m.position.y)*Math.min(1,12*dd);
   m.userData.legs.forEach((l,k)=>{l.rotation.x=Math.sin(c.ba+(k%2?0:3.14))*.7*(sp>0?1:0)});
-  if(tg&&dist<(c.ty==='zap'?9:2.6)&&c.cd<=0){c.cd=c.ty==='tank'?1:.7;const u=tg.userData;u.hp-=c.dmg*(c.ty==='tank'?1.6:1);
+  if(tg&&dist<(c.ty==='zap'?9:2.6)&&c.cd<=0){c.cd=c.ty==='tank'?1:.7;const u=tg.userData;if(u.rt){try{rcHit(c,tg)}catch(er){}continue}u.hp-=c.dmg*(c.ty==='tank'?1.6:1);
    if(c.ty==='fire'){for(let k=0;k<8;k++)spawn(tg.position.x,tg.position.y+1,tg.position.z,(rnd()-.5)*4,2+rnd()*3,(rnd()-.5)*4,rnd()<.5?0xff7a1a:0xffd21f,.3,.6)}
    else if(c.ty==='zap'){for(const f of foes)if(!f.userData.dead&&Math.hypot(f.position.x-tg.position.x,f.position.z-tg.position.z)<5){f.userData.hp-=c.dmg*.6;if(f.userData.hp<=0)killFoe(f)}for(let k=0;k<10;k++)spawn(tg.position.x,tg.position.y+2+rnd()*3,tg.position.z,(rnd()-.5)*5,rnd()*3,(rnd()-.5)*5,0xfff6a0,.3,.4)}
    else if(c.ty==='frost'){for(let k=0;k<8;k++)spawn(tg.position.x,tg.position.y+1,tg.position.z,(rnd()-.5)*4,1+rnd()*3,(rnd()-.5)*4,0xbfeaff,.3,.7);u.slow=1.5}
@@ -2714,6 +2715,21 @@ function wfxApply(w){const ty=w.fx[0],val=w.fx[1];if(ty==='luck'){money+=val;ret
  try{document.addEventListener('fullscreenchange',lab);document.addEventListener('webkitfullscreenchange',lab)}catch(e){}}}
 // ===== V179: gestohlene Autos auch in der Basis-Garage freischalten (jedes neue Auto) =====
 {const _wB=weatherUpdate;weatherUpdate=function(dt){const r=_wB.apply(this,arguments);try{if(running&&!paused&&!onFoot&&curId&&STOLEN[curId]&&ownV[curId]===undefined){const P=car.position;for(const l of lms)if((l.type==='mafia'||l.type==='garage')&&Number.isFinite(l.x)&&Math.hypot(l.x-P.x,l.z-P.z)<26){stolenUnlock();break}}}catch(e){}return r}}
+// ===== V181: Kreaturen kämpfen gegen feindliche Spieler und deren Kreaturen =====
+function rcHostile(e){const n=performance.now();return e&&e.u&&((n-(PVP.hitT.get(e.u)||-1e9)<30000)||(PVP.lastU===e.u&&n-PVP.lastT<30000))}
+function rcTarget(m){if(!OL.on||!PVP.on||!running)return null;let best=null,bd=40*40,pl=null,pd=40*40;
+ for(const e of OL.rem.values()){if(!rcHostile(e)||e.pd||e.pv===0)continue;const rec=RCMP.get(e.id);
+  if(rec)rec.l.forEach((o,i)=>{if(!o)return;const dx=o.m.position.x-m.position.x,dz=o.m.position.z-m.position.z,q=dx*dx+dz*dz;if(q<bd){bd=q;best={position:o.m.position,userData:{rt:{k:'m',e,i}}}}});
+  if(!e.ps&&e.init){const dx=e.x-m.position.x,dz=e.z-m.position.z,q=dx*dx+dz*dz;if(q<pd){pd=q;pl={position:{x:e.x,y:e.y,z:e.z},userData:{rt:{k:'p',e}}}}}}
+ return best||pl}
+function rcHit(c,tg){const rt=tg.userData.rt,e=rt.e,n=performance.now(),dm=Math.min(40,c.dmg*(c.ty==='tank'?1.6:1)*.8),p=tg.position;
+ PVP.hitT.set(e.u,n);
+ if(rt.k==='p'){const a=Math.atan2(p.x-c.m.position.x,p.z-c.m.position.z);pvpSend(e,'m',dm,Math.sin(a)*4,Math.cos(a)*4);bloodAt(e.x,e.y+1.2,e.z,5,.5)}
+ else{NZ.out.push([++NZ.hs,0,'Pc',Math.round(dm*10)/10,rt.i,0,e.u,n]);if(NZ.out.length>12)NZ.out.shift()}
+ const col=c.ty==='fire'?0xff7a1a:c.ty==='zap'?0xfff6a0:c.ty==='frost'?0xbfeaff:c.d[2];for(let k=0;k<8;k++)spawn(p.x,(p.y||0)+1.2,p.z,(rnd()-.5)*4,1+rnd()*3,(rnd()-.5)*4,col,.3,.6)}
+{const _pa=pvpApply;pvpApply=function(ev,e){if(String(ev[2])!=='Pc')return _pa.apply(this,arguments);
+ if(!PVP.on||!running)return;const dm=Math.max(0,Math.min(60,+ev[3]||0)),c=COMP[(+ev[4])|0];if(!c||!dm)return;PVP.lastU=e.u;PVP.lastN=e.name;PVP.lastT=performance.now();
+ if(c.hp===undefined)c.hp=c.dmg*3+20;c.hp-=dm;const P=c.m.position;for(let k=0;k<6;k++)spawn(P.x,P.y+1,P.z,(rnd()-.5)*4,1+rnd()*3,(rnd()-.5)*4,c.d[1],.3,.5);if(c.hp<=0)c.t=0}}
 // ===== V174: Beschwörungen (Kreaturen) anderer Spieler sichtbar =====
 const RCMP=new Map();
 function rcSet(e,arr){let rec=RCMP.get(e.id);if(!rec){rec={l:[]};RCMP.set(e.id,rec)}const A=Array.isArray(arr)?arr.slice(0,3):[];
