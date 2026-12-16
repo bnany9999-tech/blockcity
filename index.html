@@ -1978,8 +1978,9 @@ function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL'
   const body=document.createElement('div');body.style.cssText='flex:1;display:grid;grid-template-columns:86px 1fr 200px;gap:8px;min-height:0;overflow:hidden';root.appendChild(body);
   // Loadout
   const lo=document.createElement('div');lo.style.cssText='display:flex;flex-direction:column;gap:3px;min-height:0';lo.innerHTML='<div style="font-size:10px;color:#9bb;text-align:center">AUSRÜSTUNG</div>';
-  for(let i=0;i<9;i++){const x=slotW(i),w=x>=0?WP[x]:null,d=document.createElement('div'),g=GR[w?w.tier||0:0].split(',');
-   d.style.cssText='position:relative;flex:1 1 0;min-height:0;border-radius:5px;cursor:pointer;border:2px solid '+(i===selS?'#ffe14a':'#ffffff22')+';background:'+(w?'linear-gradient(160deg,'+g[0]+','+g[1]+')':'#0005');
+  for(let i=0;i<9;i++){const x=slotW(i),w=x>=0?WP[x]:null,d=document.createElement('div'),g=(w?GRR[rr(w)]:GR[0]).split(',');
+   if(w&&rr(w)>=5)d.className='rs rs'+rr(w);
+   d.style.cssText='position:relative;flex:1 1 0;min-height:0;border-radius:5px;cursor:pointer;'+(i===selS?'outline:2px solid #ffe14a;outline-offset:1px;':'')+'border:2px solid '+(i===selS?'#ffe14a':'#ffffff22')+';background:'+(w?'linear-gradient(160deg,'+g[0]+','+g[1]+')':'#0005');
    d.innerHTML=(w?'<img src="'+HBI[w.id]+'" style="position:absolute;left:14px;top:12%;width:62px;height:76%;object-fit:contain;image-rendering:pixelated">':'')+'<span style="position:absolute;left:3px;top:0;font:bold 10px monospace;color:#fff">'+(i+1)+'</span>';
    d.onclick=()=>{if(i>0)selS=i;if(x>=0)selW=x;R()};lo.appendChild(d)}
   body.appendChild(lo);
