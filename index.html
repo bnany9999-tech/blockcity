@@ -2612,11 +2612,32 @@ const MONS={0:[['Flammenfuchs',0xf07a2a,0xffd070,1,.9,12,'fire'],['Moosbär',0x4
  1:[['Glutwolf',0xc43a1a,0xffb040,1.5,1,20,'fire'],['Steingolem',0x7a7a80,0x5a5a60,2,.7,26,'tank'],['Sturmfalke',0x3a6ad0,0xf0f0f0,1.3,1.4,16,'zap'],['Frostluchs',0x9adcff,0x3a6a9a,1.4,1.1,18,'frost']],
  2:[['Schattendrache',0x2a1a4a,0xb06aff,2.2,1.1,30,'fire'],['Weltenbär',0x8a5a2a,0xffd21f,2.6,.8,40,'tank'],['Donnerhirsch',0xffe14a,0x4a3a8a,2.2,1.3,26,'zap'],['Polarwal',0x2a7aa0,0xffffff,2.4,.9,28,'frost']]};
 const COMP=[];
-function mkMon(d){const g=new T.Group(),add=(c,x,y,z,sx,sy,sz)=>{const o=new T.Mesh(box,M(c));o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;g.add(o);return o};
+function mkMonQ(d){const g=new T.Group(),add=(c,x,y,z,sx,sy,sz)=>{const o=new T.Mesh(box,M(c));o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;g.add(o);return o};
  add(d[1],0,.9,0,.9,.7,1.3);add(d[1],0,1.2,.85,.7,.6,.6);add(d[2],-.28,1.65,.8,.18,.3,.18);add(d[2],.28,1.65,.8,.18,.3,.18);add(0xffffff,-.18,1.3,1.16,.14,.14,.06);add(0xffffff,.18,1.3,1.16,.14,.14,.06);add(0x111111,-.18,1.3,1.2,.07,.07,.04);add(0x111111,.18,1.3,1.2,.07,.07,.04);
  add(d[2],0,1.0,-.9,.22,.22,.8);add(d[2],0,.95,0,.94,.2,.5);
  g.userData.legs=[[-.3,.5],[.3,.5],[-.3,-.5],[.3,-.5]].map(p=>{const o=add(d[2],p[0],.3,p[1],.24,.6,.24);return o});
  g.scale.setScalar(d[3]);return g}
+// ===== V175: verschiedene Kreatur-Modelle =====
+function mkMon(d){const m=d[7];if(!m||m==='quad')return mkMonQ(d);
+ const g=new T.Group(),add=(c,x,y,z,sx,sy,sz)=>{const o=new T.Mesh(box,M(c));o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;g.add(o);return o},B=d[1],A=d[2];
+ const eyes=(y,z,dx)=>{add(0xffffff,-dx,y,z,.14,.14,.06);add(0xffffff,dx,y,z,.14,.14,.06);add(0x111111,-dx,y,z+.03,.07,.07,.04);add(0x111111,dx,y,z+.03,.07,.07,.04)};
+ let L=[];
+ if(m==='bird'){add(B,0,1.3,0,.8,.7,1.1);add(B,0,1.8,.55,.5,.5,.5);add(0xffb030,0,1.75,.95,.18,.12,.35);eyes(1.9,.8,.17);add(A,0,1.35,-.75,.5,.14,.7);add(A,0,1.95,.45,.12,.3,.12);
+  const w1=add(A,-.8,1.5,0,1,.1,.7),w2=add(A,.8,1.5,0,1,.1,.7);w1.rotation.z=.4;w2.rotation.z=-.4;L=[add(0xffb030,-.2,.45,0,.12,.9,.12),add(0xffb030,.2,.45,0,.12,.9,.12),w1,w2]}
+ else if(m==='serp'){for(let i=0;i<6;i++){const sc=.6-i*.06;L.push(add(i%2?A:B,0,.4+sc*.3,-i*.62,sc,sc,.7))}add(B,0,.95,.75,.7,.6,.8);eyes(1.05,1.13,.2);add(0xff2a2a,0,.78,1.2,.08,.04,.4);add(A,-.3,1.4,.7,.1,.3,.1);add(A,.3,1.4,.7,.1,.3,.1)}
+ else if(m==='blob'){add(B,0,.85,0,1.3,1.1,1.3);add(A,0,1.55,0,.8,.3,.8);eyes(1.05,.66,.3);add(0x111111,0,.8,.68,.4,.08,.04);L=[[-.5,.5],[.5,.5],[-.5,-.5],[.5,-.5],[0,.7],[0,-.7]].map(p=>add(A,p[0],.3,p[1],.2,.6,.2))}
+ else if(m==='golem'){add(B,0,1.3,0,1.2,1.3,.8);add(A,0,2.25,0,.7,.6,.7);eyes(2.3,.36,.2);add(0xffe14a,0,1.3,.41,.4,.4,.04);L=[add(B,-.4,.5,0,.5,1,.5),add(B,.4,.5,0,.5,1,.5),add(A,-.9,1.4,0,.4,1.2,.4),add(A,.9,1.4,0,.4,1.2,.4)]}
+ else if(m==='drag'){add(B,0,1.1,0,.9,.8,1.6);add(B,0,1.5,1.0,.55,.55,.9);add(A,-.18,1.95,1.0,.1,.35,.1);add(A,.18,1.95,1.0,.1,.35,.1);eyes(1.6,1.43,.17);
+  for(let i=0;i<5;i++)add(i%2?A:B,0,1.0-i*.05,-1.0-i*.5,.4-i*.06,.4-i*.06,.6);const w1=add(A,-1,1.7,-.1,1.2,.08,.9),w2=add(A,1,1.7,-.1,1.2,.08,.9);w1.rotation.z=.35;w2.rotation.z=-.35;
+  L=[[-.35,.6],[.35,.6],[-.35,-.6],[.35,-.6]].map(p=>add(A,p[0],.35,p[1],.26,.7,.26))}
+ else if(m==='bug'){add(B,0,.7,0,.9,.6,1.2);add(A,0,.75,-.2,.7,.5,.5);add(B,0,.85,.85,.6,.5,.5);eyes(.95,1.1,.2);add(A,-.2,1.4,1.0,.05,.5,.05);add(A,.2,1.4,1.0,.05,.5,.05);
+  L=[-.5,0,.5].flatMap(z=>[-1,1].map(sd=>add(A,sd*.6,.3,z,.5,.1,.1)))}
+ else if(m==='fish'){add(B,0,1.2,0,.8,.9,2);add(B,0,1.2,1.1,.6,.7,.6);add(A,0,1.9,-.1,.1,.5,.7);add(A,0,1.2,-1.3,.1,.9,.5);eyes(1.35,1.4,.3);L=[add(A,-.5,.9,.2,.5,.1,.6),add(A,.5,.9,.2,.5,.1,.6),add(A,0,1.2,-1.2,.1,.6,.6),add(A,0,.5,0,.2,.2,.2)]}
+ g.userData.legs=L;g.scale.setScalar(d[3]);return g}
+{const X=[['Federgeist',0xb0d8ff,0xffffff,1,1.3,10,'zap','bird'],['Wabbelschleim',0x6aff6a,0x2aa02a,1,.8,14,'tank','blob'],['Dünenschlange',0xd8b04a,0x8a5a1a,1,1.1,12,'fire','serp'],['Käferkönig',0x3a8a3a,0xffd21f,1.1,1.2,12,'zap','bug']];
+ const Y=[['Aschenfalke',0xd04a1a,0xffc040,1.5,1.4,18,'fire','bird'],['Kristallgolem',0x6ad0ff,0xe8f8ff,1.7,.7,24,'tank','golem'],['Sumpfwurm',0x4a6a2a,0xa0c040,1.5,1,20,'frost','serp'],['Funkenkäfer',0x2a2a5a,0x4adfff,1.4,1.3,16,'zap','bug'],['Blasenfisch',0x4aa0e0,0xffffff,1.4,1,18,'frost','fish']];
+ const Z=[['Himmelsphönix',0xff6a1a,0xffe14a,2,1.4,28,'fire','bird'],['Obsidianriese',0x1a1a24,0xff4a1a,2.8,.7,42,'tank','golem'],['Sturmdrache',0x3a4a9a,0x9ad0ff,2.2,1.2,32,'zap','drag'],['Feuerdrache',0xb01a1a,0xffa030,2.2,1.1,34,'fire','drag'],['Weltenschlange',0x1a6a4a,0xd0ff60,2,1.2,30,'frost','serp'],['Tiefseekoloss',0x1a3a7a,0x6affd0,2.4,.9,30,'frost','fish'],['Gelee-Titan',0xff6ad0,0xffd0f0,2.2,.8,34,'tank','blob']];
+ MONS[0].push(...X);MONS[1].push(...Y);MONS[2].push(...Z)}
 function summon(g){const w=g.kx,p=g.m.position,tier=Math.min(2,Math.max(0,(w.tier||1)-1)),list=MONS[tier],d=list[(rnd()*list.length)|0];
  while(COMP.length>=3){const c=COMP.shift();scene.remove(c.m)}
  const m=mkMon(d);m.position.set(p.x,H(p.x,p.z),p.z);scene.add(m);COMP.push({m,d,t:50,cd:0,sp:d[4]*9,dmg:d[5],ty:d[6],ba:0,ph:rnd()*6});
