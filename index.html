@@ -2908,7 +2908,7 @@ function rktProx(){for(let i=gr.length-1;i>=0;i--){const g=gr[i];if(!g.sh)contin
 
 // ===== Spielstand: Geld und gekaufte Waffen bleiben nach Neustart erhalten (localStorage dieses Browsers) =====
 const SAVEK='bc6save';
-function saveGame(){try{if(globalThis.NOSAVE||!running||!Number.isFinite(money))return;const w=[];for(const x of WP)if(own[x.id]!==undefined&&x.id!=='fist')w.push(x.id);localStorage.setItem(SAVEK,JSON.stringify({m:Math.max(0,Math.floor(money)),w,hb:HB.map(i=>i>=0&&WP[i]?WP[i].id:''),vo:Object.keys(ownV),vc:vcol,vb:VB,mo:Object.keys(ownM),wm:WM,ex:EXTRA,el:ELM,t:Date.now()}))}catch(e){}}
+function saveGame(){try{if(globalThis.NOSAVE||!running||!Number.isFinite(money))return;const w=[];for(const x of WP)if(own[x.id]!==undefined&&x.id!=='fist')w.push(x.id);localStorage.setItem(SAVEK,JSON.stringify({m:Math.max(0,Math.floor(money)),w,hb:HB.map(i=>i>=0&&WP[i]?WP[i].id:''),vo:Object.keys(ownV),vc:vcol,vb:VB,mo:Object.keys(ownM),wm:WM,ex:EXTRA,el:ELM,mi:mi,t:Date.now()}))}catch(e){}}
 try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv&&Number.isFinite(sv.m)){money=Math.max(0,Math.min(1e9,Math.floor(sv.m)));if(Array.isArray(sv.w))for(const id of sv.w)if(WP.some(x=>x.id===id))own[id]=Infinity;if(Array.isArray(sv.hb))hbLoad(sv.hb);if(Array.isArray(sv.vo))for(const id of sv.vo)if(KD[id])ownV[id]=0;if(sv.vc&&typeof sv.vc==='object')for(const id in sv.vc)if(KD[id]&&Number.isFinite(sv.vc[id]))vcol[id]=sv.vc[id];if(Array.isArray(sv.vb))vbLoad(sv.vb);if(Array.isArray(sv.mo))for(const id of sv.mo){const q=String(id).split(':');if(q.length===2?(WIX[q[0]]&&MID[q[1]]):MID[id])ownM[id]=1}if(sv.wm&&typeof sv.wm==='object')for(const id in sv.wm){const w=WIX[id],q=sv.wm[id];if(!w||!q||typeof q!=='object')continue;const o={};for(const sl of MSL)if(MID[q[sl]]&&MID[q[sl]].slot===sl&&modOK(w,MID[q[sl]]))o[sl]=q[sl];WM[id]=o;applyMods(w)}}}catch(e){}
 {let _sv=0;const _w13=weatherUpdate;weatherUpdate=function(dt){const r=_w13.apply(this,arguments);try{_sv+=DTR;if(_sv>3){_sv=0;saveGame()}}catch(er){}return r}}
 addEventListener('pagehide',saveGame);addEventListener('visibilitychange',()=>{if(typeof document!=='undefined'&&document.hidden)saveGame()});
@@ -3552,6 +3552,8 @@ function lbFx(w){const lv=w.lbv;hp=Math.min(100,hp+(lv===5?1.5:lv===6?3:5));if(M
 {const _h7=hurt;hurt=function(a){try{const w=curW();if(w&&w.lbv===7&&onFoot)a*=.65}catch(e){}return _h7.call(this,a)}}
 // ===== V184: Mods pro Waffe gekauft (Altspielstände übernehmen) =====
 try{for(const wid in WM){const q=WM[wid];if(!q)continue;for(const sl of MSL)if(q[sl]&&ownM[q[sl]])ownM[wid+':'+q[sl]]=1}for(const k of Object.keys(ownM))if(k.indexOf(':')<0)delete ownM[k]}catch(e){}
+// ===== V194: Story-Fortschritt laden =====
+try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv&&Number.isFinite(sv.mi)&&sv.mi>0&&sv.mi<=MS.length){mi=Math.floor(sv.mi);prog=0;mT=null;snap();globalThis.__miLoaded=mi}}catch(e){}
 requestAnimationFrame(frame);
 })();
 
