@@ -130,7 +130,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <label><input type="checkbox" id="s4k"> 4K-Rendering (braucht starke GPU)</label>
 <label><input type="checkbox" id="sSh" checked> Schatten</label>
 <label><input type="checkbox" id="sJoy" checked> Joystick (Handy)</label>
-<button id="sReset" style="font-size:13px;padding:6px 10px">Spielstand löschen (Geld &amp; Waffen)</button>
+<button id="sFull" style="font-size:13px;padding:6px 10px;margin-right:6px">⛶ Vollbild</button><button id="sReset" style="font-size:13px;padding:6px 10px">Spielstand löschen (Geld &amp; Waffen)</button>
 <label><input type="checkbox" id="sPvp" checked> PvP online (Spieler können sich gegenseitig treffen)</label>
 <label>Kamera-Empfindlichkeit <input type="range" id="sSens" min="0.3" max="2.5" step="0.1" value="1"></label>
 <label><input type="checkbox" id="sSnd" checked> Sound</label>
@@ -2708,6 +2708,10 @@ function wfxApply(w){const ty=w.fx[0],val=w.fx[1];if(ty==='luck'){money+=val;ret
 {const _f3=fire;let lt3=0;fire=function(){const w=curW(),n0=bul.length;const r=_f3.apply(this,arguments);try{if(w&&w.fx&&onFoot){const t=performance.now();if(t-lt3>=Math.max(90,(w.cd||.3)*800)&&(w.melee||bul.length>n0)){lt3=t;wfxApply(w)}}}catch(e){}return r}}
 // ===== V176: Elementar-Auren anderer Spieler sichtbar =====
 {const _wq=weatherUpdate;weatherUpdate=function(dt){const r=_wq.apply(this,arguments);try{if(running&&!paused&&OL.on&&OL.rem.size){const P=pp().position;for(const [id,e] of OL.rem){if(!e.el||e.v||e.pd)continue;const dx=e.x-P.x,dz=e.z-P.z;if(dx*dx+dz*dz>3600)continue;const q=e.el,per=.22/(1+q[1]*.35);e.eat=(e.eat||0)+DTR;let g=0;while(e.eat>per&&g++<3){e.eat-=per;const a=Math.random()*6.283,R=.4+Math.random()*.5+q[1]*.04,ox=e.x+Math.sin(e.r)*.8,oz=e.z+Math.cos(e.r)*.8;spawn(ox+Math.cos(a)*R,e.y+1.5+Math.sin(a)*R*.8,oz+Math.sin(a)*R,(Math.random()-.5)*.6,.4+Math.random()*.8,(Math.random()-.5)*.6,ELEM[q[0]].h,.07+q[1]*.012,.5+Math.random()*.4)}if(e.eat>1)e.eat=0}}}catch(er){}return r}}
+// ===== V178: Vollbild-Schalter in den Einstellungen =====
+{const b=$('sFull');if(b){const de=document.documentElement,on=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),lab=()=>{b.textContent=on()?'⛶ Vollbild beenden':'⛶ Vollbild'};
+ b.onclick=()=>{try{if(on()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const r=(de.requestFullscreen||de.webkitRequestFullscreen).call(de);if(r&&r.catch)r.catch(()=>{story('Vollbild wird hier vom Browser blockiert (Tipp: F11 drücken oder die HTML-Datei direkt öffnen).',5)})}}catch(e){story('Vollbild nicht verfügbar. Tipp: F11 drücken.',4)}setTimeout(lab,300)};
+ try{document.addEventListener('fullscreenchange',lab);document.addEventListener('webkitfullscreenchange',lab)}catch(e){}}}
 // ===== V174: Beschwörungen (Kreaturen) anderer Spieler sichtbar =====
 const RCMP=new Map();
 function rcSet(e,arr){let rec=RCMP.get(e.id);if(!rec){rec={l:[]};RCMP.set(e.id,rec)}const A=Array.isArray(arr)?arr.slice(0,3):[];
