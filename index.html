@@ -3698,6 +3698,14 @@ mDone=function(){if(mi>=MS.length)return;const m=MS[mi],r=m.r||500;mi++;prog=0;m
 {const _go=$('go').onclick;$('go').onclick=function(){const r=_go.apply(this,arguments);try{if(mi===0&&!PH.q.length&&!PH.cur)setTimeout(()=>phoneQueue(MS[0]),2500)}catch(e){}return r}}
 {const b=document.getElementById('sVoice');if(b){b.checked=PH.voice;b.onchange=()=>{PH.voice=b.checked;try{localStorage.setItem('bc6voice',PH.voice?'1':'0')}catch(e){}if(!PH.voice)phStopSpeak()}}const rb=document.getElementById('sCall');if(rb)rb.onclick=()=>{phoneReplay();try{openSet(false)}catch(e){}}}
 
+// ===== V196: Story-Ziel automatisch im Navi =====
+{let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
+ try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
+  const t=curTarget();if(!t||!Number.isFinite(t.x)||!Number.isFinite(t.z)){return}
+  const k=mi+':'+t.c;
+  if(k!==_gk){_gk=k;_ga={x:t.x,z:t.z};gps=_ga}
+  else if(gps&&gps===_ga&&Math.hypot(t.x-_ga.x,t.z-_ga.z)>5){_ga={x:t.x,z:t.z};gps=_ga}
+ }catch(e){}}}
 // ===== V194: Story-Fortschritt laden =====
 try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv&&Number.isFinite(sv.mi)&&sv.mi>0&&sv.mi<=MS.length){mi=Math.floor(sv.mi);prog=0;mT=null;snap();sdSet(sv.sd,sv.sb);globalThis.__miLoaded=mi}}catch(e){}
 requestAnimationFrame(frame);
