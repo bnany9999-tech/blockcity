@@ -2729,17 +2729,48 @@ function rcHit(c,tg){const rt=tg.userData.rt,e=rt.e,n=performance.now(),dm=Math.
  const col=c.ty==='fire'?0xff7a1a:c.ty==='zap'?0xfff6a0:c.ty==='frost'?0xbfeaff:c.d[2];for(let k=0;k<8;k++)spawn(p.x,(p.y||0)+1.2,p.z,(rnd()-.5)*4,1+rnd()*3,(rnd()-.5)*4,col,.3,.6)}
 {const _pa=pvpApply;pvpApply=function(ev,e){if(String(ev[2])!=='Pc')return _pa.apply(this,arguments);
  if(!PVP.on||!running)return;const dm=Math.max(0,Math.min(60,+ev[3]||0)),c=COMP[(+ev[4])|0];if(!c||!dm)return;PVP.lastU=e.u;PVP.lastN=e.name;PVP.lastT=performance.now();
- if(c.hp===undefined)c.hp=c.dmg*3+20;c.hp-=dm;const P=c.m.position;for(let k=0;k<6;k++)spawn(P.x,P.y+1,P.z,(rnd()-.5)*4,1+rnd()*3,(rnd()-.5)*4,c.d[1],.3,.5);if(c.hp<=0)c.t=0}}
+ if(c.hp===undefined)c.hp=c.dmg*3+20;c.hp-=dm*(c.sh>0?.3:1);const P=c.m.position;for(let k=0;k<6;k++)spawn(P.x,P.y+1,P.z,(rnd()-.5)*4,1+rnd()*3,(rnd()-.5)*4,c.d[1],.3,.5);if(c.hp<=0)c.t=0}}
 // ===== V182: Kreaturen sterben nur durch Gegner/Spieler (kein Zeitlimit) =====
 {const _wk=weatherUpdate;weatherUpdate=function(dt){const r=_wk.apply(this,arguments);try{if(running&&!paused&&COMP.length){const dd=DTR*DTS,P=pp().position;
  for(const f of foes){const u=f.userData;if(u.dead)continue;if(Math.abs(f.position.x-P.x)+Math.abs(f.position.z-P.z)>90)continue;u.pk=(u.pk||0)-dd;if(u.pk>0)continue;
   let bc=null,bd=(u.rng||40)*(u.rng||40)*.5;for(const c of COMP){if(c.hp<=0)continue;const dx=c.m.position.x-f.position.x,dz=c.m.position.z-f.position.z,q=dx*dx+dz*dz;if(q<bd){bd=q;bc=c}}
-  if(!bc)continue;u.pk=(u.rate||.8)*1.5;if(bc.hp===undefined)bc.hp=bc.dmg*3+20;bc.hp-=(u.dm||4)*1.6;const q=bc.m.position;for(let k=0;k<4;k++)spawn(q.x,q.y+1,q.z,(rnd()-.5)*3,1+rnd()*2,(rnd()-.5)*3,bc.d[1],.25,.4)}}}catch(e){}return r}}
+  if(!bc)continue;u.pk=(u.rate||.8)*1.5;if(bc.hp===undefined)bc.hp=bc.dmg*3+20;bc.hp-=(u.dm||4)*1.6*(bc.sh>0?.3:1);const q=bc.m.position;for(let k=0;k<4;k++)spawn(q.x,q.y+1,q.z,(rnd()-.5)*3,1+rnd()*2,(rnd()-.5)*3,bc.d[1],.25,.4)}}}catch(e){}return r}}
 function rcShoot(x,y,z,dm,rad){if(!OL.on||!PVP.on)return false;for(const e of OL.rem.values()){if(!e.u||e.pv===0||e.pd)continue;const rec=RCMP.get(e.id);if(!rec)continue;
  for(let i=0;i<rec.l.length;i++){const o=rec.l[i];if(!o)continue;const sc=o.m.scale.x||1,P=o.m.position;if(Math.hypot(P.x-x,P.z-z)<(rad||1.2)*sc&&y>P.y-.3&&y<P.y+2*sc+.3){const n=performance.now();PVP.hitT.set(e.u,n);NZ.out.push([++NZ.hs,0,'Pc',Math.round(Math.min(60,dm)*10)/10,i,0,e.u,n]);if(NZ.out.length>12)NZ.out.shift();spawn(x,y,z,0,3,0,0xffaa33,.3,.3);return true}}}return false}
 {const _pb=pvpBullet;pvpBullet=function(p,b){if(_pb.apply(this,arguments))return true;try{return rcShoot(p.x,p.y,p.z,b.dm||8,1.1)}catch(e){return false}}}
 {const _f4=fire;fire=function(){const w=curW(),f0=fcd;const r=_f4.apply(this,arguments);try{if(w&&w.melee&&onFoot&&(fcd>f0+.001||(f0<=0&&fcd>0))){const P=pp(),dx=Math.sin(fh),dz=Math.cos(fh);rcShoot(P.position.x+dx*1.4,P.position.y+1,P.position.z+dz*1.4,w.dmg||10,1.6)}}catch(er){}return r}}
 {const _bm4=boom;boom=function(x,z,r,byP){const rv=_bm4.apply(this,arguments);try{if(byP&&OL.on&&PVP.on)for(const e of OL.rem.values()){const rec=RCMP.get(e.id);if(!rec||!e.u||e.pv===0)continue;rec.l.forEach((o,i)=>{if(!o)return;const d=Math.hypot(o.m.position.x-x,o.m.position.z-z);if(d>=r)return;const n=performance.now();PVP.hitT.set(e.u,n);NZ.out.push([++NZ.hs,0,'Pc',Math.round(Math.max(10,45*(1-d/r*.6))*10)/10,i,0,e.u,n]);if(NZ.out.length>12)NZ.out.shift()})}}catch(er){}return rv}}
+// ===== V183: Kreaturen kämpfen mit Fähigkeiten =====
+const CAB={fire:['Feuerball','🔥'],tank:['Erdbeben','🌋'],zap:['Blitzsturm','⚡'],frost:['Frostnova','❄️'],bird:['Sturzflug','🦅'],blob:['Heilschleim','💚'],serp:['Giftbiss','☠️'],golem:['Steinschild','🛡️'],drag:['Drachenatem','🐉'],bug:['Schwarm','🪲'],fish:['Flutwelle','🌊']};
+function cabKey(c){const m=c.d[7];return(m&&m!=='quad'&&CAB[m])?m:c.ty}
+function cabRing(x,y,z,rad,col){for(let k=0;k<28;k++){const a=k/28*6.283;spawn(x+Math.cos(a)*rad*.3,y+.3,z+Math.sin(a)*rad*.3,Math.cos(a)*rad*1.6,1+rnd()*1.5,Math.sin(a)*rad*1.6,col,.3,.6)}}
+function cabAoE(c,x,z,rad,dm,slow,kb){let n=0;for(const f of foes){const u=f.userData;if(u.dead)continue;const dx=f.position.x-x,dz=f.position.z-z,d=Math.hypot(dx,dz);if(d>rad)continue;u.hp-=dm;if(slow)u.slow=slow;if(kb&&d>.1){f.position.x+=dx/d*kb;f.position.z+=dz/d*kb}n++;if(u.hp<=0)killFoe(f)}
+ try{if(OL.on&&PVP.on){const nw=performance.now();for(const e of OL.rem.values()){if(!e.u||e.pv===0||e.pd||!rcHostile(e))continue;
+  if(!e.ps&&e.init&&Math.hypot(e.x-x,e.z-z)<rad){PVP.hitT.set(e.u,nw);pvpSend(e,'m',Math.min(30,dm*.6),0,0)}
+  const rec=RCMP.get(e.id);if(rec)rec.l.forEach((o,i)=>{if(o&&Math.hypot(o.m.position.x-x,o.m.position.z-z)<rad){PVP.hitT.set(e.u,nw);NZ.out.push([++NZ.hs,0,'Pc',Math.round(Math.min(40,dm)*10)/10,i,0,e.u,nw]);if(NZ.out.length>12)NZ.out.shift()}})}}}catch(er){}
+ return n}
+function cabCast(c,tp,key){const m=c.m.position,col=c.d[2],col1=c.d[1],d=c.dmg,P=pp().position;let ok=true;
+ if(key==='fire'){cabAoE(c,tp.x,tp.z,4,18+d*1.2,0,0);cabRing(tp.x,tp.y||0,tp.z,4,0xff7a1a)}
+ else if(key==='tank'){cabAoE(c,m.x,m.z,7,d*1.5,1.5,3);cabRing(m.x,m.y,m.z,7,0x8a6a3a);try{shake=Math.max(shake,.5)}catch(e){}}
+ else if(key==='zap'){const L=foes.filter(f=>!f.userData.dead).sort((a,b)=>Math.hypot(a.position.x-m.x,a.position.z-m.z)-Math.hypot(b.position.x-m.x,b.position.z-m.z)).slice(0,4);for(const f of L){f.userData.hp-=d*2;for(let k=0;k<8;k++)spawn(f.position.x,f.position.y+1+k*.8,f.position.z,(rnd()-.5)*2,rnd()*2,(rnd()-.5)*2,0xfff6a0,.3,.4);if(f.userData.hp<=0)killFoe(f)}cabAoE(c,tp.x,tp.z,3,d*2,0,0);for(let k=0;k<10;k++)spawn(tp.x,(tp.y||0)+1+k*.9,tp.z,0,1,0,0xfff6a0,.35,.4)}
+ else if(key==='frost'){cabAoE(c,m.x,m.z,8,d*.8,4,0);cabRing(m.x,m.y,m.z,8,0xbfeaff)}
+ else if(key==='bird'){const dx=tp.x-m.x,dz=tp.z-m.z,dd=Math.hypot(dx,dz)||1;m.x=tp.x-dx/dd*1.2;m.z=tp.z-dz/dd*1.2;cabAoE(c,tp.x,tp.z,3,d*2.2,0,2);cabRing(tp.x,tp.y||0,tp.z,3,0xffffff)}
+ else if(key==='blob'){if(hp>=95&&COMP.every(q=>q.hp===undefined||q.hp>q.dmg*3+10))ok=false;else{try{hp=Math.min(100,hp+30)}catch(e){}for(const q of COMP){if(q.hp===undefined)q.hp=q.dmg*3+20;q.hp=Math.min(q.dmg*3+40,q.hp+30)}cabRing(m.x,m.y,m.z,6,0x6aff6a)}}
+ else if(key==='serp'){for(const f of foes){const u=f.userData;if(u.dead||Math.hypot(f.position.x-tp.x,f.position.z-tp.z)>3)continue;u.pois=5;u.poisD=d*.6}cabAoE(c,tp.x,tp.z,3,d*.8,0,0);cabRing(tp.x,tp.y||0,tp.z,3,0x7aff2a)}
+ else if(key==='golem'){c.sh=5;c.hp=Math.min(c.dmg*3+40,(c.hp||0)+c.dmg*.8);cabRing(m.x,m.y,m.z,3,0xe8f8ff);cabAoE(c,m.x,m.z,5,d,0,2)}
+ else if(key==='drag'){const dx=tp.x-m.x,dz=tp.z-m.z,dd=Math.hypot(dx,dz)||1;for(let k=1;k<=9;k++)spawn(m.x+dx/dd*k*.9,m.y+1.4,m.z+dz/dd*k*.9,dx/dd*4+(rnd()-.5)*2,rnd()*2,dz/dd*4+(rnd()-.5)*2,k%2?0xff7a1a:0xffd21f,.5,.7);cabAoE(c,m.x+dx/dd*5,m.z+dz/dd*5,6,d*1.8,0,0)}
+ else if(key==='bug'){cabAoE(c,tp.x,tp.z,5,d*1.4,0,0);for(let k=0;k<20;k++){const a=rnd()*6.28,r2=rnd()*5;spawn(tp.x+Math.cos(a)*r2,(tp.y||0)+.5+rnd()*2,tp.z+Math.sin(a)*r2,(rnd()-.5)*2,1,(rnd()-.5)*2,0x222222,.15,.8)}}
+ else if(key==='fish'){cabAoE(c,m.x,m.z,6,d,0,4);try{hp=Math.min(100,hp+15)}catch(e){}cabRing(m.x,m.y,m.z,6,0x4aa0e0)}
+ else ok=false;
+ if(ok){const ab=CAB[key]||['Fähigkeit',''];story(ab[1]+' '+c.d[0]+': '+ab[0]+'!',2);try{if(SND.ctx)tn(300,.15,.1,'sawtooth')}catch(e){}}return ok}
+{const _wc=weatherUpdate;weatherUpdate=function(dt){const r=_wc.apply(this,arguments);try{if(!running||paused)return r;const dd=DTR*DTS;
+ for(const f of foes){const u=f.userData;if(u.pois>0&&!u.dead){u.pois-=dd;u.hp-=u.poisD*dd;if(u.hp<=0)killFoe(f)}}
+ for(const c of COMP){c.sh=(c.sh||0)-dd;if(c.acd===undefined)c.acd=3+rnd()*3;c.acd-=dd;if(c.acd>0)continue;const m=c.m.position,key=cabKey(c);
+  let tp=null,bd=22*22;for(const f of foes){if(f.userData.dead)continue;const dx=f.position.x-m.x,dz=f.position.z-m.z,q=dx*dx+dz*dz;if(q<bd){bd=q;tp=f.position}}
+  try{const RT=rcTarget(c.m);if(RT&&Math.hypot(RT.position.x-m.x,RT.position.z-m.z)<24)tp=RT.position}catch(e){}
+  if(key==='blob'||key==='golem'||key==='tank'||key==='frost'||key==='fish'){if(!tp&&key!=='blob')continue}
+  else if(!tp)continue;
+  if(cabCast(c,tp||m,key))c.acd=key==='tank'?10:7+rnd()*2;else c.acd=2}}catch(e){globalThis.OLERR=e.stack}return r}}
 // ===== V174: Beschwörungen (Kreaturen) anderer Spieler sichtbar =====
 const RCMP=new Map();
 function rcSet(e,arr){let rec=RCMP.get(e.id);if(!rec){rec={l:[]};RCMP.set(e.id,rec)}const A=Array.isArray(arr)?arr.slice(0,3):[];
