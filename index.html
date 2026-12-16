@@ -2544,7 +2544,7 @@ function npcPick(){if(!NPL){NPL=[];for(const id in KD){const k=KD[id];if(k.nv&&!
 {const _tk=take;take=function(v,src){const id=v&&v.userData&&v.userData.id;const r=_tk.apply(this,arguments);try{if(!GOING&&id&&KD[id]&&KD[id].gc&&KD[id].price&&ownV[id]===undefined)STOLEN[id]=1}catch(e){}return r}}
 function stolenUnlock(){if(onFoot||!curId||!STOLEN[curId]||ownV[curId]!==undefined)return;const k=KD[curId];ownV[curId]=(typeof curCol==='number'?curCol:vcolOf(curId));story('🔓 '+k.n+' freigeschaltet! Du hast das Auto zur Garage gebracht.',5)}
 let _stT=0;
-{const _wb=weatherUpdate;weatherUpdate=function(dt){const r=_wb.apply(this,arguments);try{if(!running||paused||onFoot||!curId||!STOLEN[curId]||ownV[curId]!==undefined)return r;_stT-=DTR;if(_stT>0)return r;_stT=.5;const P=car.position,i0=Math.floor(P.x/CELL),j0=Math.floor(P.z/CELL);for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){if(!isCity(i0+di,j0+dj))continue;for(const l of cityLM(i0+di,j0+dj))if(l.t==='garage'&&Math.hypot(l.x-P.x,l.z-P.z)<16){stolenUnlock();return r}}}catch(e){}return r}}
+{const _wb=weatherUpdate;weatherUpdate=function(dt){const r=_wb.apply(this,arguments);try{if(!running||paused||onFoot||!curId||!STOLEN[curId]||ownV[curId]!==undefined)return r;_stT-=DTR;if(_stT>0)return r;_stT=.5;const P=car.position,i0=Math.floor(P.x/CELL),j0=Math.floor(P.z/CELL);for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){if(!isCity(i0+di,j0+dj))continue;for(const l of cityLM(i0+di,j0+dj))if(l.t==='garage'&&Math.hypot(l.x-P.x,l.z-P.z)<24){stolenUnlock();return r}}}catch(e){}return r}}
 // ===== V146: sichtbarer Schwung beim Nahkampf =====
 let SWG=0;
 {const _fm=fire;fire=function(){const w=curW(),f0=fcd;const r=_fm.apply(this,arguments);try{if(w&&w.melee&&w.id!=='fist'&&onFoot&&(fcd>f0+.001||(f0<=0&&fcd>0)))SWG=.28}catch(e){}return r}}
@@ -2712,6 +2712,8 @@ function wfxApply(w){const ty=w.fx[0],val=w.fx[1];if(ty==='luck'){money+=val;ret
 {const b=$('sFull');if(b){const de=document.documentElement,on=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),lab=()=>{b.textContent=on()?'⛶ Vollbild beenden':'⛶ Vollbild'};
  b.onclick=()=>{try{if(on()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const r=(de.requestFullscreen||de.webkitRequestFullscreen).call(de);if(r&&r.catch)r.catch(()=>{story('Vollbild wird hier vom Browser blockiert (Tipp: F11 drücken oder die HTML-Datei direkt öffnen).',5)})}}catch(e){story('Vollbild nicht verfügbar. Tipp: F11 drücken.',4)}setTimeout(lab,300)};
  try{document.addEventListener('fullscreenchange',lab);document.addEventListener('webkitfullscreenchange',lab)}catch(e){}}}
+// ===== V179: gestohlene Autos auch in der Basis-Garage freischalten (jedes neue Auto) =====
+{const _wB=weatherUpdate;weatherUpdate=function(dt){const r=_wB.apply(this,arguments);try{if(running&&!paused&&!onFoot&&curId&&STOLEN[curId]&&ownV[curId]===undefined){const P=car.position;for(const l of lms)if((l.type==='mafia'||l.type==='garage')&&Number.isFinite(l.x)&&Math.hypot(l.x-P.x,l.z-P.z)<26){stolenUnlock();break}}}catch(e){}return r}}
 // ===== V174: Beschwörungen (Kreaturen) anderer Spieler sichtbar =====
 const RCMP=new Map();
 function rcSet(e,arr){let rec=RCMP.get(e.id);if(!rec){rec={l:[]};RCMP.set(e.id,rec)}const A=Array.isArray(arr)?arr.slice(0,3):[];
