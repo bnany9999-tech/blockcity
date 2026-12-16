@@ -2644,10 +2644,10 @@ function summon(g){const w=g.kx,p=g.m.position,tier=Math.min(2,Math.max(0,(w.tie
  const m=mkMon(d);m.position.set(p.x,H(p.x,p.z),p.z);scene.add(m);COMP.push({m,d,t:50,cd:0,sp:d[4]*9,dmg:d[5],ty:d[6],ba:0,ph:rnd()*6});
  for(let i=0;i<26;i++){const a=rnd()*6.28,s2=2+rnd()*6;spawn(p.x,p.y+.5,p.z,Math.cos(a)*s2,2+rnd()*5,Math.sin(a)*s2,i%2?d[1]:d[2],.3,.8)}
  try{flash.position.set(p.x,p.y+4,p.z);flash.intensity=12}catch(e){}
- story('✨ '+d[0]+' kämpft für dich! ('+Math.round(COMP[COMP.length-1].t)+' s)',4);try{if(SND.ctx){tn(660,.2,.12,'sine');tn(990,.3,.1,'sine',null,.1)}}catch(e){}}
+ story('✨ '+d[0]+' kämpft für dich! (bis es besiegt wird)',4);try{if(SND.ctx){tn(660,.2,.12,'sine');tn(990,.3,.1,'sine',null,.1)}}catch(e){}}
 {const _kx=kxEffect;kxEffect=function(g){if(g.kx&&g.kx.tt==='su'){summon(g);return}return _kx.apply(this,arguments)}}
 {const _wm=weatherUpdate;weatherUpdate=function(dt){const r=_wm.apply(this,arguments);try{if(!running||paused||!COMP.length)return r;const dd=DTR*DTS,P=pp();
- for(let i=COMP.length-1;i>=0;i--){const c=COMP[i],m=c.m;c.t-=dd;c.cd-=dd;if(c.t<=0||pdead>0){for(let k=0;k<14;k++)spawn(m.position.x,m.position.y+1,m.position.z,(rnd()-.5)*5,rnd()*4,(rnd()-.5)*5,c.d[2],.25,.6);scene.remove(m);COMP.splice(i,1);continue}
+ for(let i=COMP.length-1;i>=0;i--){const c=COMP[i],m=c.m;c.cd-=dd;if(c.hp===undefined)c.hp=c.dmg*3+20;if(c.hp<=0||c.t<=0){for(let k=0;k<14;k++)spawn(m.position.x,m.position.y+1,m.position.z,(rnd()-.5)*5,rnd()*4,(rnd()-.5)*5,c.d[2],.25,.6);scene.remove(m);COMP.splice(i,1);continue}
   let tg=null,bd=28*28;for(const f of foes){if(f.userData.dead)continue;const dx=f.position.x-m.position.x,dz=f.position.z-m.position.z,q=dx*dx+dz*dz;if(q<bd){bd=q;tg=f}}
   try{const RT=rcTarget(m);if(RT)tg=RT}catch(er){}
   let tx,tz,sp=c.sp;if(tg){tx=tg.position.x;tz=tg.position.z}else{const a=c.ph+i*2.1;tx=P.position.x+Math.sin(a)*4;tz=P.position.z+Math.cos(a)*4;const dp=Math.hypot(tx-m.position.x,tz-m.position.z);sp=dp>25?c.sp*2.2:dp>5?c.sp:0;if(dp>70){m.position.set(tx,H(tx,tz),tz)}}
@@ -2730,6 +2730,16 @@ function rcHit(c,tg){const rt=tg.userData.rt,e=rt.e,n=performance.now(),dm=Math.
 {const _pa=pvpApply;pvpApply=function(ev,e){if(String(ev[2])!=='Pc')return _pa.apply(this,arguments);
  if(!PVP.on||!running)return;const dm=Math.max(0,Math.min(60,+ev[3]||0)),c=COMP[(+ev[4])|0];if(!c||!dm)return;PVP.lastU=e.u;PVP.lastN=e.name;PVP.lastT=performance.now();
  if(c.hp===undefined)c.hp=c.dmg*3+20;c.hp-=dm;const P=c.m.position;for(let k=0;k<6;k++)spawn(P.x,P.y+1,P.z,(rnd()-.5)*4,1+rnd()*3,(rnd()-.5)*4,c.d[1],.3,.5);if(c.hp<=0)c.t=0}}
+// ===== V182: Kreaturen sterben nur durch Gegner/Spieler (kein Zeitlimit) =====
+{const _wk=weatherUpdate;weatherUpdate=function(dt){const r=_wk.apply(this,arguments);try{if(running&&!paused&&COMP.length){const dd=DTR*DTS,P=pp().position;
+ for(const f of foes){const u=f.userData;if(u.dead)continue;if(Math.abs(f.position.x-P.x)+Math.abs(f.position.z-P.z)>90)continue;u.pk=(u.pk||0)-dd;if(u.pk>0)continue;
+  let bc=null,bd=(u.rng||40)*(u.rng||40)*.5;for(const c of COMP){if(c.hp<=0)continue;const dx=c.m.position.x-f.position.x,dz=c.m.position.z-f.position.z,q=dx*dx+dz*dz;if(q<bd){bd=q;bc=c}}
+  if(!bc)continue;u.pk=(u.rate||.8)*1.5;if(bc.hp===undefined)bc.hp=bc.dmg*3+20;bc.hp-=(u.dm||4)*1.6;const q=bc.m.position;for(let k=0;k<4;k++)spawn(q.x,q.y+1,q.z,(rnd()-.5)*3,1+rnd()*2,(rnd()-.5)*3,bc.d[1],.25,.4)}}}catch(e){}return r}}
+function rcShoot(x,y,z,dm,rad){if(!OL.on||!PVP.on)return false;for(const e of OL.rem.values()){if(!e.u||e.pv===0||e.pd)continue;const rec=RCMP.get(e.id);if(!rec)continue;
+ for(let i=0;i<rec.l.length;i++){const o=rec.l[i];if(!o)continue;const sc=o.m.scale.x||1,P=o.m.position;if(Math.hypot(P.x-x,P.z-z)<(rad||1.2)*sc&&y>P.y-.3&&y<P.y+2*sc+.3){const n=performance.now();PVP.hitT.set(e.u,n);NZ.out.push([++NZ.hs,0,'Pc',Math.round(Math.min(60,dm)*10)/10,i,0,e.u,n]);if(NZ.out.length>12)NZ.out.shift();spawn(x,y,z,0,3,0,0xffaa33,.3,.3);return true}}}return false}
+{const _pb=pvpBullet;pvpBullet=function(p,b){if(_pb.apply(this,arguments))return true;try{return rcShoot(p.x,p.y,p.z,b.dm||8,1.1)}catch(e){return false}}}
+{const _f4=fire;fire=function(){const w=curW(),f0=fcd;const r=_f4.apply(this,arguments);try{if(w&&w.melee&&onFoot&&(fcd>f0+.001||(f0<=0&&fcd>0))){const P=pp(),dx=Math.sin(fh),dz=Math.cos(fh);rcShoot(P.position.x+dx*1.4,P.position.y+1,P.position.z+dz*1.4,w.dmg||10,1.6)}}catch(er){}return r}}
+{const _bm4=boom;boom=function(x,z,r,byP){const rv=_bm4.apply(this,arguments);try{if(byP&&OL.on&&PVP.on)for(const e of OL.rem.values()){const rec=RCMP.get(e.id);if(!rec||!e.u||e.pv===0)continue;rec.l.forEach((o,i)=>{if(!o)return;const d=Math.hypot(o.m.position.x-x,o.m.position.z-z);if(d>=r)return;const n=performance.now();PVP.hitT.set(e.u,n);NZ.out.push([++NZ.hs,0,'Pc',Math.round(Math.max(10,45*(1-d/r*.6))*10)/10,i,0,e.u,n]);if(NZ.out.length>12)NZ.out.shift()})}}catch(er){}return rv}}
 // ===== V174: Beschwörungen (Kreaturen) anderer Spieler sichtbar =====
 const RCMP=new Map();
 function rcSet(e,arr){let rec=RCMP.get(e.id);if(!rec){rec={l:[]};RCMP.set(e.id,rec)}const A=Array.isArray(arr)?arr.slice(0,3):[];
