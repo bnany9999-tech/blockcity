@@ -1175,7 +1175,7 @@ function policeStation(ck,mx,mz){const hg=8,sz0=mz-12,gz=mz+10,gw=34,gd=14,gh=5.
  bx(M(0x555a60),mx,gh+.25,gz,gw+1,.5,gd+1);bx(M(0x2a2a30),mx,.14,gz,gw-1,.05,gd-1);bx(new T.MeshBasicMaterial({map:signTex('POLIZEI-GARAGE','#1b3a8a')}),mx,gh+1.2,gz+gd/2+.2,16,1.6,.3);
  const lm={type:'police',x:mx,z:gz+gd/2+4,name:'Polizei'};ck.lm.push(lm);lms.push(lm)}
 const HBN=['FAUST','PISTOLE','MP','STURMG.','RPG','MOLOTOW','GRANATE'];
-const HBI={};
+const HBI=new Proxy({},{get(t,k){const v=t[k];if(v&&typeof v==='object'&&v.__lz){let r;try{r=v.__lz()}catch(e){r=''}t[k]=r;return r}return v}});
 (function(){const P={'.':0,k:'#1a1a1a',g:'#8a8a8a',G:'#5c5c5c',w:'#d8d8d8',b:'#7a4a22',B:'#4f2f14',r:'#d33',R:'#8e1a1a',o:'#ff9a1f',y:'#ffd21f',l:'#3c7a2c',L:'#27561c',s:'#e0b48a',S:'#b98a62'};
 const M={
 fist:['............','...ssss.....','..ssssss....','..ssssssss..','..sSssSsss..','..ssssssss..','..ssssssss..','..sSssssSs..','...ssssSS...','....SSSS....','....SSSS....','............'],
@@ -1969,7 +1969,8 @@ function gunMesh(id){const w=WIX[id];if(!w)return null;const g=new T.Group();
  for(const p of ps){const m=new T.Mesh(box,wMat(w,p[5]));m.userData.role=p[5];m.scale.set(p[4]*u,p[3]*u,p[2]*u);m.position.set(0,-(p[1]+p[3]/2)*u,(p[0]+p[2]/2)*u);g.add(m)}
  g.rotation.x=w.melee?.9:Math.PI/2;g.position.set(0,-.7,.14);g.userData.hand=w.melee?0:-.2;return g}
 holdW=function(){const a=me.userData.arms[1];if(handM){a.remove(handM);handM=null}const m=gunMesh(curW().id);a.rotation.z=m&&m.userData.hand||0;if(m){a.add(m);handM=m}};
-function wIcon(w){const c=document.createElement('canvas');c.width=36;c.height=24;const x=c.getContext('2d');
+function wIcon(w){return{__lz:()=>wIconNow(w)}}
+function wIconNow(w){const c=document.createElement('canvas');c.width=36;c.height=24;const x=c.getContext('2d');
  if(w.id==='fist'){x.fillStyle='#e0b48a';x.fillRect(10,6,16,12);x.fillStyle='#b98a62';x.fillRect(10,14,16,4);return c.toDataURL()}
  if(w.id==='gren'||w.id==='molo'){x.fillStyle=w.id==='molo'?'#d8d8d8':'#3c7a2c';x.fillRect(13,6,10,14);x.fillStyle=w.id==='molo'?'#d33':'#27561c';x.fillRect(13,6,10,4);x.fillStyle='#ff9a1f';x.fillRect(16,2,4,4);return c.toDataURL()}
  const ps=wParts(w);if(!ps)return c.toDataURL();let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const p of ps){a0=Math.min(a0,p[0]);a1=Math.max(a1,p[0]+p[2]);b0=Math.min(b0,p[1]);b1=Math.max(b1,p[1]+p[3])}
@@ -2309,7 +2310,7 @@ Object.assign(WPARTS,{
   ['Tränengas',0,'gs',0xd8e8d8,1.2,10,10,3,14,180],['Giftgranate',1,'gs',0x7aff3a,1.2,9,40,2,16,520],['Nervengas',2,'gs',0xb23aff,1.2,12,60,2,20,1100],
   ['Brandflasche',0,'fi',0xcc6a1a,0,6,0,3,10,130],['Napalm-Flasche',2,'fi',0xff4a1a,0,10,0,2,16,900],['Fackelbombe',3,'fi',0xffd21f,0,13,0,1,22,2000],['Beschwörungskugel',1,'su',0x6a4ad0,1.2,6,0,2,45,1500],['Mondkugel',2,'su',0x2a6fd0,1.2,6,0,2,60,4000],['Titanenkugel',3,'su',0x1a1a2a,1.2,6,0,1,90,9000]];
  for(const e of TH){const i=WP.length,id='w'+i.toString(36),w={id,n:e[0],cls:'thr',tier:e[1],thrown:1,tt:e[2],col:e[3],fz:e[4],r:e[5],dmg:e[6]||Math.round(e[5]*4),cd:1.2,price:e[9],stx:{max:e[7],t:e[8]},v:.5,k:i%4,sub:''};WP.push(w);WIX[id]=w;WC[id]='thr'}}
-for(const w of WP)if(!HBI[w.id]||w.id.length>0&&w.tier!==undefined&&HBI[w.id]===undefined)HBI[w.id]=wIcon(w);
+for(const w of WP)if(!(w.id in HBI))HBI[w.id]=wIcon(w);
 for(const w of WP){if(modOK0(w))applyMods(w)}
 // Mods nicht fuer Boegen / Flammenwerfer
 // Icons / Modelle fuer Wurfwaffen
@@ -2704,7 +2705,7 @@ function summon(g){const w=g.kx,p=g.m.position,tier=Math.min(2,Math.max(0,(w.tie
  for(const [mn,mc,tier,f] of MATS)for(const [tn2,sub,b] of TOOLS){const dm=Math.round(b[0]*(mn==='Gold'?1.4:f)*(sub==='sword'?1:1.05)),cd=+(b[1]*(mn==='Gold'?.7:1)).toFixed(2),pr=Math.round(b[2]*(mn==='Holz'?1:mn==='Stein'?2:mn==='Eisen'?7:mn==='Gold'?12:30)/10)*10;mk(mn+'-'+tn2,tier,sub,dm,cd,pr,mc)}
  const th=(n,tier,col,r,dmg,fz,mx,rg,price)=>{const i=WP.length,id='w'+i.toString(36),w={id,n,cls:'thr',tier,thrown:1,tt:'bm',col,fz,r,dmg,cd:1.2,price,stx:{max:mx,t:rg},v:.5,k:i%4,sub:''};WP.push(w);WIX[id]=w;WC[id]='thr';return w};
  th('TNT-Block',1,0xd02a2a,9,90,2,2,14,400);th('Mega-TNT',2,0xff4a1a,14,140,2.4,1,24,1200);
- for(const w of WP)if(!HBI[w.id])HBI[w.id]=wIcon(w);
+ for(const w of WP)if(!(w.id in HBI))HBI[w.id]=wIcon(w);
  Object.assign(INSP,{'Holz-Schwert':'Minecraft','Stein-Schwert':'Minecraft','Eisen-Schwert':'Minecraft','Gold-Schwert':'Minecraft','Diamant-Schwert':'Minecraft','Holz-Axt':'Minecraft','Stein-Axt':'Minecraft','Eisen-Axt':'Minecraft','Gold-Axt':'Minecraft','Diamant-Axt':'Minecraft','Holz-Spitzhacke':'Minecraft','Stein-Spitzhacke':'Minecraft','Eisen-Spitzhacke':'Minecraft','Gold-Spitzhacke':'Minecraft','Diamant-Spitzhacke':'Minecraft','TNT-Block':'Minecraft (TNT)','Mega-TNT':'Minecraft (TNT)','Grubenlore':'Minecraft (Lore)','Beschwörungskugel':'Pokémon (Pokéball)','Mondkugel':'Pokémon (Superball)','Titanenkugel':'Pokémon (Meisterball)'})}
 // ===== V171: Waffenflut – ~150 neue Waffen (Nahkampf, Fernkampf, Wurfwaffen, Spezialeffekte) =====
 {
@@ -2728,7 +2729,7 @@ function summon(g){const w=g.kx,p=g.m.position,tier=Math.min(2,Math.max(0,(w.tie
  for(const r of rows(GUN)){try{const cls=r[1],tier=+r[2],b=WCB[cls],t=TIERS[tier];if(!b||!t)continue;const w=reg(Object.assign({cls,tier},b));w.n=r[0];w.dmg=b.rpg?0:Math.max(1,Math.round(b.dmg*t.dm*(+r[3])));w.cd=Math.max(.04,+(b.cd*(+r[4])).toFixed(3));w.price=Math.max(20,Math.round(b.price*t.pr*(+r[5])/10)*10);w.spr=b.spr?+(b.spr*(1.15-tier*.1)).toFixed(4):0;w.sub='';w.mc=r[6]||undefined;if(r[7])w.fx=fxp(r[7]);
   if(b.mag){MAG[w.id]=Math.max(1,Math.round(b.mag*(tier>=2?1.2:1)));MAGT[w.id]=Math.max(.8,+(b.rl*(1-tier*.05)).toFixed(2))}nn++}catch(e){}}
  for(const r of rows(THR)){try{const e=r;const w=reg({n:e[0],cls:'thr',tier:+e[1],thrown:1,tt:e[2],col:parseInt(e[3],16),fz:+e[4],r:+e[5],dmg:+e[6]||Math.round(+e[5]*4),cd:1.2,price:+e[9],stx:{max:+e[7],t:+e[8]},sub:''});nn++}catch(er){}}
- for(const w of WP)if(!HBI[w.id])try{HBI[w.id]=wIcon(w)}catch(e){HBI[w.id]=HBI.w1}
+ for(const w of WP)if(!(w.id in HBI))try{HBI[w.id]=wIcon(w)}catch(e){HBI[w.id]=HBI.w1}
  globalThis.WFLUT=nn;
  Object.assign(INSP,{'Schlüsselklinge':'Kingdom Hearts (Schlüsselschwert)','Meisterklinge':'The Legend of Zelda (Master-Schwert)','Photonenklinge':'Star Wars (Lichtschwert)','Buster-Klinge':'Final Fantasy VII (Buster-Schwert)','Kettensäge':'Doom / Evil Dead','Wissenschaftler-Brecheisen':'Half-Life (Brecheisen)','Hexer-Silberschwert':'The Witcher (Silberschwert)','Donnerhammer':'Thor (Mjölnir)','Portalpistole':'Portal (Portal-Gun)','Gravitationskanone':'Half-Life 2 (Gravity Gun)','Große Fiese Kanone':'Doom (BFG 9000)','Pilz-Kanone':'Super Mario (Pilz)','Blumenwerfer':'Super Mario (Feuerblume)','Panzerschale':'Mario Kart (Grüne Panzer)','Blauer Blitz-Panzer':'Mario Kart (Blauer Panzer)','Bananenschale':'Mario Kart (Banane)','Zischer-Granate':'Minecraft (Creeper)','Harter Kerl .44':'Dirty Harry (.44 Magnum)','Strahlenpistole':'Retro-Science-Fiction','Schwarzes Loch':'Physik / Interstellar','Der Zeigefinger':'Klassischer Papa-Witz','Gummihuhn':'Klassischer Slapstick-Gag','Bratpfanne':'Rapunzel – Neu verföhnt (Pfanne)','Hexenbesen':'Hexen-Klassiker (Kiki / Harry Potter)','Kaktus-Keule':'Cartoon-Klassiker (Kaktus)','Kaktus':'Cartoon-Klassiker (Kaktus)','Quietscheente':'Badewannen-Ente (Rubber Duck)','Zauberstab des Zorns':'Harry Potter (Zauberstab)','Rock-Axt':'Rock-Gitarre (Metal)','Schnitter-Sense':'Sensenmann / Grim Reaper','Dreizack des Meeres':'Aquaman / Poseidon','Weltenbrecher':'God of War (Leviathan-Axt-Vibes)','Sternenklinge':'Kirby / Sternenkrieger-Klassiker','Vampirzahn':'Dracula','Flaschenrakete':'Silvester-Feuerwerk','Kartoffelkanone':'DIY-Kultobjekt (Kartoffelkanone)','Kuhglocke':'More Cowbell (Sketch)','Glücksklee-Keule':'Irischer Glücksklee','Atom-Torte':'Kuchen-Meme','Bowlingkugel':'The Big Lebowski','Götterbogen':'Griechische Mythologie (Apollo)','Zeitlupen-Revolver':'Matrix (Bullet Time)','Weltuntergangs-Strahl':'Death Star / Superlaser','Piratensäbel':'Fluch der Karibik (Piraten)','Gladiator-Dreizack':'Gladiator (Retiarius)','Nachtjäger-Armbrust':'The Walking Dead (Armbrust)'});
 }
