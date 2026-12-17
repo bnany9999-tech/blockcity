@@ -3839,8 +3839,38 @@ const DLYW=[
   pt:k=>[[0,0,7,2.8,1.8,'b'],[7,.4,7,1.4,1.2,'m'],[2,-.5,3,3.4,2.6,'a'],[3.2,-.6,.8,2.8,2.8,'e'],[1,2.8,2,4,1.5,'f'],[-2,.2,3,1.6,1.2,'m']]},
  {id:'dw12',n:'Seraph',cls:'dmr',rar:4,dmg:36,cd:.3,spr:.005,mag:10,rl:2.2,dp:60000,mc:'#e8e0c0',ec:0xffe98a,sp:'mark',desc:'Markiert Ziele: jeder Treffer auf denselben Gegner stapelt Schaden; bei 6 Markierungen folgt eine Lichtexplosion.',
   pt:k=>[[0,0,10,2.6,1.5,'b'],[10,.4,8,1.6,1.4,'m'],[18,.7,3,.8,.8,'e'],[-6,.2,6,3,1.4,'f'],[1,2.6,2,3.8,1.4,'f'],[3,-2,7,1.8,1.4,'s'],[2,0,6,.4,5.5,'a'],[6,0,6,.4,5,'e']]}];
+
+function dwP(o){const L=o.L||8,H=o.H||2.6,W=o.W||1.8,p=[[0,0,L,H,W,'b']],bl=o.bl||4,bn=o.bn||1;for(let i=0;i<bn;i++)p.push([L,bn===1?.3:i*(H-.6)/(bn-1),bl,bn===1?1:.9,bn===1?1:.9,'m']);if(o.mz)p.push([L+bl,.1,1,H*.9+(bn>1?1:0),W+1,'a']);p.push([1,H,2,o.gh||4,1.5,'f']);if(o.st)p.push([-o.st,.2,o.st,H+.4,1.4,'f']);if(o.sc)p.push([3,-1.8,o.sl||5,1.3,1.1,'s']);if(o.mg)p.push([o.mgz||3,H,3,o.mg,1.8,'g']);for(const e of o.ex||[])p.push(e);return p}
+const DLYW2=[
+ // ---- Selten ----
+ {id:'dw13',n:'Blitzpistole',cls:'pist',rar:2,dmg:10,cd:.3,spr:.025,mag:14,rl:1.5,dp:6200,mc:'#6a7ac8',ec:0xfff04a,sp:'zap',desc:'Jeder 4. Schuss schickt einen Blitz auf den nächsten Gegner im Umkreis von 25 m (25 Schaden).',pt:k=>dwP({L:6,bl:3,ex:[[2,-1,3,1,.6,'e'],[6,.2,1,2.4,2.2,'e']]})},
+ {id:'dw14',n:'Rostschleuder',cls:'smg',rar:2,dmg:8,cd:.09,spr:.05,mag:34,rl:1.7,dp:6800,mc:'#8a4a2a',ec:0xd88a3a,sp:'rust',desc:'Rostige Kugeln: der getroffene Gegner wird 2,5 s auf 70 % Tempo verlangsamt.',pt:k=>dwP({L:7,H:3,bl:4,mg:4,ex:[[4,-1.2,3,1.2,2.4,'e']]})},
+ {id:'dw15',n:'Glutspucker',cls:'shot',rar:2,dmg:7,pel:6,cd:.85,spr:.07,mag:6,rl:2.4,dp:7600,mc:'#b04a2a',ec:0xff6a1f,sp:'burn',desc:'Setzt Gegner im Kegel in Brand: 3 Brandtreffer über 1,5 s.',pt:k=>dwP({L:5,H:3,bl:9,st:5,ex:[[5,-1,4,1,3,'e'],[14,.4,1.5,3,3,'a']]})},
+ {id:'dw16',n:'Splitterkarabiner',cls:'ar',rar:2,dmg:12,cd:.11,spr:.03,mag:30,rl:2,dp:8000,mc:'#5a7a6a',ec:0x5aff9a,sp:'split',desc:'Jeder Schuss feuert zwei Splitter schräg dazu (60 % Schaden).',pt:k=>dwP({L:9,bl:5,st:6,sc:true,mg:3,ex:[[9,-.4,3,.6,3.2,'e'],[9,2.2,3,.6,3.2,'e']]})},
+ {id:'dw17',n:'Wüstenfuchs',cls:'dmr',rar:2,dmg:28,cd:.38,spr:.006,mag:10,rl:2.2,dp:8600,mc:'#c8a46a',ec:0xffd24a,sp:'crit',desc:'20 % Chance auf einen Volltreffer mit doppeltem Schaden.',pt:k=>dwP({L:10,H:2.2,bl:12,st:7,sc:true,sl:7,ex:[[14,-.3,2,1.8,2.4,'a']]})},
+ {id:'dw18',n:'Kaltstart',cls:'rev',rar:2,dmg:30,cd:.55,spr:.01,mag:6,rl:1.8,dp:9000,mc:'#7aa8c8',ec:0x7ae6ff,sp:'first',desc:'Der erste Schuss nach 3 s Pause trifft mit +120 % Schaden.',pt:k=>dwP({L:6,bl:6,ex:[[2,-.4,3,3.2,2.6,'a'],[3.2,-.5,.8,2.6,2.8,'e']]})},
+ {id:'dw19',n:'Rammbock',cls:'shot',rar:2,dmg:9,pel:6,cd:.95,spr:.06,mag:5,rl:2.5,dp:9400,mc:'#6a6a7a',ec:0xff9a3a,sp:'knock',desc:'Schleudert den ersten getroffenen Gegner 5 m zurück.',pt:k=>dwP({L:5,H:3.4,W:2.4,bl:5,st:4,ex:[[10,-.8,2,4.6,4.4,'a'],[10,.6,2,.8,5.2,'e']]})},
+ {id:'dw20',n:'Funkenregen',cls:'lmg',rar:2,dmg:10,cd:.1,spr:.06,mag:90,rl:3.6,dp:9800,mc:'#4a5a8a',ec:0xffe14a,sp:'aura',desc:'Jeder 5. Schuss sprüht Funken: Gegner im Umkreis von 6 m nehmen 10 Schaden.',pt:k=>dwP({L:10,H:3.2,bl:7,mg:4.6,mgz:4,ex:[[3,-1.2,6,1,3.4,'e'],[16,-.6,1,4.2,3.4,'a']]})},
+ // ---- Episch ----
+ {id:'dw21',n:'Kettenblitz',cls:'ar',rar:3,dmg:14,cd:.12,spr:.03,mag:30,rl:2,dp:14500,mc:'#3a4a9a',ec:0x7ae6ff,sp:'arc',desc:'Treffer löst einen Blitzbogen aus: springt auf bis zu 4 weitere Gegner (15 Schaden).',pt:k=>dwP({L:9,bl:6,st:5,ex:[[9,-.3,6,.5,2.6,'e'],[9,1.8,6,.5,2.6,'e'],[3,-1.2,4,.8,2.4,'e']]})},
+ {id:'dw22',n:'Lavaspeer',cls:'dmr',rar:3,dmg:34,cd:.45,spr:.005,mag:8,rl:2.4,dp:16500,mc:'#5a2a1a',ec:0xff5a1f,sp:'lava',desc:'Hinterlässt eine Lavapfütze am Ziel: 3 s lang Schaden in 4 m Radius.',pt:k=>dwP({L:9,H:2.4,bl:14,st:6,sc:true,ex:[[9,.6,14,.5,.5,'e'],[23,-.4,2,2.2,2.2,'a']]})},
+ {id:'dw23',n:'Frostbombe',cls:'shot',rar:3,dmg:9,pel:6,cd:.9,spr:.07,mag:6,rl:2.4,dp:17500,mc:'#8fd8f0',ec:0x7ae6ff,sp:'freeze',desc:'Jeder 5. Schuss friert alle Gegner im Kegel 2 s fast ein.',pt:k=>dwP({L:6,H:3,bl:7,st:5,ex:[[13,-.4,3,3.6,3.6,'e'],[16,-.6,1,4.4,4.4,'a']]})},
+ {id:'dw24',n:'Drohnenspucker',cls:'smg',rar:3,dmg:10,cd:.09,spr:.045,mag:36,rl:1.7,dp:18500,mc:'#6a8a8a',ec:0x7dff9a,sp:'drone',desc:'Jeder 8. Schuss ruft 4 s lang eine Drohne, die selbstständig Gegner beschießt.',pt:k=>dwP({L:7,H:2.8,bl:4,mg:3.4,ex:[[2,-2.6,4,1,5,'a'],[3,-3,2,1,2,'e']]})},
+ {id:'dw25',n:'Vampirzahn',cls:'pist',rar:3,dmg:12,cd:.3,spr:.02,mag:12,rl:1.5,dp:20000,mc:'#6a1a2a',ec:0xff2a4a,sp:'bite',desc:'12 % Chance auf einen Biss: 45 Schaden und 8 LP Heilung.',pt:k=>dwP({L:6.5,bl:3,ex:[[6.5,-.6,2.5,.8,.6,'e'],[6.5,1.6,2.5,.8,.6,'e'],[1.5,-.8,3,.6,2.2,'e']]})},
+ {id:'dw26',n:'Schockwurf',cls:'enrg',rar:3,dmg:15,cd:.2,spr:.02,mag:24,rl:1.8,dp:21500,mc:'#7a4aaa',ec:0xe08aff,sp:'stun',desc:'25 % Chance, den Gegner 1,5 s zu betäuben.',pt:k=>dwP({L:8,bl:3,ex:[[8,-.8,1,4.2,4.2,'e'],[11,-.8,1,4.2,4.2,'e'],[1,-2.8,4,1.2,3.2,'a']]})},
+ {id:'dw27',n:'Streubombe',cls:'shot',rar:3,dmg:6,pel:1,cd:1.2,spr:.01,mag:4,rl:2.6,dp:23000,mc:'#5a6a3a',ec:0xffa23a,sp:'cluster',desc:'Wirft 3 Mini-Sprengsätze nacheinander 12, 17 und 22 m voraus (25 Schaden, Radius 3 m).',pt:k=>dwP({L:6,H:3,W:2.4,bl:8,ex:[[6,-.8,8,1,1,'m'],[8,-1,3,5.4,5.4,'g'],[14,-1,2,5.8,5.8,'a']]})},
+ {id:'dw28',n:'Echoschütze',cls:'snip',rar:3,dmg:60,cd:1,spr:.002,mag:5,rl:2.6,dp:24000,mc:'#4a5a6a',ec:0x5ab8ff,sp:'echo',desc:'Jeder Treffer hallt 0,5 s später mit 70 % Schaden nach.',pt:k=>dwP({L:8,H:2.2,bl:20,st:7,sc:true,sl:8,ex:[[10,-.2,10,.4,2.4,'e'],[20,-.2,10,.4,2.4,'e']]})},
+ // ---- Legendär ----
+ {id:'dw29',n:'Sonnenlanze',cls:'snip',rar:4,dmg:90,cd:1.2,spr:.001,mag:4,rl:3,dp:42000,mc:'#e8c84a',ec:0xffe14a,sp:'sun',desc:'Gleißender Strahl: durchschlägt bis zu 6 Gegner auf 110 m und setzt sie in Brand.',pt:k=>dwP({L:9,H:2.4,bl:22,st:8,sc:true,sl:9,ex:[[3,0,6,.4,5.4,'a'],[9,-.8,22,.5,.5,'e'],[31,-.4,2,3.4,3.4,'e']]})},
+ {id:'dw30',n:'Weltenbrecher',cls:'shot',rar:4,dmg:14,pel:8,cd:1,spr:.07,mag:6,rl:2.6,dp:46000,mc:'#4a3a2a',ec:0xffb02f,sp:'quake',desc:'Jeder Schuss löst ein Beben aus: 12 m Radius, 30 Schaden und Rückstoß.',pt:k=>dwP({L:6,H:3.6,W:2.8,bl:8,st:6,ex:[[8,-1,2,5.2,5.2,'a'],[14,-1,2,5.6,5.6,'a'],[3,-3.4,6,1,3.6,'e']]})},
+ {id:'dw31',n:'Phönixfeder',cls:'rev',rar:4,dmg:48,cd:.5,spr:.01,mag:6,rl:1.8,dp:50000,mc:'#c84a1a',ec:0xff8a2a,sp:'phoenix',desc:'Unter 35 LP: heilt dich um 50 LP und entfacht eine Feuerwelle (Radius 10 m). Alle 45 s.',pt:k=>dwP({L:7,bl:8,ex:[[-3,-1,6,.5,6,'e'],[-1,-1,5,.5,4,'e'],[2,-.8,2,3.4,2.8,'a']]})},
+ {id:'dw32',n:'Sternenregen',cls:'lmg',rar:4,dmg:12,cd:.1,spr:.06,mag:110,rl:4,dp:54000,mc:'#2a2a5a',ec:0xa8c8ff,sp:'meteor',desc:'Jeder 12. Schuss lässt 3 Meteore auf die nächsten Gegner fallen (60 Schaden, 5 m).',pt:k=>dwP({L:11,H:3.4,bl:9,bn:2,mz:true,mg:5,mgz:4,ex:[[2,-2,8,1.2,4,'e'],[-6,-.6,2,2.4,5,'a']]})},
+ {id:'dw33',n:'Nebelkönig',cls:'smg',rar:4,dmg:11,cd:.08,spr:.05,mag:40,rl:1.8,dp:58000,mc:'#5a6a6a',ec:0xb8d8d8,sp:'fog',desc:'Jeder 10. Schuss erzeugt 5 s lang eine Giftnebelwolke 12 m voraus: Schaden und 50 % Tempo.',pt:k=>dwP({L:8,H:3.2,W:2.4,bl:5,mg:4,ex:[[4,-3,6,1.4,4.4,'e'],[13,-.8,2,3.8,3.8,'a']]})},
+ {id:'dw34',n:'Jägersiegel',cls:'ar',rar:4,dmg:16,cd:.11,spr:.02,mag:30,rl:2,dp:62000,mc:'#2a5a3a',ec:0x7dff9a,sp:'lock',desc:'Zielsuchend: jeder Schuss trifft zusätzlich den nächsten Gegner vor dir (60 % Schaden).',pt:k=>dwP({L:10,bl:7,st:6,sc:true,sl:6,mg:3,ex:[[2,-3.2,4,1.2,1.2,'e'],[14,-1,1,2,2,'a']]})},
+ {id:'dw35',n:'Donnergott',cls:'enrg',rar:4,dmg:22,cd:.22,spr:.012,mag:24,rl:2.2,dp:66000,mc:'#3a3a8a',ec:0xffff6a,sp:'thor',desc:'Jeder 7. Schuss ruft bis zu 5 Blitzeinschläge auf Gegner im Umkreis von 30 m (55 Schaden).',pt:k=>dwP({L:9,H:3,bl:5,ex:[[9,-1.2,1,5,.8,'e'],[11,-1.2,1,5,.8,'e'],[13,-1.2,1,5,.8,'e'],[3,-3,4,1.4,3.4,'a']]})},
+ {id:'dw36',n:'Kugelblitz',cls:'pist',rar:4,dmg:30,cd:.45,spr:.01,mag:8,rl:1.6,dp:72000,mc:'#8a8ae8',ec:0x9aeaff,sp:'orb',desc:'Verschießt eine langsame Energiekugel: 2 s lang 6 Schaden alle 0,1 s an allen Gegnern in ihrer Nähe.',pt:k=>dwP({L:7,bl:3,ex:[[7,-1,1.4,3.4,3.4,'e'],[8.4,-.5,1,2.4,2.4,'a'],[1,-2,4,.8,2.4,'e']]})}];
 function dlyMake(){try{rr(WP[1])}catch(e){}
- for(const d of DLYW){if(WIX[d.id])continue;const b=WCB[d.cls],i=WP.length;
+ for(const d of DLYW.concat(DLYW2)){if(WIX[d.id])continue;const b=WCB[d.cls],i=WP.length;
   const w=Object.assign({},b,{id:d.id,n:d.n,cls:d.cls,tier:Math.min(3,d.rar-1),rar:d.rar,dly:1,price:0,dp:d.dp,mc:d.mc,ec:d.ec,sp:d.sp,desc:d.desc,dmg:d.dmg,cd:d.cd,spr:d.spr,sub:''});
   if(d.pel)w.pel=d.pel;w.v=.5;w.k=i%4;WP.push(w);WIX[d.id]=w;WC[d.id]=d.cls;MAG[d.id]=d.mag;MAGT[d.id]=d.rl;WPARTS['dwm_'+d.id]=d.pt;WPART2[d.id]='dwm_'+d.id;
   try{HBI[d.id]=wIcon(w)}catch(e){HBI[d.id]=HBI[WP.find(x=>x.cls===d.cls).id]}}}
@@ -3877,8 +3907,8 @@ try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv){if(Array.isA
 function dlyDay(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function dlyRng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 function dlyOffers(){const day=dlyDay();let h=2166136261;for(const c of day){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}const rn=dlyRng(h),pool=WP.filter(w=>w.dly);const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=(rn()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
- const out=[],used=new Set();for(const [R,n] of [[2,2],[3,2],[4,2]]){for(const w of sh(pool.filter(x=>rr(x)===R)).slice(0,n)){out.push(w);used.add(w.id)}}
- for(const w of sh(pool)){if(out.length>=6)break;if(!used.has(w.id)){out.push(w);used.add(w.id)}}
+ const out=[],used=new Set();for(const [R,n] of [[2,3],[3,3],[4,3]]){for(const w of sh(pool.filter(x=>rr(x)===R)).slice(0,n)){out.push(w);used.add(w.id)}}
+ for(const w of sh(pool)){if(out.length>=9)break;if(!used.has(w.id)){out.push(w);used.add(w.id)}}
  return out.map(w=>({w,off:[0,10,15,20,25,30][(rn()*6)|0]}))}
 function dlyBought(){try{const o=JSON.parse(localStorage.getItem('bc6daily')||'null');if(o&&o.day===dlyDay()&&Array.isArray(o.b))return o.b}catch(e){}return[]}
 function dlyMark(id){try{const b=dlyBought();b.push(id);localStorage.setItem('bc6daily',JSON.stringify({day:dlyDay(),b}))}catch(e){}}
@@ -3978,6 +4008,42 @@ ultSync();
  }}catch(e){}return r}}
 // Tagesangebot: zusätzlich 1 Ultra-Legendär pro Tag
 {const _o=dlyOffers;dlyOffers=function(){const out=_o.apply(this,arguments);try{const day=dlyDay();let h=7;for(const c of day){h=Math.imul(h^c.charCodeAt(0),16777619)}const u=DLYU[((h>>>0)%DLYU.length)];if(u&&!out.some(o=>o.w.id===u.id))out.push({w:WIX[u.id],off:0})}catch(e){}return out}}
+
+// ===== V221: 24 neue Tages-Waffen – Fähigkeiten =====
+{const dn={};let phT=0,lastT=0;
+ const near=(x,z,r,n,ex)=>{const o=[];for(const f of foes){if(f.userData.dead||(ex&&ex.includes(f)))continue;const d=Math.hypot(f.position.x-x,f.position.z-z);if(d<r)o.push([d,f])}o.sort((a,b)=>a[0]-b[0]);return o.slice(0,n).map(a=>a[1])};
+ const ring=(x,y,z,r,c,n)=>{for(let a=0;a<n;a++){const t=a/n*6.283;spawn(x+Math.cos(t)*r*.3,y,z+Math.sin(t)*r*.3,Math.cos(t)*r,.5,Math.sin(t)*r,c,.12,.5)}};
+ const area=(x,z,r,dm,c)=>{for(const f of foes.slice()){if(f.userData.dead)continue;if(Math.hypot(f.position.x-x,f.position.z-z)<r)dwHit(f,dm,c)}};
+ const push=(f,P,m)=>{const rx=f.position.x-P.x,rz=f.position.z-P.z,d=Math.hypot(rx,rz)||1;f.position.x+=rx/d*m;f.position.z+=rz/d*m};
+ const cnt=(id,n)=>{dn[id]=(dn[id]||0)+1;return dn[id]%n===0};
+ const _f3=fire;fire=function(){const w=curW(),n0=bul.length;const r=_f3.apply(this,arguments);
+ try{if(w&&w.dly&&w.id&&/^dw(1[3-9]|2\d|3[0-6])$/.test(w.id)&&onFoot&&own[w.id]!==undefined&&bul.length>n0){const P=pp().position,c=w.ec,now=performance.now(),dx=Math.sin(fh),dz=Math.cos(fh),id=w.id,idle=now-lastT>3000;lastT=now;
+  switch(w.sp){
+   case'zap':if(cnt(id,4)){const t=near(P.x,P.z,25,1)[0];if(t){dwHit(t,25,c);for(let k=0;k<10;k++)spawn(P.x+(t.position.x-P.x)*k/10,P.y+2,P.z+(t.position.z-P.z)*k/10,0,.3,0,c,.1,.3)}}break;
+   case'rust':{const L=dwLine(70,1.6,1);if(L.length)dwSlow(L[0][1],.7,2500)}break;
+   case'burn':{const hit=near(P.x,P.z,14,12).filter(f=>{const rx=f.position.x-P.x,rz=f.position.z-P.z,d=Math.hypot(rx,rz)||1;return(rx*dx+rz*dz)/d>.6});for(const f of hit)for(let k=1;k<=3;k++)setTimeout(()=>{try{if(running&&!f.userData.dead)dwHit(f,6,0xff6a1f)}catch(e){}},k*500)}break;
+   case'split':{const sc=Math.cos(.14),sn=Math.sin(.14);for(const sg of[1,-1]){const ax=dx*sc-sg*dz*sn,az=dz*sc+sg*dx*sn;try{pshot(P.x+ax*.8,P.y+1.5,P.z+az*.8,ax,0,az,95,w.dmg*.6)}catch(e){}}}break;
+   case'crit':if(Math.random()<.2){const L=dwLine(80,1.6,1);if(L.length)dwHit(L[0][1],w.dmg,0xffd24a)}break;
+   case'first':if(idle){const L=dwLine(80,1.6,1);if(L.length)dwHit(L[0][1],w.dmg*1.2,c)}break;
+   case'knock':{const L=dwLine(40,2,1);if(L.length){push(L[0][1],P,5);dwHit(L[0][1],6,c)}}break;
+   case'aura':if(cnt(id,5)){area(P.x,P.z,6,10,c);ring(P.x,P.y+1,P.z,6,c,18)}break;
+   case'arc':{const L=dwLine(70,1.6,1);if(L.length){const f0=L[0][1];let pv=f0;for(const f of near(f0.position.x,f0.position.z,12,4,[f0])){dwHit(f,15,c);for(let k=0;k<6;k++)spawn(pv.position.x+(f.position.x-pv.position.x)*k/6,pv.position.y+2,pv.position.z+(f.position.z-pv.position.z)*k/6,0,.2,0,c,.09,.3);pv=f}}}break;
+   case'lava':{const L=dwLine(70,1.8,1),tx=L.length?L[0][1].position.x:P.x+dx*18,tz=L.length?L[0][1].position.z:P.z+dz*18;let n=0;const iv=setInterval(()=>{try{n++;area(tx,tz,4,8,0xff5a1f);for(let a=0;a<5;a++)spawn(tx+(Math.random()-.5)*6,H(tx,tz)+.3,tz+(Math.random()-.5)*6,0,1.5,0,0xff5a1f,.18,.5);if(n>=10||!running)clearInterval(iv)}catch(e){clearInterval(iv)}},300)}break;
+   case'freeze':if(cnt(id,5)){for(const f of near(P.x,P.z,18,14)){const rx=f.position.x-P.x,rz=f.position.z-P.z,d=Math.hypot(rx,rz)||1;if((rx*dx+rz*dz)/d>.5){dwSlow(f,.05,2000);dwHit(f,10,c)}}ring(P.x+dx*5,P.y+1,P.z+dz*5,8,c,20)}break;
+   case'drone':if(cnt(id,8)){let n=0;const iv=setInterval(()=>{try{n++;const Q=pp().position,t=near(Q.x,Q.z,30,1)[0];if(t){dwHit(t,10,c);for(let k=0;k<8;k++)spawn(Q.x+(t.position.x-Q.x)*k/8,Q.y+3,Q.z+(t.position.z-Q.z)*k/8,0,0,0,c,.08,.2)}spawn(Q.x,Q.y+3.2,Q.z,0,0,0,c,.2,.3);if(n>=13||!running)clearInterval(iv)}catch(e){clearInterval(iv)}},300)}break;
+   case'bite':if(Math.random()<.12){const L=dwLine(70,1.6,1);if(L.length){dwHit(L[0][1],45,0xff2a4a);hp=Math.min(100,hp+8)}}break;
+   case'stun':if(Math.random()<.25){const L=dwLine(70,1.6,1);if(L.length){dwSlow(L[0][1],0,1500);dwHit(L[0][1],5,c);dwSpk(L[0][1],c,10)}}break;
+   case'cluster':[12,17,22].forEach((d,i)=>setTimeout(()=>{try{if(!running)return;const tx=P.x+dx*d,tz=P.z+dz*d;try{boom(tx,tz,3,true)}catch(e){}area(tx,tz,3,25,0xffa23a)}catch(e){}},i*150+200));break;
+   case'echo':{const L=dwLine(90,1.6,1);if(L.length){const f=L[0][1];setTimeout(()=>{try{if(running&&!f.userData.dead)dwHit(f,w.dmg*.7,c)}catch(e){}},500)}}break;
+   case'sun':{const L=dwLine(110,2,6);for(const [,f] of L){dwHit(f,w.dmg,c);for(let k=1;k<=3;k++)setTimeout(()=>{try{if(running&&!f.userData.dead)dwHit(f,6,0xff9a2a)}catch(e){}},k*500)}dwBeam(P,c,L.length?L[L.length-1][0]:70)}break;
+   case'quake':area(P.x,P.z,12,30,c);for(const f of near(P.x,P.z,12,20))push(f,P,5);ring(P.x,P.y+.4,P.z,12,c,28);shake=Math.max(shake,.35);break;
+   case'phoenix':if(hp<35&&now-phT>45000){phT=now;hp=Math.min(100,hp+50);area(P.x,P.z,10,60,0xff8a2a);ring(P.x,P.y+1,P.z,10,0xff8a2a,36);shake=Math.max(shake,.4);story('🔥 Phönixfeder: Wiedergeburt!',2)}break;
+   case'meteor':if(cnt(id,12)){near(P.x,P.z,50,3).forEach((f,i)=>{const tx=f.position.x,tz=f.position.z;for(let k=0;k<6;k++)spawn(tx,H(tx,tz)+8+k*2,tz,0,-14,0,c,.25,.6);setTimeout(()=>{try{if(!running)return;try{boom(tx,tz,5,true)}catch(e){}area(tx,tz,5,60,c)}catch(e){}},400+i*250)})}break;
+   case'fog':if(cnt(id,10)){const tx=P.x+dx*12,tz=P.z+dz*12;let n=0;const iv=setInterval(()=>{try{n++;for(const f of foes.slice()){if(f.userData.dead)continue;if(Math.hypot(f.position.x-tx,f.position.z-tz)<6){dwHit(f,6,c);dwSlow(f,.5,600)}}for(let a=0;a<6;a++)spawn(tx+(Math.random()-.5)*10,H(tx,tz)+1+Math.random()*2,tz+(Math.random()-.5)*10,0,.3,0,c,.4,.8);if(n>=20||!running)clearInterval(iv)}catch(e){clearInterval(iv)}},250)}break;
+   case'lock':{const t=near(P.x,P.z,40,12).find(f=>{const rx=f.position.x-P.x,rz=f.position.z-P.z,d=Math.hypot(rx,rz)||1;return(rx*dx+rz*dz)/d>.9});if(t)dwHit(t,w.dmg*.6,c)}break;
+   case'thor':if(cnt(id,7)){for(const f of near(P.x,P.z,30,5)){const tx=f.position.x,tz=f.position.z;for(let k=0;k<8;k++)spawn(tx,H(tx,tz)+k*1.6,tz,0,0,0,c,.25,.3);dwHit(f,55,c);try{boom(tx,tz,2,true)}catch(e){}}}break;
+   case'orb':{let n=0;const iv=setInterval(()=>{try{n++;const ox=P.x+dx*n*1.5,oz=P.z+dz*n*1.5;area(ox,oz,3,6,c);for(let a=0;a<4;a++)spawn(ox+(Math.random()-.5)*2,P.y+1.5+Math.random(),oz+(Math.random()-.5)*2,0,.2,0,c,.2,.3);if(n>=20||!running)clearInterval(iv)}catch(e){clearInterval(iv)}},100)}break;
+  }}}catch(e){}return r}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
