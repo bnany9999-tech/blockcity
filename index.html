@@ -2045,6 +2045,7 @@ function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL'
  const act=ix=>{const w=WP[ix],has=own[w.id]!==undefined,eq=HB.indexOf(ix);
   if(!has){if(w.lbv){story('🔒 '+w.n+(w.lbv===7?' kannst du nur craften (Mythisch + Exotisch)!':' gibt es nur in den Kisten!'),3);return}if(money<w.price){story('Nicht genug Geld!');return}money-=w.price;own[w.id]=Infinity;if(!hbPlace(ix))story('Ausrüstung voll – '+w.n+' liegt im Lager.',3);hbSig=''}
   else if(ix===0&&eq<0){HB[0]=0;if(wi!==0){wi=0;holdW()}else{holdW()}hbSig=''}
+  else if(eq>0&&selS===0&&w.melee){HB[eq]=-1;HB[0]=ix;if(wi===ix)holdW();hbSig=''}
   else if(eq>=0){HB[eq]=-1;if(wi===ix){wi=0;holdW()}hbSig=''}
   else{if(selS===0&&!w.melee){story('Auf Slot 1 (Hand) passen nur Nahkampfwaffen. Wähle einen anderen Slot.',3);return}HB[selS]=ix;hbSig=''}R()};
  R()}
