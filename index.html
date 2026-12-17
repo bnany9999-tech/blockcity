@@ -430,7 +430,12 @@ function anim(g,ph,amp,aim){const u=g.userData,L=u.legs,A=u.arms,nw=performance.
  if(air){const f=Math.max(-1,Math.min(1,mvy/9));lx0=.5-f*.2;lx1=-.35;ax0=-1.9+f*.5;ax1=-1.7+f*.5;az0=.35;az1=-.35}
  else{
   if(a<.08){const b=Math.sin(tt*2);ax0=.04*b;ax1=-.04*b;az0=.07+.015*b;az1=-.07-.015*b}
-  if(aim){ax1=-1.5+u.rc*.55;ax0=-1.38+u.rc*.35;az0=.28;az1=0}}
+  if(aim){ax1=-1.5+u.rc*.55;ax0=-1.46+u.rc*.4;az0=.95;az1=0;
+   if(g===me&&typeof RL!=='undefined'&&RL.t>0&&MAGT[RL.id]){const p=Math.max(0,Math.min(1,1-RL.t/MAGT[RL.id])),sm=x=>x*x*(3-2*x),mx=(a,b,t)=>a+(b-a)*sm(Math.max(0,Math.min(1,t)));
+    if(p<.2){const t=p/.2;ax1=mx(-1.5,-1.0,t);az1=mx(0,-.2,t);ax0=mx(-1.46,-1.1,t);az0=mx(.95,.7,t)}
+    else if(p<.5){const t=(p-.2)/.3;ax1=-1.0;az1=-.2;ax0=mx(-1.1,-.25,t);az0=mx(.7,.35,t)}
+    else if(p<.8){const t=(p-.5)/.3;ax1=-1.0;az1=-.2;ax0=mx(-.25,-1.05+.12*Math.sin(t*12),t);az0=mx(.35,.8,t)}
+    else{const t=(p-.8)/.2;ax1=mx(-1.0,-1.5,t);az1=mx(-.2,0,t);ax0=mx(-1.05,-1.46,t)+.3*Math.sin(t*3.14);az0=mx(.8,.95,t)}}}}
  L[0].rotation.x=lx0;L[1].rotation.x=lx1;A[0].rotation.x=ax0;A[1].rotation.x=ax1;A[0].rotation.z=az0;A[1].rotation.z=az1;
  const bob=air?0:Math.abs(Math.sin(ph))*a*.06+(a<.08?Math.sin(tt*2)*.008:0),lean=air?0:run*.12;
  L[0].scale.y=air?1:1-.1*Math.max(0,-lx0)/(a+.2);L[1].scale.y=air?1:1-.1*Math.max(0,-lx1)/(a+.2);
@@ -3516,7 +3521,7 @@ function elmOpen(w,done){const ov=document.createElement('div');ov.className='lb
   const pv=document.createElement('div');pv.className='rv7';pv.style.cssText='position:relative;width:min(340px,92vw);height:230px;border-radius:10px;border:2px solid '+col+';flex:0 0 auto;'+(q?'box-shadow:0 0 22px '+col+';':'');const im=document.createElement('img');im.className='sp3';im.setAttribute('data-k','w:'+w.id);im.src=HBI[w.id];im.style.cssText='position:absolute;left:5%;top:6%;width:90%;height:88%;object-fit:contain;image-rendering:pixelated';pv.appendChild(im);if(q)pv.appendChild(elmOrbit(q));
   const lv=document.createElement('div');lv.style.cssText='position:absolute;left:8px;bottom:6px;z-index:8;font:bold 14px sans-serif;text-shadow:0 0 6px #000';lv.textContent=q?ELEM[q.e].e+' Level '+q.l+' / '+ELMAX:'Noch kein Element';pv.appendChild(lv);row.appendChild(pv);
   const rt=document.createElement('div');rt.style.cssText='flex:1 1 300px;max-width:640px;min-width:260px';
-  rt.insertAdjacentHTML('beforeend',bcWlBar(w));rt.insertAdjacentHTML('beforeend','<div style="font-size:12px;color:#cde;margin-bottom:8px">Wähle ein Element. Das Element-Level kann nie höher sein als das Waffen-Level – das steigt mit Kills (+6 % Schaden pro Element-Level). Elementar-Waffen erscheinen nur im Lager und sind nicht stapelbar – pro Waffe gibt es genau ein Element.</div>');
+  rt.insertAdjacentHTML('beforeend',bcWlBar(w));rt.insertAdjacentHTML('beforeend','<div style="font-size:12px;color:#cde;margin-bottom:8px">Wähle ein Element. Das Element-Level ist fest an das Waffen-Level gekoppelt und lässt sich nicht kaufen oder ändern – es steigt automatisch mit deinen Kills (+6 % Schaden pro Level). Elementar-Waffen erscheinen nur im Lager und sind nicht stapelbar – pro Waffe gibt es genau ein Element.</div>');
   const eg=document.createElement('div');eg.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px';
   for(const k in ELEM){const E=ELEM[k],sel=q&&q.e===k,c=document.createElement('div');c.style.cssText='padding:8px;border-radius:8px;cursor:pointer;border:2px solid '+(sel?E.c:'#ffffff33')+';background:'+(sel?E.c+'33':'#0006')+';font-size:11px;'+(sel?'box-shadow:0 0 12px '+E.c:'');
    const cost=!q?50000:(sel?0:20000);c.innerHTML='<b style="font-size:14px;color:'+E.c+'">'+E.e+' '+E.n+'</b><div style="margin:3px 0;color:#dde">'+elmDesc(k,q&&sel?q.l:1,w)+'</div><div style="color:#ffd27a">'+(sel?'✓ aktiv':(q?'Wechseln':'Aktivieren')+' $'+cost)+'</div>';
@@ -3524,8 +3529,8 @@ function elmOpen(w,done){const ov=document.createElement('div');ov.className='lb
   rt.appendChild(eg);
   if(q){const bar=document.createElement('div');bar.style.cssText='display:flex;gap:3px;margin-bottom:8px';for(let i=1;i<=ELMAX;i++){const s=document.createElement('div');s.style.cssText='flex:1;height:12px;border-radius:3px;background:'+(i<=q.l?ELEM[q.e].c:'#ffffff22');bar.appendChild(s)}rt.appendChild(bar);
    const nx=document.createElement('div');nx.style.cssText='font-size:12px;margin-bottom:8px;color:#dde';nx.innerHTML='<b>Jetzt (Lv '+q.l+'):</b> '+elmDesc(q.e,q.l,w)+(q.l<ELMAX?'<br><b>Nächstes Level:</b> '+elmDesc(q.e,q.l+1,w):'<br><b style="color:#ffd27a">MAX-Level erreicht!</b>');rt.appendChild(nx);
-   const ub=document.createElement('button');const uc=elmCost(q.l),lk=q.l<ELMAX&&bcWL(w.id)<=q.l;ub.textContent=q.l>=ELMAX?'MAX':lk?'🔒 Waffen-Level '+(q.l+1)+' nötig (jetzt '+bcWL(w.id)+')':'⬆ AUFWERTEN auf Level '+(q.l+1)+'   $'+uc;ub.style.cssText='width:100%;padding:11px;border:0;border-radius:8px;font:bold 15px sans-serif;cursor:pointer;color:#fff;background:'+(q.l>=ELMAX||lk?'#555':money>=uc?'linear-gradient(90deg,#ff8a1f,#ff3d9a)':'#6a3a3a');
-   ub.onclick=()=>{if(q.l>=ELMAX)return;if(bcWL(w.id)<=q.l){story('Waffen-Level zu niedrig – erst mehr Kills mit dieser Waffe!',3);return}if(money<uc){story('Nicht genug Geld!',2);return}money-=uc;q.l++;elmApply(w);try{saveGame()}catch(e){}hbSig='';draw()};rt.appendChild(ub)}
+   const ub=document.createElement('button');const uc=elmCost(q.l),lk=q.l<ELMAX&&bcWL(w.id)<=q.l;ub.textContent=q.l>=ELMAX?'MAX':'🔒 Element-Level folgt automatisch dem Waffen-Level (Kills sammeln)';lk=true;ub.style.cssText='width:100%;padding:11px;border:0;border-radius:8px;font:bold 15px sans-serif;cursor:pointer;color:#fff;background:'+(q.l>=ELMAX||lk?'#555':money>=uc?'linear-gradient(90deg,#ff8a1f,#ff3d9a)':'#6a3a3a');
+   ub.onclick=()=>{if(1)return;if(bcWL(w.id)<=q.l){story('Waffen-Level zu niedrig – erst mehr Kills mit dieser Waffe!',3);return}if(money<uc){story('Nicht genug Geld!',2);return}money-=uc;q.l++;elmApply(w);try{saveGame()}catch(e){}hbSig='';draw()};rt.appendChild(ub)}
   row.appendChild(rt);ov.appendChild(row)};
  draw()}
 function elmFx(w){const q=ELM[w.id];if(!q)return;const L=q.l,t=q.e,d=w.dmg||15;
@@ -3718,13 +3723,14 @@ function bcWLT(L){return 10*(L-1)*L}
 function bcWL(id){const x=bcWXP[id]||0;let L=1;while(L<ELMAX&&x>=bcWLT(L+1))L++;return L}
 function bcIsChr(w){return !!w&&w.lbv===7&&own[w.id]!==undefined}
 function bcWlBar(w){const x=bcWXP[w.id]||0,L=bcWL(w.id),a=bcWLT(L),b=L<ELMAX?bcWLT(L+1):a,pc=L>=ELMAX?100:Math.round((x-a)/(b-a)*100),q=ELM[w.id];
- return '<div style="margin-bottom:10px;padding:8px;border-radius:8px;background:#0006;border:1px solid #ffffff33"><b style="font-size:14px;color:#ffd27a">⭐ Waffen-Level '+L+' / '+ELMAX+'</b><div style="height:10px;border-radius:5px;background:#ffffff22;margin:5px 0;overflow:hidden"><div style="height:100%;width:'+pc+'%;background:linear-gradient(90deg,#ffd27a,#ff8a1f)"></div></div><div style="font-size:11px;color:#cde">'+(L>=ELMAX?'MAX – ':x+' / '+b+' Kills · ')+'Element-Level '+(q?q.l:0)+' (max. '+L+'). Kills mit dieser Waffe steigern das Waffen-Level, das Element lässt sich bis dorthin aufwerten.</div></div>'}
+ return '<div style="margin-bottom:10px;padding:8px;border-radius:8px;background:#0006;border:1px solid #ffffff33"><b style="font-size:14px;color:#ffd27a">⭐ Waffen-Level '+L+' / '+ELMAX+'</b><div style="height:10px;border-radius:5px;background:#ffffff22;margin:5px 0;overflow:hidden"><div style="height:100%;width:'+pc+'%;background:linear-gradient(90deg,#ffd27a,#ff8a1f)"></div></div><div style="font-size:11px;color:#cde">'+(L>=ELMAX?'MAX – ':x+' / '+b+' Kills · ')+'Element-Level '+(q?q.l:0)+' (automatisch = Waffen-Level). Kills mit dieser Waffe steigern beides.</div></div>'}
 {let lf=-9e9;const _f=fire;fire=function(){lf=performance.now();try{me.userData.rc=1}catch(e){}return _f.apply(this,arguments)};
  const _k=killFoe;killFoe=function(c){const was=c&&c.userData&&c.userData.dead;const r=_k.apply(this,arguments);
-  try{if(!was&&performance.now()-lf<4500){const w=curW();if(bcIsChr(w)){const L0=bcWL(w.id);bcWXP[w.id]=(bcWXP[w.id]||0)+(c===bTarget?10:1);const L1=bcWL(w.id);if(L1>L0){story('⭐ '+w.n+' ist jetzt Waffen-Level '+L1+'! Element aufwertbar.',4);try{saveGame()}catch(e){}}}}}catch(e){}return r}}
+  try{if(!was&&performance.now()-lf<4500){const w=curW();if(bcIsChr(w)){const L0=bcWL(w.id);bcWXP[w.id]=(bcWXP[w.id]||0)+(c===bTarget?10:1);const L1=bcWL(w.id);if(L1>L0){try{if(ELM[w.id])elmApply(w)}catch(e){}story('⭐ '+w.n+' ist jetzt Waffen-Level '+L1+'!'+(ELM[w.id]?' Element-Level steigt mit.':''),4);try{saveGame()}catch(e){}}}}}catch(e){}return r}}
+{const _ea=elmApply;elmApply=function(w){try{const q=ELM[w.id];if(q)q.l=bcWL(w.id)}catch(e){}return _ea.apply(this,arguments)}}
 {const _w=wpTxt;wpTxt=function(w){const r=_w.apply(this,arguments);try{if(bcIsChr(w))return r+' ⭐'+bcWL(w.id)}catch(e){}return r}}
 try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv&&sv.wx&&typeof sv.wx==='object')for(const id in sv.wx){const w=WIX[id],n=Math.floor(sv.wx[id]);if(w&&w.lbv===7&&own[id]!==undefined&&Number.isFinite(n)&&n>0&&n<1e7)bcWXP[id]=n}}catch(e){}
-try{for(const id in ELM){const q=ELM[id];if(q&&(bcWXP[id]||0)<bcWLT(q.l))bcWXP[id]=bcWLT(q.l)}}catch(e){}
+try{for(const id in ELM){const q=ELM[id];if(q&&(bcWXP[id]||0)<bcWLT(q.l))bcWXP[id]=bcWLT(q.l)}for(const id in ELM)if(WIX[id])elmApply(WIX[id])}catch(e){}
 // ===== V199: XP-Leiste (Minecraft-Stil) für Chromatische Waffen =====
 {let el=null,fill=null,num=null,lk='',tt=0;const _w=weatherUpdate;weatherUpdate=function(dt){_w.apply(this,arguments);
  try{tt-=DTR||dt||0;if(tt>0)return;tt=.2;
