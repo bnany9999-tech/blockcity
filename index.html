@@ -3712,6 +3712,17 @@ function bcWlBar(w){const x=bcWXP[w.id]||0,L=bcWL(w.id),a=bcWLT(L),b=L<ELMAX?bcW
 {const _w=wpTxt;wpTxt=function(w){const r=_w.apply(this,arguments);try{if(bcIsChr(w))return r+' ⭐'+bcWL(w.id)}catch(e){}return r}}
 try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv&&sv.wx&&typeof sv.wx==='object')for(const id in sv.wx){const w=WIX[id],n=Math.floor(sv.wx[id]);if(w&&w.lbv===7&&own[id]!==undefined&&Number.isFinite(n)&&n>0&&n<1e7)bcWXP[id]=n}}catch(e){}
 try{for(const id in ELM){const q=ELM[id];if(q&&(bcWXP[id]||0)<bcWLT(q.l))bcWXP[id]=bcWLT(q.l)}}catch(e){}
+// ===== V199: XP-Leiste (Minecraft-Stil) für Chromatische Waffen =====
+{let el=null,fill=null,num=null,lk='',tt=0;const _w=weatherUpdate;weatherUpdate=function(dt){_w.apply(this,arguments);
+ try{tt-=DTR||dt||0;if(tt>0)return;tt=.2;
+  if(!el){el=document.createElement('div');el.style.cssText='position:fixed;left:50%;transform:translateX(-50%);z-index:3;pointer-events:none;display:none;text-align:center;font:bold 15px monospace;color:#7dff3a;text-shadow:-1px 0 #000,1px 0 #000,0 -1px #000,0 1px #000';
+   num=document.createElement('div');num.style.cssText='line-height:15px;height:16px';const bar=document.createElement('div');bar.style.cssText='width:min(300px,64vw);height:8px;background:#222;border:2px solid #000;outline:1px solid #555;margin:0 auto;position:relative;box-sizing:content-box';fill=document.createElement('div');fill.style.cssText='height:100%;width:0;background:linear-gradient(#b8ff5a,#3bbf1a)';bar.appendChild(fill);el.appendChild(num);el.appendChild(bar);document.body.appendChild(el)}
+  const w=curW();if(!running||!w||!bcIsChr(w)||!onFoot){el.style.display='none';return}
+  const x=bcWXP[w.id]||0,L=bcWL(w.id),a=bcWLT(L),b=L<ELMAX?bcWLT(L+1):a,pc=L>=ELMAX?100:Math.max(0,Math.min(100,(x-a)/(b-a)*100));
+  const k=w.id+':'+L+':'+Math.round(pc*2);const hb=$('hotbar');
+  if(hb){const r=hb.getBoundingClientRect();if(r&&r.top>0)el.style.top=(r.top-40)+'px'}
+  el.style.display='block';if(k!==lk){lk=k;num.textContent=L;fill.style.width=pc+'%'}
+ }catch(e){}}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
