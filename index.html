@@ -2011,7 +2011,7 @@ function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL'
    if(w&&ELM[w.id]){const E=ELEM[ELM[w.id].e],eb=document.createElement('span');eb.textContent=E.e+ELM[w.id].l;eb.style.cssText='position:absolute;right:3px;bottom:1px;font:bold 11px sans-serif;color:#fff;text-shadow:0 0 4px '+E.c+',0 0 6px '+E.c;d.appendChild(eb)}d.onclick=()=>{if(i>0)selS=i;if(x>=0)selW=x;R()};lo.appendChild(d)}
   body.appendChild(lo);
   // Raster
-  const list=WP.filter(w=>w.id!=='fist'&&(tab==='lager'||(!ELM[w.id]&&!hasMods(w)))&&(tab==='alle'||(tab==='lager'?(own[w.id]!==undefined&&(HB.indexOf(WP.indexOf(w))<0||EXTRA[w.id]>0||ELM[w.id]||hasMods(w))):w.cls===tab)));
+  const list=WP.filter(w=>w.id!=='fist'&&(!w.dly||tab==='lager')&&(tab==='lager'||(!ELM[w.id]&&!hasMods(w)))&&(tab==='alle'||(tab==='lager'?(own[w.id]!==undefined&&(HB.indexOf(WP.indexOf(w))<0||EXTRA[w.id]>0||ELM[w.id]||hasMods(w))):w.cls===tab)));
   list.sort((a,b)=>(rr(a)-rr(b))||((a.price||0)-(b.price||0)));
   const list2=[];for(const w of list){list2.push(w);if(tab==='lager'&&EXTRA[w.id]>0&&(ELM[w.id]||hasMods(w)))list2.push({pl:w})}
   const gr=document.createElement('div');gr.id='lkG';gr.style.cssText='overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));grid-auto-rows:92px;gap:6px;align-content:start;padding:2px;min-height:0';
@@ -3551,7 +3551,7 @@ function elmFx(w){const q=ELM[w.id];if(!q)return;const L=q.l,t=q.e,d=w.dmg||15;
 RAR.push({n:'Mythisch',c:'#ff4d78'},{n:'Exotisch',c:'#3dffe0'},{n:'Chromatisch',c:'#ff8a1f'});GRR.push('#ff4d78,#5a0c28','#3dffe0,#0b4a58','#ff8a1f,#7a1a4a');
 function lbDesc(w){if(w.lbv===7)return '<div style="font-size:11px;margin:4px 0;padding:4px 6px;border-radius:5px;background:#0007;color:#ff8a1f">Chromatisch: +220 % Schaden, doppelte Feuerrate, Lebensraub +5 LP, 60 % Blitzkette (5 Ziele), Brand (3 Ticks), 25 % Mini-Explosion, −35 % erlittener Schaden<br><i>Nur craftbar: Mythisch + Exotisch verschmelzen.</i></div>';const m=w.lbv===5;return '<div style="font-size:11px;margin:4px 0;padding:4px 6px;border-radius:5px;background:#0007;color:'+RAR[w.lbv].c+'">'+(m?'Mythisch: +45 % Schaden, +15 % Feuerrate, Lebensraub +1,5 LP, 20 % Blitzkette (1 Ziel)':'Exotisch: +110 % Schaden, +35 % Feuerrate, Lebensraub +3 LP, 40 % Blitzkette (3 Ziele)')+'<br><i>Nur aus Kisten, nicht kaufbar.</i></div>'}
 function lbMakeVariants(){try{rr(WP[1])}catch(e){}
- const bases=WP.filter(w=>!w.lbv&&w.id!=='fist'&&w.cls!=='thr'&&w.rar===4);
+ const bases=WP.filter(w=>!w.lbv&&!w.dly&&w.id!=='fist'&&w.cls!=='thr'&&w.rar===4);
  for(const b of bases){for(const lv of[5,6,7]){const id=b.id+(lv===5?'m':lv===6?'x':'c');if(WIX[id])continue;const m=lv===5,ch=lv===7;
   const w=Object.assign({},b,{id,n:b.n+(m?' (Mythisch)':ch?' (Chromatisch)':' (Exotisch)'),lbv:lv,rar:lv,price:0,mc:m?'#ff2a2a':ch?'#ff8a1f':'#38ffe0',base:b.id});
   delete w.b0;delete w.mods;delete w.dmg0;if(b.dmg)w.dmg=Math.round(b.dmg*(m?1.45:ch?3.2:2.1));if(b.cd)w.cd=Math.max(.04,+(b.cd*(m?.85:ch?.5:.65)).toFixed(3));
@@ -3808,6 +3808,45 @@ addEventListener('keydown',e=>{try{if(e.key&&e.key.toLowerCase()==='v'&&!e.repea
   // Funken
   pT-=d;if(pT<=0){pT=lv===7?.035:.06;const n=lv===7?2:1;for(let i=0;i<n;i++){const c=col;spawn(wp.x+(Math.random()-.5)*.5,wp.y+(Math.random()-.5)*.3,wp.z+(Math.random()-.5)*.5,(Math.random()-.5)*.8,.6+Math.random()*1.1,(Math.random()-.5)*.8,c.getHex(),lv===5?.1:.07,.5+Math.random()*.45)}}
  }catch(e){}}}
+// ===== V212: Täglicher Waffen-Shop mit exklusiven Waffen (bis Legendär) =====
+const DLY_PRE=['Phantom','Vulkan','Frost','Sturm','Nacht','Jäger','Titan','Viper','Komet','Schatten','Aurora','Zorn','Falke','Basalt','Nebel','Donner'];
+const DLY_COL=['#2fd0a0','#d0a02f','#a02fd0','#2f8fd0','#d02f6a','#7ad02f','#d06a2f','#2fd0d0'];
+function dlyMake(){try{rr(WP[1])}catch(e){}
+ const bases=WP.filter(w=>!w.lbv&&!w.dly&&w.id!=='fist'&&w.cls!=='thr'&&!w.melee&&rr(w)>=2&&rr(w)<=4);let k=0;
+ for(const b of bases){const id=b.id+'d';if(WIX[id])continue;k++;const R=rr(b),pre=DLY_PRE[(k*5+R)%DLY_PRE.length];
+  const w=Object.assign({},b,{id,n:pre+' '+b.n,dly:1,price:0,dp:Math.round((b.price||3000*(R+1))*(1.7+.25*R)/50)*50,mc:DLY_COL[k%DLY_COL.length],base:b.id,rar:R});
+  delete w.b0;delete w.mods;delete w.dmg0;if(b.dmg)w.dmg=Math.round(b.dmg*1.2);if(b.cd)w.cd=Math.max(.04,+(b.cd*.9).toFixed(3));if(w.spr!==undefined)w.spr=+(w.spr*.85).toFixed(3);
+  WP.push(w);WIX[id]=w;WC[id]=WC[b.id];if(MAG[b.id]!==undefined)MAG[id]=MAG[b.id];if(MAGT[b.id]!==undefined)MAGT[id]=MAGT[b.id];if(WPART2[b.id])WPART2[id]=WPART2[b.id];
+  try{if(INSP[b.n])INSP[w.n]=INSP[b.n]}catch(e){}
+  try{HBI[id]=wIcon(w)}catch(e){HBI[id]=HBI[b.id]}}}
+dlyMake();
+// gespeicherte Tages-Waffen laden
+try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv){if(Array.isArray(sv.w))for(const id of sv.w)if(WIX[id]&&WIX[id].dly)own[id]=Infinity;
+ if(sv.ex&&typeof sv.ex==='object')for(const id in sv.ex){const n=Math.floor(sv.ex[id]);if(WIX[id]&&WIX[id].dly&&n>0&&n<1e6&&own[id]!==undefined)EXTRA[id]=n}
+ if(sv.wm&&typeof sv.wm==='object')for(const id in sv.wm){const w=WIX[id],q=sv.wm[id];if(!w||!w.dly||!q||typeof q!=='object')continue;const o={};for(const sl of MSL)if(MID[q[sl]]&&MID[q[sl]].slot===sl&&modOK(w,MID[q[sl]]))o[sl]=q[sl];WM[id]=o;try{applyMods(w)}catch(e){}}
+ if(Array.isArray(sv.hb))hbLoad(sv.hb)}}catch(e){}
+function dlyDay(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dlyRng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function dlyOffers(){const day=dlyDay();let h=2166136261;for(const c of day){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}const rn=dlyRng(h),pool=WP.filter(w=>w.dly);const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=(rn()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+ const out=[],used=new Set();for(const [R,n] of [[2,2],[3,2],[4,2]]){for(const w of sh(pool.filter(x=>rr(x)===R)).slice(0,n)){out.push(w);used.add(w.id)}}
+ for(const w of sh(pool)){if(out.length>=6)break;if(!used.has(w.id)){out.push(w);used.add(w.id)}}
+ return out.map(w=>({w,off:[0,10,15,20,25,30][(rn()*6)|0]}))}
+function dlyBought(){try{const o=JSON.parse(localStorage.getItem('bc6daily')||'null');if(o&&o.day===dlyDay()&&Array.isArray(o.b))return o.b}catch(e){}return[]}
+function dlyMark(id){try{const b=dlyBought();b.push(id);localStorage.setItem('bc6daily',JSON.stringify({day:dlyDay(),b}))}catch(e){}}
+function dlyOpen(){const ov=document.createElement('div');ov.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99991;background:radial-gradient(circle at 50% 20%,#1d3a52,#08121c 80%);display:flex;flex-direction:column;align-items:center;color:#fff;font-family:sans-serif;overflow:auto;padding:10px;box-sizing:border-box';document.body.appendChild(ov);
+ const close=()=>{try{ov.remove()}catch(e){}try{clearInterval(iv)}catch(e){}};let iv=0;
+ const draw=()=>{ov.innerHTML='';const hd=document.createElement('div');hd.style.cssText='width:min(1000px,98vw);display:flex;align-items:center;gap:10px;margin-bottom:6px';const tl=document.createElement('b');tl.style.cssText='font-size:20px;letter-spacing:1px;flex:1';tl.textContent='📅 TAGES-SHOP';const mo=document.createElement('b');mo.style.color='#9dff9d';mo.textContent='$ '+Math.floor(money);hd.appendChild(tl);hd.appendChild(mo);const x=document.createElement('button');x.textContent='✕';x.style.cssText='font-size:16px;padding:3px 10px;border:0;border-radius:5px;background:#d02a2a;color:#fff;cursor:pointer';x.onclick=close;hd.appendChild(x);ov.appendChild(hd);
+  const cd=document.createElement('div');cd.style.cssText='width:min(1000px,98vw);font-size:12px;color:#cde;margin-bottom:10px';const tick=()=>{const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.max(0,Math.floor((m-n)/1000));cd.textContent='Exklusive Waffen, nur hier erhältlich (bis Legendär). Neues Angebot in '+String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};tick();ov.appendChild(cd);clearInterval(iv);iv=setInterval(()=>{if(!ov.isConnected){clearInterval(iv);return}tick();if(dlyDay()!==day0){day0=dlyDay();draw()}},1000);
+  const gr=document.createElement('div');gr.style.cssText='width:min(1000px,98vw);display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px';const bt=dlyBought();
+  for(const {w,off} of dlyOffers()){const R=rr(w),pr=Math.round(w.dp*(100-off)/100/10)*10,sold=bt.includes(w.id),has=own[w.id]!==undefined,c=document.createElement('div');const rc=RAR[R].c;c.style.cssText='padding:8px;border-radius:10px;border:2px solid '+rc+';background:#0008;box-shadow:0 0 12px '+rc+'55;position:relative';
+   const im=document.createElement('img');im.src=HBI[w.id]||'';im.style.cssText='width:100%;height:96px;object-fit:contain;image-rendering:pixelated;background:linear-gradient(135deg,#ffffff14,#0000)';c.appendChild(im);
+   const nm=document.createElement('div');nm.style.cssText='font:bold 14px sans-serif;margin-top:4px;color:'+rc;nm.textContent=w.n;c.appendChild(nm);
+   const st=document.createElement('div');st.style.cssText='font-size:11px;color:#cde;margin:3px 0';st.textContent=RAR[R].n+' · Schaden '+(w.dmg||'–')+(w.cd?' · '+(1/w.cd).toFixed(1)+' Schuss/s':'')+(MAG[w.id]?' · Mag '+MAG[w.id]:'')+(has?' · im Besitz':'');c.appendChild(st);
+   const b=document.createElement('button');b.style.cssText='width:100%;padding:8px;border:0;border-radius:6px;font:bold 13px sans-serif;cursor:pointer;color:#fff;background:'+(sold?'#555':money>=pr?'linear-gradient(90deg,#1fa86a,#2f7be0)':'#6a3a3a');b.textContent=sold?'✔ Heute gekauft':'KAUFEN  $'+pr+(off?'  (−'+off+' %)':'');
+   b.onclick=()=>{if(sold)return;if(money<pr){story('Nicht genug Geld!',2);return}money-=pr;if(own[w.id]!==undefined)EXTRA[w.id]=(EXTRA[w.id]||0)+1;else{own[w.id]=Infinity;const ix=WP.indexOf(w);try{if(!hbPlace(ix))story('Ausrüstung voll – '+w.n+' liegt im Lager.',3)}catch(e){}}dlyMark(w.id);hbSig='';try{saveGame()}catch(e){}story('✔ '+w.n+' gekauft!',3);draw()};c.appendChild(b);gr.appendChild(c)}
+  ov.appendChild(gr)};let day0=dlyDay();draw()}
+function dlyBtn(){const b=document.createElement('button');b.textContent='📅 TAGES-SHOP';b.style.cssText='white-space:nowrap;font-size:12px;padding:5px 10px;border-radius:5px;border:0;cursor:pointer;color:#fff;font-weight:bold;background:linear-gradient(90deg,#1fa86a,#e0a02f);margin-left:4px';b.onclick=()=>dlyOpen();return b}
+{const _t=trBtn;trBtn=function(){const s=document.createElement('span');s.style.cssText='display:inline-flex;align-items:center';s.appendChild(_t.apply(this,arguments));s.appendChild(dlyBtn());return s}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
