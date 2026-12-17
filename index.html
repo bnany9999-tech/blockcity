@@ -3756,7 +3756,7 @@ function milLvl(){return Math.min(10,Math.floor(milT/30))}
  }catch(e){}}}
 // ===== V203: Ego-Sicht – Maus-Lock, Zielen mit Visier, Waffe sichtbar =====
 let fpAim=false,fpZ=1,fpSens0=null,fpT=performance.now(),fpVM=null,fpPrev=null,fpSc=null;
-function fpScope(w){try{if(!w)return 0;const m=WM[w.id],id=m&&m.opt;if(!id||!MID[id])return 0;const v=MID[id].vis||id;return v==='o4'?3.6:v==='o3'?2.2:1.45}catch(e){return 0}}
+function fpScope(w){try{if(!w||w.id==='fist'||w.melee||w.cls==='thr'||w.id==='gren'||w.id==='molo')return 0;const m=WM[w.id],id=m&&m.opt;if(!id||!MID[id])return 1.22;const v=MID[id].vis||id;return v==='o4'?3.6:v==='o3'?2.2:1.45}catch(e){return 0}}
 function fpLock(){try{if(FPV()&&!document.pointerLockElement&&!MOB&&running&&!paused)ren.domElement.requestPointerLock()}catch(e){}}
 function fpZoomStep(){const n=performance.now(),dt=Math.min(.1,(n-fpT)/1000);fpT=n;let t=1;try{if(fpAim&&FPV()){const sc=fpScope(curW());if(sc)t=sc;else fpAim=false}else fpAim=false}catch(e){}fpZ+=(t-fpZ)*Math.min(1,dt*11);if(Math.abs(fpZ-t)<.002)fpZ=t;return Math.max(1,fpZ)}
 addEventListener('mousedown',e=>{try{if(e.target!==ren.domElement)return;fpLock();if(!FPV())return;const sc=fpScope(curW());if(!sc)return;if(e.button===0){fpAim=true;e.stopImmediatePropagation();e.preventDefault()}else if(e.button===2){mdown=true;e.stopImmediatePropagation();e.preventDefault()}}catch(er){}},true);
@@ -3780,7 +3780,7 @@ addEventListener('keydown',e=>{try{if(e.key&&e.key.toLowerCase()==='v'&&!e.repea
    const k=handM?handM.uuid:'';if(k!==V.key){V.key=k;if(V.m){V.gun.remove(V.m);V.m=null}if(handM){V.m=handM.clone();V.gun.add(V.m)}}
    if(V.m&&handM){V.m.position.copy(handM.position);V.m.rotation.copy(handM.rotation)}
    const sp=fpPrev?Math.hypot(me.position.x-fpPrev.x,me.position.z-fpPrev.z)/Math.max(.001,d):0;fpPrev={x:me.position.x,z:me.position.z};
-   const bob=Math.sin(mph*1.0)*.012*Math.min(1,sp/6),ads=sc&&fpAim?Math.min(1,(fpZ-1)/Math.max(.3,sc-1)):0;
+   const bob=Math.sin(mph*1.0)*.012*Math.min(1,sp/6),ads=sc&&fpAim?Math.min(1,(fpZ-1)/Math.max(.15,sc-1)):0;
    V.vm.position.set(-.2*ads+.02,-.27+.06*ads+bob,-.16)}
  }catch(e){}}}
 // ===== V205: Maus frei in Shops/Menüs (Ego-Sicht) =====
