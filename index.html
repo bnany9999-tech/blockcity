@@ -1086,8 +1086,8 @@ let BF=null,LAIR=null;
 function spawnBigfoot(x,z){const a=mkAnimal('bigfoot');a.position.set(x,H(x,z),z);Object.assign(a.userData,{hx:x,hz:z,rr:18,t:2,hd:0});scene.add(a);animals.push(a);BF=a;shake=Math.max(shake,.8);story('Ein tiefes Brüllen hallt durch den Wald … BIGFOOT!',8)}
 const HARB=new Map();
 function harborSpot(ci,cj){const k=ci+','+cj;let v=HARB.get(k);if(v!==undefined)return v;v=null;const x0=ci*CH,z0=cj*CH,nc=nearCity(x0+64,z0+64);
- if(nc&&nc.d<=1600&&hash(ci*41+5,cj*43+9)>=.1&&!isCity(Math.floor((x0+64)/CELL),Math.floor((z0+64)/CELL))){
-  for(let t=0;t<120;t++){const sx=x0+8+hash(ci*61+t,cj*67+3)*112,sz=z0+8+hash(ci*71+5,cj*73+t)*112,h=H(sx,sz);if(h<WL+.2||h>2.5||roadDist(sx,sz)>480)continue;
+ if(hash(ci*41+5,cj*43+9)>=.45&&!isCity(Math.floor((x0+64)/CELL),Math.floor((z0+64)/CELL))){
+  for(let t=0;t<70;t++){const sx=x0+8+hash(ci*61+t,cj*67+3)*112,sz=z0+8+hash(ci*71+5,cj*73+t)*112,h=H(sx,sz);if(h<WL+.2||h>2.5||0)continue;
    let f=null;for(const d of[[1,0],[-1,0],[0,1],[0,-1]])if(H(sx+d[0]*14,sz+d[1]*14)<WL-1&&H(sx+d[0]*26,sz+d[1]*26)<WL-1&&H(sx-d[0]*10,sz-d[1]*10)>WL+.3){f=d;break}
    if(f&&harbOK(sx,sz,f[0],f[1])){v={x:sx,z:sz,dx:f[0],dz:f[1]};break}}}
  HARB.set(k,v);return v}
@@ -1130,7 +1130,7 @@ function construction(cx,cz,dx,dz,y0){if(H(cx+dx*12,cz+dz*12)<WL+.3)return;
  {const f=12,p={x:cx+(dx?dx*f:-1),z:cz+(dz?dz*f:-1)};addCol(p.x,p.z,dx?5:3.2,dx?3.2:5,y0+3,null,1e9)}}
 function harborRoad(sx,sz,dx,dz,PGg,ck,maxRd){let x=sx-dx*16,z=sz-dz*16,rd=roadDist(x,z);if(rd>(maxRd||300)||rd<8)return;const pts=[[x,z]];
  for(let n=0;n<110&&rd>7;n++){let bx2=x,bz2=z,bc=1e9;for(let a=0;a<16;a++){const nx=x+Math.cos(a*.3927)*9,nz=z+Math.sin(a*.3927)*9;if(H(nx,nz)<WL+.5||H(nx+9,nz)<WL+.2||H(nx-9,nz)<WL+.2||H(nx,nz+9)<WL+.2||H(nx,nz-9)<WL+.2||cityAt(nx,nz))continue;const r2=roadDist(nx,nz);if(r2>=rd)continue;const c=r2+Math.abs(H(nx,nz)-H(x,z))*.4;if(c<bc){bc=c;bx2=nx;bz2=nz}}if(bc>=1e9)break;x=bx2;z=bz2;rd=roadDist(x,z);pts.push([x,z])}
- if(pts.length<2)return;
+ if(pts.length<2||rd>7)return;
  // Pfad glaetten und gleichmaessig neu abtasten (4 m)
  let q=pts.map(p=>[p[0],p[1]]);for(let it=0;it<4;it++){const r=[q[0]];for(let k=1;k<q.length-1;k++)r.push([(q[k-1][0]+2*q[k][0]+q[k+1][0])/4,(q[k-1][1]+2*q[k][1]+q[k+1][1])/4]);r.push(q[q.length-1]);q=r}
  const rs=[q[0]];{let acc=0;for(let k=1;k<q.length;k++){let [ax,az]=q[k-1];const [bx3,bz3]=q[k],l=Math.hypot(bx3-ax,bz3-az);let rem=l;while(acc+rem>=4){const t=(4-acc)/rem;ax+=(bx3-ax)*t;az+=(bz3-az)*t;rem=Math.hypot(bx3-ax,bz3-az);acc=0;rs.push([ax,az])}acc+=rem}rs.push(q[q.length-1])}
@@ -4722,7 +4722,7 @@ try{for(const[id]of NBt)PROF[id]=PROF.boat||PROF.yacht}catch(e){}
  return cv.toDataURL()}catch(e){}return _vi.apply(this,arguments)}}
 // ===== V267: Häfen nur am Meer (nicht an Flüssen), 16 m breite Straße zur Hauptstraße =====
 function harbOK(sx,sz,dx,dz){try{for(const d of[14,26,60,110]){const px=sx+dx*d,pz=sz+dz*d;if(cont(px,pz)>=.03||riverF(px,pz)>.0005)return false}
- let x=sx-dx*16,z=sz-dz*16,rd=roadDist(x,z);if(rd>500)return false;if(rd<8)return true;
+ return true;let x=sx-dx*16,z=sz-dz*16,rd=roadDist(x,z);if(rd>500)return false;if(rd<8)return true;
  for(let n=0;n<110&&rd>7;n++){let bx2=x,bz2=z,bc=1e9;for(let a=0;a<16;a++){const nx=x+Math.cos(a*.3927)*9,nz=z+Math.sin(a*.3927)*9;if(H(nx,nz)<WL+.5||H(nx+9,nz)<WL+.2||H(nx-9,nz)<WL+.2||H(nx,nz+9)<WL+.2||H(nx,nz-9)<WL+.2||cityAt(nx,nz))continue;const r2=roadDist(nx,nz);if(r2>=rd)continue;const c=r2+Math.abs(H(nx,nz)-H(x,z))*.4;if(c<bc){bc=c;bx2=nx;bz2=nz}}if(bc>=1e9)return false;x=bx2;z=bz2;rd=roadDist(x,z)}
  return rd<=7}catch(e){return false}}
 // ===== V196: Story-Ziel automatisch im Navi =====
