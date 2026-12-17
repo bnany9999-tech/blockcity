@@ -3788,6 +3788,24 @@ addEventListener('keydown',e=>{try{if(e.key&&e.key.toLowerCase()==='v'&&!e.repea
  if(paused||!running){if(lk)document.exitPointerLock();was=true}
  else if(was){was=false;setTimeout(fpLock,60)}
  if(paused)fpAim=false}catch(e){}},120)}
+// ===== V206: Seltene Waffen (Mythisch/Exotisch/Chromatisch) leuchten und funkeln in der Hand =====
+{let lt=null,mats=[],pT=0,col=new T.Color(),wp=new T.Vector3();
+ const clr=()=>{for(const m of mats){try{m.emissive.setHex(m.userData.e0||0);if(m.emissiveIntensity!==undefined)m.emissiveIntensity=m.userData.i0===undefined?1:m.userData.i0}catch(e){}}mats=[]};
+ const _w=weatherUpdate;weatherUpdate=function(dt){_w.apply(this,arguments);
+ try{const w=curW(),lv=w&&w.lbv,rare=running&&!paused&&onFoot&&own[w.id]!==undefined&&(lv===5||lv===6||lv===7)&&handM;
+  if(!lt){lt=new T.PointLight(0xffffff,0,7);scene.add(lt)}
+  if(!rare){if(lt.intensity>0)lt.intensity=0;if(mats.length)clr();return}
+  const d=DTR||dt||.016,t=performance.now()/1000,fp=FPV()&&fpVM&&fpVM.m&&fpVM.vm.visible,src=fp?fpVM.m:handM;
+  if(lv===7)col.setHSL((t*.35)%1,1,.55);else if(lv===6){col.setHex(0x3dffe0);col.lerp(new T.Color(0xffffff),.25+.25*Math.sin(t*5))}else{col.setHex(0xff4d78);col.lerp(new T.Color(0xff9a1f),.5+.5*Math.sin(t*7))}
+  const pul=.55+.45*Math.sin(t*(lv===5?9:6));
+  // Leuchten der Waffenteile
+  if(!mats.length||mats.src!==src){clr();src.traverse(o=>{const m=o.material;if(m&&m.emissive&&!mats.includes(m)){if(m.userData.e0===undefined){m.userData.e0=m.emissive.getHex();m.userData.i0=m.emissiveIntensity===undefined?1:m.emissiveIntensity}mats.push(m)}});mats.src=src}
+  for(const m of mats){m.emissive.copy(col);if(m.emissiveIntensity!==undefined)m.emissiveIntensity=.5+pul*.9}
+  // Lichtschein
+  src.getWorldPosition(wp);lt.position.copy(wp);lt.color.copy(col);lt.intensity=(lv===7?1.7:1.2)*(.6+pul*.7);
+  // Funken
+  pT-=d;if(pT<=0){pT=lv===7?.035:.06;const n=lv===7?2:1;for(let i=0;i<n;i++){const c=lv===7?new T.Color().setHSL((t*.35+Math.random()*.3)%1,1,.6):col;spawn(wp.x+(Math.random()-.5)*.5,wp.y+(Math.random()-.5)*.3,wp.z+(Math.random()-.5)*.5,(Math.random()-.5)*.8,.6+Math.random()*1.1,(Math.random()-.5)*.8,c.getHex(),lv===5?.1:.07,.5+Math.random()*.45)}}
+ }catch(e){}}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
