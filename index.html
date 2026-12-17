@@ -3783,6 +3783,11 @@ addEventListener('keydown',e=>{try{if(e.key&&e.key.toLowerCase()==='v'&&!e.repea
    const bob=Math.sin(mph*1.0)*.012*Math.min(1,sp/6),ads=sc&&fpAim?Math.min(1,(fpZ-1)/Math.max(.3,sc-1)):0;
    V.vm.position.set(-.2*ads+.02,-.27+.06*ads+bob,-.16)}
  }catch(e){}}}
+// ===== V205: Maus frei in Shops/Menüs (Ego-Sicht) =====
+{let was=false;setInterval(()=>{try{const lk=!!document.pointerLockElement;
+ if(paused||!running){if(lk)document.exitPointerLock();was=true}
+ else if(was){was=false;setTimeout(fpLock,60)}
+ if(paused)fpAim=false}catch(e){}},120)}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
