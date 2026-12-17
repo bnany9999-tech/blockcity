@@ -3757,15 +3757,16 @@ function milLvl(){return Math.min(10,Math.floor(milT/30))}
 // ===== V203: Ego-Sicht – Maus-Lock, Zielen mit Visier, Waffe sichtbar =====
 let fpAim=false,fpZ=1,fpSens0=null,fpT=performance.now(),fpVM=null,fpPrev=null,fpSc=null;
 function fpScope(w){try{if(!w||w.id==='fist'||w.melee||w.cls==='thr'||w.id==='gren'||w.id==='molo')return 0;const m=WM[w.id],id=m&&m.opt;if(!id||!MID[id])return 1.22;const v=MID[id].vis||id;return v==='o4'?3.6:v==='o3'?2.2:1.45}catch(e){return 0}}
+function fpRl(){try{return typeof RL!=='undefined'&&RL.t>0}catch(e){return false}}
 function fpLock(){try{if(FPV()&&!document.pointerLockElement&&!MOB&&running&&!paused)ren.domElement.requestPointerLock()}catch(e){}}
-function fpZoomStep(){const n=performance.now(),dt=Math.min(.1,(n-fpT)/1000);fpT=n;let t=1;try{if(fpAim&&FPV()){const sc=fpScope(curW());if(sc)t=sc;else fpAim=false}else fpAim=false}catch(e){}fpZ+=(t-fpZ)*Math.min(1,dt*11);if(Math.abs(fpZ-t)<.002)fpZ=t;return Math.max(1,fpZ)}
+function fpZoomStep(){const n=performance.now(),dt=Math.min(.1,(n-fpT)/1000);fpT=n;let t=1;try{if(fpAim&&FPV()&&!fpRl()){const sc=fpScope(curW());if(sc)t=sc;else fpAim=false}else fpAim=false}catch(e){}fpZ+=(t-fpZ)*Math.min(1,dt*11);if(Math.abs(fpZ-t)<.002)fpZ=t;return Math.max(1,fpZ)}
 let fpPD=null;
-addEventListener('mousedown',e=>{try{if(e.target!==ren.domElement)return;if(e.button===2&&!FPV()&&onFoot&&running&&!paused&&pdead<=0&&!railRide&&!PS.u&&fpScope(curW())>1.3&&fpPD===null){fpPD=camDist;camDist=.1;fpAim=true;fpLock();e.stopImmediatePropagation();e.preventDefault();return}fpLock();if(!FPV())return;const sc=fpScope(curW());if(!sc)return;if(e.button===2){fpAim=true;e.stopImmediatePropagation();e.preventDefault()}}catch(er){}},true);
+addEventListener('mousedown',e=>{try{if(e.target!==ren.domElement)return;fpLock();if(!FPV())return;const sc=fpScope(curW());if(!sc)return;if(fpRl()){if(e.button===2){e.stopImmediatePropagation();e.preventDefault()}return}if(e.button===2){fpAim=true;e.stopImmediatePropagation();e.preventDefault()}}catch(er){}},true);
 addEventListener('mouseup',e=>{try{if(e.button===2&&(fpAim||fpPD!==null)){fpAim=false;if(fpPD!==null){camDist=fpPD;fpPD=null}e.stopImmediatePropagation()}}catch(er){}},true);
 addEventListener('keydown',e=>{try{if(e.key&&e.key.toLowerCase()==='v'&&!e.repeat)setTimeout(fpLock,40);else fpLock()}catch(er){}},true);
 {const _w=weatherUpdate;weatherUpdate=function(dt){_w.apply(this,arguments);
  try{const FP=FPV()&&running,d=DTR||dt||.016,sc=FP?fpScope(curW()):0;
-  if(!FP||!sc)fpAim=false;
+  if(!FP||!sc||fpRl())fpAim=false;
   if(fpPD!==null&&!fpAim){camDist=fpPD;fpPD=null}
   try{ren.domElement.style.cursor=FP?'none':''}catch(e){}
   // Empfindlichkeit beim Zoomen
