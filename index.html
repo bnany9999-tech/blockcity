@@ -4001,7 +4001,7 @@ ultSync();
 {let t=0;const _w=weatherUpdate;weatherUpdate=function(dt){_w.apply(this,arguments);try{t-=DTR||dt||0;if(t>0)return;t=.5;ultSync()}catch(e){}}}
 // Zweites Element wirkt bei jedem Schuss mit
 {let lt=0;const _f=fire;fire=function(){const w=curW(),n0=bul.length;const r=_f.apply(this,arguments);
- try{if(w&&w.ultra&&onFoot&&own[w.id]!==undefined&&bul.length>n0){const n=performance.now();if(n-lt>=Math.max(90,(w.cd||.3)*800)){lt=n;const q=ELM[w.id],q2=ELM2[w.id];if(q&&q2){ELM[w.id]=q2;try{elmFx(w)}finally{ELM[w.id]=q}}}
+ try{if(w&&w.ultra&&onFoot&&own[w.id]!==undefined&&bul.length>n0){const n=performance.now();if(1){lt=n;const q=ELM[w.id],q2=ELM2[w.id];if(q&&q2){ELM[w.id]=q2;try{elmFx(w)}finally{ELM[w.id]=q}}}
   const P=pp().position,c=w.ec;
   if(w.sp==='steam'){dwN++;if(dwN%8===0){for(const f of foes){if(f.userData.dead)continue;if(Math.hypot(f.position.x-P.x-Math.sin(fh)*10,f.position.z-P.z-Math.cos(fh)*10)<9){dwHit(f,45,0xdddddd);dwSlow(f,.5,2500)}}for(let a=0;a<30;a++)spawn(P.x+Math.sin(fh)*10+(Math.random()-.5)*8,P.y+1+Math.random()*3,P.z+Math.cos(fh)*10+(Math.random()-.5)*8,(Math.random()-.5)*2,1+Math.random()*2,(Math.random()-.5)*2,0xe8e8e8,.3,.9)}}
   else if(w.sp==='gaia'){const L=dwLine(100,1.6,1);if(L.length){const f0=L[0][1];dwHit(f0,w.dmg*.4,c);hp=Math.min(100,hp+4);const O=foes.filter(f=>f!==f0&&!f.userData.dead&&Math.hypot(f.position.x-f0.position.x,f.position.z-f0.position.z)<20).slice(0,3);for(const f of O)dwHit(f,w.dmg*.6,0xc04dff)}}
@@ -4057,7 +4057,7 @@ ultSync();
   const im=document.createElement('img');im.className='sp3';im.setAttribute('data-k','w:'+w.id);im.src=HBI[w.id];im.style.cssText='position:absolute;left:5%;top:6%;width:90%;height:88%;object-fit:contain;image-rendering:pixelated';pv.appendChild(im);try{pv.appendChild(elmOrbit(q1));pv.appendChild(elmOrbit(q2))}catch(e){}
   const lv=document.createElement('div');lv.style.cssText='position:absolute;left:8px;bottom:6px;z-index:8;font:bold 14px sans-serif;text-shadow:0 0 6px #000';lv.textContent=ELEM[q1.e].e+' + '+ELEM[q2.e].e+'  Level '+q1.l+' / '+ELMAX;pv.appendChild(lv);row.appendChild(pv);
   const rt=document.createElement('div');rt.style.cssText='flex:1 1 300px;max-width:640px;min-width:260px';
-  rt.insertAdjacentHTML('beforeend',bcWlBar(w));rt.insertAdjacentHTML('beforeend','<div style="font-size:12px;color:#cde;margin-bottom:8px">Diese Waffe trägt <b>zwei Elemente gleichzeitig</b>, beide wirken bei jedem Schuss. Du kannst jedes Element einzeln wechseln (beide Elemente müssen verschieden sein). Das Element-Level folgt automatisch dem Waffen-Level.</div>');
+  rt.insertAdjacentHTML('beforeend',bcWlBar(w));rt.insertAdjacentHTML('beforeend','<div style="font-size:12px;color:#cde;margin-bottom:8px">Diese Waffe trägt <b>zwei Elemente gleichzeitig</b>, beide wirken bei jedem Schuss und zeigen ihre Effekte doppelt so stark (zwei Auren, zwei Effekt-Würfe pro Schuss). Du kannst jedes Element einzeln wechseln (beide Elemente müssen verschieden sein). Das Element-Level folgt automatisch dem Waffen-Level.</div>');
   const sect=(slot,q,other)=>{const hh=document.createElement('div');hh.style.cssText='font:bold 14px sans-serif;margin:6px 0 4px;color:#ffd27a';hh.textContent='Element '+slot;rt.appendChild(hh);
    const eg=document.createElement('div');eg.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px';
    for(const k in ELEM){const E=ELEM[k],sel=q.e===k,blk=other.e===k&&!sel,c=document.createElement('div');c.style.cssText='padding:8px;border-radius:8px;cursor:'+(blk?'not-allowed':'pointer')+';opacity:'+(blk?.45:1)+';border:2px solid '+(sel?E.c:'#ffffff33')+';background:'+(sel?E.c+'33':'#0006')+';font-size:11px;'+(sel?'box-shadow:0 0 12px '+E.c:'');
@@ -4067,6 +4067,9 @@ ultSync();
   sect(1,q1,q2);sect(2,q2,q1);
   row.appendChild(rt);ov.appendChild(row)};
  draw()}}
+
+// ===== V223: Doppel-Element – Aura des zweiten Elements (doppelt so viele Effekte) =====
+{const _wu=weatherUpdate;let at2=0;weatherUpdate=function(dt){const r=_wu.apply(this,arguments);try{if(running&&!paused&&onFoot){const w=curW(),q=w&&w.ultra&&ELM2[w.id];if(q&&ELEM[q.e]){at2+=DTR||dt||0;const per=.22/(1+q.l*.35);let g=0;while(at2>per&&g++<4){at2-=per;const P=pp().position,a=Math.random()*6.283,R=.4+Math.random()*.5+q.l*.04,ox=P.x+Math.sin(fh)*.8,oz=P.z+Math.cos(fh)*.8;spawn(ox+Math.cos(a)*R,P.y+1.5+Math.sin(a)*R*.8,oz+Math.sin(a)*R,(Math.random()-.5)*.6,.4+Math.random()*.8,(Math.random()-.5)*.6,ELEM[q.e].h,.07+q.l*.012,.5+Math.random()*.4)}if(at2>1)at2=0}}}catch(e){}return r}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
