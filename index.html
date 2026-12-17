@@ -4534,6 +4534,8 @@ function planeProf(k){const t=k&&k.pl;if(t==='prop'||t==='bi'||t==='bush'||t==='
     return}
   }catch(e){}return _j.apply(this,arguments)}
  const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);try{if(vk&&vk.t!=='a'&&car.rotation.order==='YXZ')car.rotation.order='XYZ'}catch(e){}return r}}
+// ===== V255: Segelflugzeug (Gleiter) kann schießen (F) und Bomben werfen (G) =====
+try{for(const id in KD){const k=KD[id];if(k&&k.t==='a'&&k.pl==='glider')k.gun=1}}catch(e){}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
