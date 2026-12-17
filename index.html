@@ -3742,6 +3742,17 @@ function bcWlBar(w){const x=bcWXP[w.id]||0,L=bcWL(w.id),a=bcWLT(L),b=L<ELMAX?bcW
 {const _w=wpTxt;wpTxt=function(w){const r=_w.apply(this,arguments);try{if(bcIsChr(w))return r+' ⭐'+bcWL(w.id)}catch(e){}return r}}
 try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv&&sv.wx&&typeof sv.wx==='object')for(const id in sv.wx){const w=WIX[id],n=Math.floor(sv.wx[id]);if(w&&(w.lbv===7||w.ultra)&&own[id]!==undefined&&Number.isFinite(n)&&n>0&&n<1e7)bcWXP[id]=n}}catch(e){}
 try{for(const id in ELM){const q=ELM[id];if(q&&(bcWXP[id]||0)<bcWLT(q.l))bcWXP[id]=bcWLT(q.l)}for(const id in ELM)if(WIX[id])elmApply(WIX[id])}catch(e){}
+// ===== V236: Waffen-XP auch für NPC-Kills, zerstörte Autos, Polizeiautos, Flugzeuge, Heli, Tiere =====
+{let lf2=-9e9;const _f=fire;fire=function(){lf2=performance.now();return _f.apply(this,arguments)};
+ const xp=n=>{try{if(performance.now()-lf2>4500)return;const w=curW();if(!bcIsChr(w))return;const L0=bcWL(w.id);bcWXP[w.id]=(bcWXP[w.id]||0)+n;const L1=bcWL(w.id);if(L1>L0){try{if(ELM[w.id])elmApply(w)}catch(e){}story('⭐ '+w.n+' ist jetzt Waffen-Level '+L1+'!'+(ELM[w.id]?' Element-Level steigt mit.':''),4);try{saveGame()}catch(e){}}}catch(e){}};
+ globalThis.__bcXp=xp;
+ {const _l=launch;launch=function(p){const u=p&&p.userData,was=u&&u._xp;const r=_l.apply(this,arguments);try{if(u&&!was&&u.hp<=0){u._xp=1;xp(1)}}catch(e){}return r}}
+ {const _k=killNpcCar;killNpcCar=function(n){const was=n&&n.userData&&n.userData.dead;const r=_k.apply(this,arguments);if(!was)xp(2);return r}}
+ {const _k=killDriver;killDriver=function(n){const was=n&&n.userData&&n.userData.driver;const r=_k.apply(this,arguments);if(was)xp(1);return r}}
+ {const _k=killPcar;killPcar=function(q){const was=pcars.indexOf(q)>=0;const r=_k.apply(this,arguments);if(was)xp(3);return r}}
+ {const _k=killAir;killAir=function(q){const was=airs.indexOf(q)>=0;const r=_k.apply(this,arguments);if(was)xp(5);return r}}
+ {const _k=killAnimal;killAnimal=function(a){const was=a&&a.userData&&a.userData.dead;const r=_k.apply(this,arguments);if(!was)xp(1);return r}}
+ {const _k=hitHeli;hitHeli=function(a){const was=!!heli;const r=_k.apply(this,arguments);if(was&&!heli)xp(8);return r}}}
 // ===== V199: XP-Leiste (Minecraft-Stil) für Chromatische Waffen =====
 {let el=null,fill=null,num=null,lk='',tt=0;const _w=weatherUpdate;weatherUpdate=function(dt){_w.apply(this,arguments);
  try{tt-=DTR||dt||0;if(tt>0)return;tt=.2;
@@ -3792,7 +3803,7 @@ addEventListener('keydown',e=>{try{if(e.key&&e.key.toLowerCase()==='v'&&!e.repea
   const V=fpVM;V.vm.visible=!!FP&&!(so>.6);
   if(FP){const A=me.userData.arms;V.gun.rotation.order='YXZ';V.sup.rotation.order='YXZ';V.gun.rotation.x=A[1].rotation.x;V.gun.rotation.y=-A[1].rotation.y;V.gun.rotation.z=-A[1].rotation.z;V.sup.rotation.x=A[0].rotation.x;V.sup.rotation.y=-A[0].rotation.y;V.sup.rotation.z=-A[0].rotation.z;
    const k=handM?handM.uuid:'';if(k!==V.key){V.key=k;if(V.m){V.gun.remove(V.m);V.m=null}if(handM){V.m=handM.clone();V.gun.add(V.m)}}
-   if(V.m&&handM){V.m.position.copy(handM.position);V.m.rotation.copy(handM.rotation)}
+   if(V.m&&handM){V.m.position.set(-handM.position.x,handM.position.y,handM.position.z);V.m.rotation.order=handM.rotation.order;V.m.rotation.set(handM.rotation.x,-handM.rotation.y,-handM.rotation.z)}
    const sp=fpPrev?Math.hypot(me.position.x-fpPrev.x,me.position.z-fpPrev.z)/Math.max(.001,d):0;fpPrev={x:me.position.x,z:me.position.z};
    const bob=Math.sin(mph*1.0)*.012*Math.min(1,sp/6),ads=sc&&fpAim?Math.min(1,(fpZ-1)/Math.max(.15,sc-1)):0;
    V.vm.position.set(-.2*ads+.02,-.27+.06*ads+bob,-.16)}
