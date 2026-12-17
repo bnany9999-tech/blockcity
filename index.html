@@ -3412,7 +3412,7 @@ addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H'){if(running&&!paused&
 addEventListener('pointerdown',()=>{if(SND.ctx&&SND.ctx.state==='suspended')try{SND.ctx.resume()}catch(_){}});
 $('sSnd').onchange=e=>{SET.snd=e.target.checked};$('sMus').onchange=e=>{try{for(const f of e.target.files)SND.mus.list.push({n:f.name.replace(/\.[^.]+$/,''),u:URL.createObjectURL(f)});story('🎵 '+SND.mus.list.length+' Titel geladen – im Auto mit T/B zum Sender „Deine Musik“ schalten.',5)}catch(err){}};$('sVol').oninput=e=>{SET.vol=+e.target.value};
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='o'||(k==='escape'&&($('set').style.display==='flex'||$('shop').style.display==='flex'))){if($('shop').style.display==='flex')closeShop();else openSet();return}
- if(k==='m'&&$('bm').style.display==='flex'){$('bm').style.display='none';paused=false;return}if(paused)return;K[k]=1;if(k===' '||k.startsWith('arrow'))e.preventDefault();if(k===' ')jump();if(k==='g'&&!onFoot&&vk.t==='a')dropBomb();else if(k==='g'){const id=(WP[wi].id==='molo'&&own.molo>0)?'molo':'gren';if((own[id]||0)>0){own[id]--;throwG(id)}else story('Keine Wurfwaffe! Im Waffenladen kaufen.')}if(k==='e'&&!e.repeat)toggleCar();if(k==='r')robShop();if(k==='u')unstick();if(k==='m')openMap();if(k==='j')startBounty();if(k==='q')cycleW(1);{const dg=/^(?:Digit|Numpad)([1-9])$/.exec(e.code||''),n=dg?+dg[1]:(k>='1'&&k<='9'?+k:0);if(n){const w=slotW(n-1);if(w>=0){wi=w;holdW()}}}});
+ if(k==='m'&&$('bm').style.display==='flex'){$('bm').style.display='none';paused=false;return}if(paused)return;K[k]=1;if(k===' '||k.startsWith('arrow'))e.preventDefault();if(k===' ')jump();if(k==='g'&&!onFoot&&vk.t==='a')dropBomb();else if(k==='g'){const id=(WP[wi].id==='molo'&&own.molo!==undefined)?'molo':'gren';if(own[id]!==undefined){throwG(id)}else story('Keine Wurfwaffe! Im Waffenladen kaufen.')}if(k==='e'&&!e.repeat)toggleCar();if(k==='r')robShop();if(k==='u')unstick();if(k==='m')openMap();if(k==='j')startBounty();if(k==='q')cycleW(1);{const dg=/^(?:Digit|Numpad)([1-9])$/.exec(e.code||''),n=dg?+dg[1]:(k>='1'&&k<='9'?+k:0);if(n){const w=slotW(n-1);if(w>=0){wi=w;holdW()}}}});
 addEventListener('keyup',e=>K[e.key.toLowerCase()]=0);
 addEventListener('mousedown',e=>{if(e.target.tagName!=='CANVAS')return;if(e.button===0){mdown=true;try{if(FPV()&&!document.pointerLockElement&&!MOB)e.target.requestPointerLock()}catch(er){}}if(e.button===2){drag=true;camIdle=0}});addEventListener('mouseup',e=>{mdown=false;drag=false});addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('mousemove',e=>{if(drag||(FPV()&&document.pointerLockElement)){camYaw-=e.movementX*.005*SET.sens;camPitch=Math.max(.05,Math.min(1.3,camPitch+e.movementY*.004*SET.sens));camIdle=0}});
@@ -4543,6 +4543,12 @@ try{for(const id in KD){const k=KD[id];if(k&&k.t==='a'&&k.pl==='glider')k.gun=1}
  const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);try{t-=dt;if(t<=0){t=15;const q=sig();if(q!==last){last=q;saveGame()}}}catch(e){}return r};
  try{addEventListener('pagehide',()=>{try{saveGame()}catch(e){}});document.addEventListener('visibilitychange',()=>{try{if(document.hidden)saveGame()}catch(e){}})}catch(e){}}
 {const _g=gunShopUI;gunShopUI=function(){globalThis.__shFirst=1;return _g.apply(this,arguments)}}
+// ===== V259: Wurfwaffen sind unendlich (Vorrat füllt sich sofort wieder) =====
+{const full=()=>{try{for(const k in STK)if(stk[k]<STK[k].max)stk[k]=STK[k].max;for(const w of WP)if(w.stx&&(STX[w.id]===undefined||STX[w.id]<w.stx.max))STX[w.id]=w.stx.max}catch(e){}};
+ const _g=throwG;throwG=function(){full();const r=_g.apply(this,arguments);full();return r};
+ const _x=throwX;throwX=function(){full();const r=_x.apply(this,arguments);full();return r};
+ const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);full();return r};
+ const _t=wpTxt;wpTxt=function(w){const r=_t.apply(this,arguments);try{if(w&&(w.thrown||w.tt||STK[w.id]))return w.n+' ∞'}catch(e){}return r};full()}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
