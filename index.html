@@ -4062,7 +4062,7 @@ ultSync();
   else if(w.sp==='nova'){const L=dwLine(80,1.8,1);if(L.length){const f0=L[0][1];dwN++;const big=dwN%10===0;for(const q of foes.slice()){if(!q.userData.dead&&Math.hypot(q.position.x-f0.position.x,q.position.z-f0.position.z)<(big?9:3.5))dwHit(q,big?200:30,0xffb04a)}if(big)try{boom(f0.position.x,f0.position.z,8,true)}catch(e){}else for(let a=0;a<10;a++)spawn(f0.position.x,f0.position.y+2,f0.position.z,(Math.random()-.5)*7,Math.random()*3,(Math.random()-.5)*7,0xffe14a,.2,.4)}}
  }}catch(e){}return r}}
 // Tagesangebot: zusätzlich 1 Ultra-Legendär pro Tag
-{const _o=dlyOffers;dlyOffers=function(){const out=_o.apply(this,arguments);try{const day=dlyDay();let h=7;for(const c of day){h=Math.imul(h^c.charCodeAt(0),16777619)}const u=DLYU[((h>>>0)%DLYU.length)];if(u&&!out.some(o=>o.w.id===u.id))out.push({w:WIX[u.id],off:0});const i2=(((h>>>0)%DLYU.length)+1+((h>>>11)%(DLYU.length-1)))%DLYU.length,u2=DLYU[i2];if(u2&&!out.some(o=>o.w.id===u2.id))out.push({w:WIX[u2.id],off:0})}catch(e){}return out}}
+{const _o=dlyOffers;dlyOffers=function(){const out=_o.apply(this,arguments);try{const day=dlyDay();let h=7;for(const c of day){h=Math.imul(h^c.charCodeAt(0),16777619)}const u=DLYU[((h>>>0)%DLYU.length)];if(u&&((h>>>9)%10)<3&&!out.some(o=>o.w.id===u.id))out.push({w:WIX[u.id],off:0})}catch(e){}return out}}
 
 // ===== V221: 24 neue Tages-Waffen – Fähigkeiten =====
 {const dn={};let phT=0,lastT=0;
