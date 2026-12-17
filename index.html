@@ -103,7 +103,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 .rs{position:relative!important;overflow:hidden}
 .rs5{background-image:linear-gradient(135deg,#ff4d78,#6e0c33)!important;box-shadow:inset 0 0 10px #ff9ab0aa;border-color:#ff8fab!important}
 .rs6{background-image:linear-gradient(120deg,#3dffe0,#7a5cff,#ff5ce1)!important;box-shadow:inset 0 0 10px #fff9;border-color:#fff!important}
-.rs8{background-image:linear-gradient(120deg,#ff2a2a,#ff8a1f,#ff3d9a,#ffe14a,#ff2a2a)!important;background-size:300% 100%!important;animation:dsg 3s linear infinite;box-shadow:inset 0 0 12px #fffb;border-color:#fff!important}
+.rs8{background-image:linear-gradient(120deg,#7a2cff,#00c8ff,#35ff8a,#ffe14a,#ff3d9a,#7a2cff)!important;background-size:300% 100%!important;animation:dsg 3s linear infinite;box-shadow:inset 0 0 12px #fffb;border-color:#fff!important}
 .rs7{background-image:linear-gradient(120deg,#ff8a1f,#ff3d9a,#ffe14a)!important;box-shadow:inset 0 0 12px #fffb;border-color:#fff!important}
 .rs::before{content:'✦';position:absolute;right:4px;top:2px;font-size:12px;color:#fff;text-shadow:0 0 6px #fff;z-index:4;pointer-events:none}
 .rs:hover{animation:rvg5 1.2s ease-in-out infinite}
@@ -3801,7 +3801,7 @@ addEventListener('keydown',e=>{try{if(e.key&&e.key.toLowerCase()==='v'&&!e.repea
   if(!lt){lt=new T.PointLight(0xffffff,0,7);scene.add(lt)}
   if(!rare){if(lt.intensity>0)lt.intensity=0;if(mats.length)clr();return}
   const d=DTR||dt||.016,t=performance.now()/1000,fp=FPV()&&fpVM&&fpVM.m&&fpVM.vm.visible,src=fp?fpVM.m:handM;
-  if(lv===8){const q1=ELM[w.id],q2=ELM2[w.id];col.setHex(q1?ELEM[q1.e].h:0xff3b3b);if(q2)col.lerp(new T.Color(ELEM[q2.e].h),.5+.5*Math.sin(t*3))}else if(lv===7){col.setHex(0xff8a1f);col.lerp(new T.Color(0xffc04a),.5+.5*Math.sin(t*4))}else if(lv===6){col.setHex(0x3dffe0);col.lerp(new T.Color(0xffffff),.25+.25*Math.sin(t*5))}else{col.setHex(0xff1f1f);col.lerp(new T.Color(0xff6a3a),.5+.5*Math.sin(t*7))}
+  if(lv===8){col.setHSL((t*.3)%1,1,.58)}else if(lv===7){col.setHex(0xff8a1f);col.lerp(new T.Color(0xffc04a),.5+.5*Math.sin(t*4))}else if(lv===6){col.setHex(0x3dffe0);col.lerp(new T.Color(0xffffff),.25+.25*Math.sin(t*5))}else{col.setHex(0xff1f1f);col.lerp(new T.Color(0xff6a3a),.5+.5*Math.sin(t*7))}
   const pul=.55+.45*Math.sin(t*(lv===5?9:6));
   // Leuchten der Waffenteile
   if(!mats.length||mats.src!==src){clr();src.traverse(o=>{const m=o.material;if(m&&m.emissive&&!mats.includes(m)){if(m.userData.e0===undefined){m.userData.e0=m.emissive.getHex();m.userData.i0=m.emissiveIntensity===undefined?1:m.emissiveIntensity}mats.push(m)}});mats.src=src}
@@ -3910,11 +3910,11 @@ function dlyOpen(){
   const gr=document.createElement('div');gr.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:max(190px,26vh);grid-auto-flow:dense;gap:10px';const bt=dlyBought();
   const offs=dlyOffers().slice().sort((a,b)=>rr(b.w)-rr(a.w));
   for(const {w,off} of offs){const R=rr(w),c=RC[R]||RC[2],pr=Math.round(w.dp*(100-off)/100/10)*10,sold=bt.includes(w.id),has=own[w.id]!==undefined,d=document.createElement('div');d.className='dsc';
-   d.style.cssText='--c:'+c[0]+';background:radial-gradient(circle at 50% 38%,'+c[0]+' 0,'+c[1]+' 80%);'+(R>=4?'grid-column:span 2;grid-row:span 2;':'')+(R===8?'background:linear-gradient(135deg,#ff2a2a,#ff8a1f,#ff3d9a,#ffe14a,#ff2a2a)!important;background-size:300% 300%!important;animation:dsg 3.5s linear infinite;':'');
+   d.style.cssText='--c:'+c[0]+';background:radial-gradient(circle at 50% 38%,'+c[0]+' 0,'+c[1]+' 80%);'+(R>=4?'grid-column:span 2;grid-row:span 2;':'')+(R===8?'background:linear-gradient(135deg,#7a2cff,#00c8ff,#35ff8a,#ffe14a,#ff3d9a,#7a2cff)!important;background-size:300% 300%!important;animation:dsg 3.5s linear infinite;':'');
    const im=document.createElement('img');im.src=HBI[w.id]||'';d.appendChild(im);
    const nm=document.createElement('div');nm.className='nm';nm.innerHTML='<b></b><span></span>';nm.firstChild.textContent=w.n;nm.lastChild.textContent='$ '+pr+(off?'  (−'+off+'%)':'');d.appendChild(nm);
    if(off){const tg=document.createElement('div');tg.className='tg';tg.textContent='−'+off+' %';d.appendChild(tg)}
-   if(R===8){const tg=document.createElement('div');tg.className='tg';tg.style.cssText+=';background:linear-gradient(90deg,#ff2a2a,#ffe14a);color:#000';tg.textContent='💥 ULTRA-LEGENDÄR';d.appendChild(tg)}else if(R===4&&!off){const tg=document.createElement('div');tg.className='tg';tg.textContent='★ FEATURED';d.appendChild(tg)}
+   if(R===8){const tg=document.createElement('div');tg.className='tg';tg.style.cssText+=';background:linear-gradient(90deg,#7a2cff,#00c8ff,#35ff8a);color:#fff;text-shadow:0 0 4px #000';tg.textContent='💥 ULTRA-LEGENDÄR';d.appendChild(tg)}else if(R===4&&!off){const tg=document.createElement('div');tg.className='tg';tg.textContent='★ FEATURED';d.appendChild(tg)}
    if(sold){const o=document.createElement('div');o.className='own';o.textContent='HEUTE GEKAUFT';d.appendChild(o)}else if(has){const tg=document.createElement('div');tg.className='tg';tg.style.cssText+=';left:auto;right:6px;background:#9dff9d';tg.textContent='IM BESITZ';d.appendChild(tg)}
    d.onclick=()=>detail(w,off,pr,draw);gr.appendChild(d)}
   W.appendChild(gr);const ft=document.createElement('div');ft.style.cssText='margin-top:12px;font:12px Arial,sans-serif;color:#9ab;text-align:center';ft.textContent='Exklusive Waffen – nur hier erhältlich. Das Angebot wechselt jeden Tag um Mitternacht.';W.appendChild(ft);ov.appendChild(W)};
@@ -3922,14 +3922,14 @@ function dlyOpen(){
 function dlyBtn(){const b=document.createElement('button');b.textContent='📅 TAGES-SHOP';b.style.cssText='white-space:nowrap;font-size:12px;padding:5px 10px;border-radius:5px;border:0;cursor:pointer;color:#fff;font-weight:bold;background:linear-gradient(90deg,#1fa86a,#e0a02f);margin-left:4px';b.onclick=()=>dlyOpen();return b}
 {const _t=trBtn;trBtn=function(){const s=document.createElement('span');s.style.cssText='display:inline-flex;align-items:center';s.appendChild(_t.apply(this,arguments));s.appendChild(dlyBtn());return s}}
 // ===== V216: Ultra-Legendär (nur Tages-Shop, Doppel-Element) =====
-RAR.push({n:'Ultra-Legendär',c:'#ff3b3b'});GRR.push('#ff3b3b,#5a0c0c');
+RAR.push({n:'Ultra-Legendär',c:'#b46bff'});GRR.push('#7a2cff,#1a0840');
 const ELM2={};
 const DLYU=[
- {id:'du1',n:'Dampfhydra',cls:'lmg',dmg:16,cd:.085,spr:.05,mag:150,rl:4,dp:150000,mc:'#c04a2a',ec:0xff7a2a,els:['fire','water'],sp:'steam',desc:'Doppel-Element 🔥 Feuer + 💧 Wasser. Jeder 8. Schuss lässt eine Dampfwolke platzen: 9 m Radius, Schaden und Verlangsamung.',
+ {id:'du1',n:'Dampfhydra',cls:'lmg',dmg:16,cd:.085,spr:.05,mag:150,rl:4,dp:150000,mc:'#4a2a7a',ec:0x4adfff,els:['fire','water'],sp:'steam',desc:'Doppel-Element 🔥 Feuer + 💧 Wasser. Jeder 8. Schuss lässt eine Dampfwolke platzen: 9 m Radius, Schaden und Verlangsamung.',
   pt:k=>[[0,0,12,3.6,2.6,'b'],[12,-.6,9,1,1,'m'],[12,.8,9,1,1,'m'],[12,2.2,9,1,1,'m'],[21,-1,1,4.6,3.6,'a'],[5,3.6,4,4.4,3.2,'g'],[-7,.3,7,3.4,1.6,'f'],[1,3.6,2,3.8,1.5,'f'],[8,-2.4,4,1.6,2,'e'],[-2,-2.4,6,1.6,2,'e']]},
- {id:'du2',n:'Gaia-Donnerlanze',cls:'dmr',dmg:70,cd:.4,spr:.004,mag:8,rl:2.4,dp:180000,mc:'#3a8a4a',ec:0xc04dff,els:['nature','energy'],sp:'gaia',desc:'Doppel-Element 🌿 Natur + ⚡ Energie. Blitze springen auf 3 weitere Gegner über, jeder Treffer heilt dich.',
+ {id:'du2',n:'Gaia-Donnerlanze',cls:'dmr',dmg:70,cd:.4,spr:.004,mag:8,rl:2.4,dp:180000,mc:'#2a4a8a',ec:0xc04dff,els:['nature','energy'],sp:'gaia',desc:'Doppel-Element 🌿 Natur + ⚡ Energie. Blitze springen auf 3 weitere Gegner über, jeder Treffer heilt dich.',
   pt:k=>[[0,0,10,2.8,1.8,'b'],[10,.4,12,1.6,1.4,'m'],[22,.7,3,.9,.9,'e'],[-6,.2,7,3.2,1.5,'f'],[1,2.8,2,4,1.5,'f'],[3,-2.4,8,2,1.6,'s'],[4,0,5,.5,5,'a'],[8,0,5,.5,4.4,'e'],[12,-1,6,.5,3.4,'a']]},
- {id:'du3',n:'Novaschmelzer',cls:'enrg',dmg:34,cd:.25,spr:.008,mag:20,rl:2.2,dp:220000,mc:'#ff5a3a',ec:0xffe14a,els:['fire','energy'],sp:'nova',desc:'Doppel-Element 🔥 Feuer + ⚡ Energie. Jeder Treffer zündet eine Mini-Nova, jeder 10. Schuss eine riesige Explosion.',
+ {id:'du3',n:'Novaschmelzer',cls:'enrg',dmg:34,cd:.25,spr:.008,mag:20,rl:2.2,dp:220000,mc:'#3a2a6a',ec:0xff3dd0,els:['fire','energy'],sp:'nova',desc:'Doppel-Element 🔥 Feuer + ⚡ Energie. Jeder Treffer zündet eine Mini-Nova, jeder 10. Schuss eine riesige Explosion.',
   pt:k=>[[0,0,9,3.2,2.4,'b'],[9,-1,6,5.2,5.2,'e'],[9,-1.4,.8,6,6,'a'],[15,-1.4,.8,6,6,'a'],[3,-2.6,4,1.6,1.6,'e'],[1,3.2,2,4,1.5,'f'],[-4,.4,4,2.4,1.8,'m'],[5,3.2,3,1,2.8,'a']]}];
 function ultMake(){for(const d of DLYU){if(WIX[d.id])continue;const b=WCB[d.cls],i=WP.length;
   const w=Object.assign({},b,{id:d.id,n:d.n,cls:d.cls,tier:3,rar:8,dly:1,ultra:1,price:0,dp:d.dp,mc:d.mc,ec:d.ec,sp:d.sp,els:d.els,desc:d.desc,dmg:d.dmg,cd:d.cd,spr:d.spr,sub:''});
