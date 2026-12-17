@@ -2689,7 +2689,7 @@ function summon(g){const w=g.kx,p=g.m.position,tier=Math.min(2,Math.max(0,(w.tie
  }catch(e){}return r}}
 {const _wi2=wIcon;wIcon=function(w){if(!(w&&w.tt==='su'))return _wi2.apply(this,arguments);const c=document.createElement('canvas');c.width=36;c.height=24;const x=c.getContext('2d');if(!x)return '';const col=hexc(w.col);x.fillStyle=col;x.beginPath();x.arc(18,12,10,0,6.3);x.fill();x.strokeStyle='#ffd21f';x.lineWidth=2;x.beginPath();x.arc(18,12,10,0,6.3);x.stroke();x.fillStyle='#ffffff';x.beginPath();x.moveTo(18,5);x.lineTo(20,10);x.lineTo(25,10);x.lineTo(21,13);x.lineTo(23,18);x.lineTo(18,15);x.lineTo(13,18);x.lineTo(15,13);x.lineTo(11,10);x.lineTo(16,10);x.fill();return c.toDataURL()}}
 // ===== V152: Block-Welt-Set (Holz bis Diamant), TNT-Blöcke, Grubenlore =====
-{const _c=wCol;wCol=function(w,r){if(w&&w.mc&&(r==='g'||r==='m'||r==='a'))return w.mc;return _c(w,r)}}
+{const _c=wCol;wCol=function(w,r){if(w&&w.mc&&(r==='g'||r==='m'||r==='a'||(r==='e'&&(w.lbv===5||w.lbv===7))))return w.mc;return _c(w,r)}}
 {const MATS=[['Holz','#9a6a34',0,1],['Stein','#8c8c8c',0,1.1],['Eisen','#e6e6ea',1,1.35],['Gold','#ffd21f',1,1.2],['Diamant','#4de8e0',2,1.9]],
  TOOLS=[['Schwert','sword',[14,.45,60],1],['Axt','axe',[18,.7,70],1],['Spitzhacke','pick',[16,.55,60],1]];
  const mk=(n,tier,sub,dmg,cd,price,mc)=>{const i=WP.length,id='w'+i.toString(36),w={id,n,cls:'mel',tier,v:.5,k:i%4,melee:1,sub,dmg,cd,price,mc};WP.push(w);WIX[id]=w;WC[id]='mel';return w};
@@ -3553,7 +3553,7 @@ function lbDesc(w){if(w.lbv===7)return '<div style="font-size:11px;margin:4px 0;
 function lbMakeVariants(){try{rr(WP[1])}catch(e){}
  const bases=WP.filter(w=>!w.lbv&&w.id!=='fist'&&w.cls!=='thr'&&w.rar===4);
  for(const b of bases){for(const lv of[5,6,7]){const id=b.id+(lv===5?'m':lv===6?'x':'c');if(WIX[id])continue;const m=lv===5,ch=lv===7;
-  const w=Object.assign({},b,{id,n:b.n+(m?' (Mythisch)':ch?' (Chromatisch)':' (Exotisch)'),lbv:lv,rar:lv,price:0,mc:m?'#ff3b6b':ch?'#ff8a1f':'#38ffe0',base:b.id});
+  const w=Object.assign({},b,{id,n:b.n+(m?' (Mythisch)':ch?' (Chromatisch)':' (Exotisch)'),lbv:lv,rar:lv,price:0,mc:m?'#ff2a2a':ch?'#ff8a1f':'#38ffe0',base:b.id});
   delete w.b0;delete w.mods;delete w.dmg0;if(b.dmg)w.dmg=Math.round(b.dmg*(m?1.45:ch?3.2:2.1));if(b.cd)w.cd=Math.max(.04,+(b.cd*(m?.85:ch?.5:.65)).toFixed(3));
   WP.push(w);WIX[id]=w;WC[id]=WC[b.id];if(MAG[b.id]!==undefined)MAG[id]=MAG[b.id];if(MAGT[b.id]!==undefined)MAGT[id]=MAGT[b.id];if(WPART2[b.id])WPART2[id]=WPART2[b.id];
   try{if(INSP[b.n])INSP[w.n]=INSP[b.n]}catch(e){}
@@ -3759,8 +3759,8 @@ let fpAim=false,fpZ=1,fpSens0=null,fpT=performance.now(),fpVM=null,fpPrev=null,f
 function fpScope(w){try{if(!w||w.id==='fist'||w.melee||w.cls==='thr'||w.id==='gren'||w.id==='molo')return 0;const m=WM[w.id],id=m&&m.opt;if(!id||!MID[id])return 1.22;const v=MID[id].vis||id;return v==='o4'?3.6:v==='o3'?2.2:1.45}catch(e){return 0}}
 function fpLock(){try{if(FPV()&&!document.pointerLockElement&&!MOB&&running&&!paused)ren.domElement.requestPointerLock()}catch(e){}}
 function fpZoomStep(){const n=performance.now(),dt=Math.min(.1,(n-fpT)/1000);fpT=n;let t=1;try{if(fpAim&&FPV()){const sc=fpScope(curW());if(sc)t=sc;else fpAim=false}else fpAim=false}catch(e){}fpZ+=(t-fpZ)*Math.min(1,dt*11);if(Math.abs(fpZ-t)<.002)fpZ=t;return Math.max(1,fpZ)}
-addEventListener('mousedown',e=>{try{if(e.target!==ren.domElement)return;fpLock();if(!FPV())return;const sc=fpScope(curW());if(!sc)return;if(e.button===0){fpAim=true;e.stopImmediatePropagation();e.preventDefault()}else if(e.button===2){mdown=true;e.stopImmediatePropagation();e.preventDefault()}}catch(er){}},true);
-addEventListener('mouseup',e=>{try{if(e.button===0&&fpAim){fpAim=false;e.stopImmediatePropagation()}else if(e.button===2&&FPV()&&fpScope(curW())){mdown=false;e.stopImmediatePropagation()}}catch(er){}},true);
+addEventListener('mousedown',e=>{try{if(e.target!==ren.domElement)return;fpLock();if(!FPV())return;const sc=fpScope(curW());if(!sc)return;if(e.button===2){fpAim=true;e.stopImmediatePropagation();e.preventDefault()}}catch(er){}},true);
+addEventListener('mouseup',e=>{try{if(e.button===2&&fpAim){fpAim=false;e.stopImmediatePropagation()}}catch(er){}},true);
 addEventListener('keydown',e=>{try{if(e.key&&e.key.toLowerCase()==='v'&&!e.repeat)setTimeout(fpLock,40);else fpLock()}catch(er){}},true);
 {const _w=weatherUpdate;weatherUpdate=function(dt){_w.apply(this,arguments);
  try{const FP=FPV()&&running,d=DTR||dt||.016,sc=FP?fpScope(curW()):0;
@@ -3796,7 +3796,7 @@ addEventListener('keydown',e=>{try{if(e.key&&e.key.toLowerCase()==='v'&&!e.repea
   if(!lt){lt=new T.PointLight(0xffffff,0,7);scene.add(lt)}
   if(!rare){if(lt.intensity>0)lt.intensity=0;if(mats.length)clr();return}
   const d=DTR||dt||.016,t=performance.now()/1000,fp=FPV()&&fpVM&&fpVM.m&&fpVM.vm.visible,src=fp?fpVM.m:handM;
-  if(lv===7)col.setHSL((t*.35)%1,1,.55);else if(lv===6){col.setHex(0x3dffe0);col.lerp(new T.Color(0xffffff),.25+.25*Math.sin(t*5))}else{col.setHex(0xff4d78);col.lerp(new T.Color(0xff9a1f),.5+.5*Math.sin(t*7))}
+  if(lv===7){col.setHex(0xff8a1f);col.lerp(new T.Color(0xffc04a),.5+.5*Math.sin(t*4))}else if(lv===6){col.setHex(0x3dffe0);col.lerp(new T.Color(0xffffff),.25+.25*Math.sin(t*5))}else{col.setHex(0xff1f1f);col.lerp(new T.Color(0xff6a3a),.5+.5*Math.sin(t*7))}
   const pul=.55+.45*Math.sin(t*(lv===5?9:6));
   // Leuchten der Waffenteile
   if(!mats.length||mats.src!==src){clr();src.traverse(o=>{const m=o.material;if(m&&m.emissive&&!mats.includes(m)){if(m.userData.e0===undefined){m.userData.e0=m.emissive.getHex();m.userData.i0=m.emissiveIntensity===undefined?1:m.emissiveIntensity}mats.push(m)}});mats.src=src}
@@ -3804,7 +3804,7 @@ addEventListener('keydown',e=>{try{if(e.key&&e.key.toLowerCase()==='v'&&!e.repea
   // Lichtschein
   src.getWorldPosition(wp);lt.position.copy(wp);lt.color.copy(col);lt.intensity=(lv===7?1.7:1.2)*(.6+pul*.7);
   // Funken
-  pT-=d;if(pT<=0){pT=lv===7?.035:.06;const n=lv===7?2:1;for(let i=0;i<n;i++){const c=lv===7?new T.Color().setHSL((t*.35+Math.random()*.3)%1,1,.6):col;spawn(wp.x+(Math.random()-.5)*.5,wp.y+(Math.random()-.5)*.3,wp.z+(Math.random()-.5)*.5,(Math.random()-.5)*.8,.6+Math.random()*1.1,(Math.random()-.5)*.8,c.getHex(),lv===5?.1:.07,.5+Math.random()*.45)}}
+  pT-=d;if(pT<=0){pT=lv===7?.035:.06;const n=lv===7?2:1;for(let i=0;i<n;i++){const c=col;spawn(wp.x+(Math.random()-.5)*.5,wp.y+(Math.random()-.5)*.3,wp.z+(Math.random()-.5)*.5,(Math.random()-.5)*.8,.6+Math.random()*1.1,(Math.random()-.5)*.8,c.getHex(),lv===5?.1:.07,.5+Math.random()*.45)}}
  }catch(e){}}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
