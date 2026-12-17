@@ -1961,7 +1961,7 @@ const WMC={};function wMat(w,r){const c=wCol(w,r),k=c;if(!WMC[k])WMC[k]=r==='e'?
 function gunMesh(id){const w=WIX[id];if(!w)return null;const g=new T.Group();
  if(id==='gren'||id==='molo'){const m=new T.Mesh(box,M(id==='molo'?0xcc6a1a:0x2f5d2f));const d=id==='molo'?[.12,.28,.12]:[.14,.14,.14];m.scale.set(d[0],d[1],d[2]);m.position.set(0,-.82,0);return m}
  const ps=wParts(w);if(!ps)return null;const u=.05;
- for(const p of ps){const m=new T.Mesh(box,wMat(w,p[5]));m.scale.set(p[4]*u,p[3]*u,p[2]*u);m.position.set(0,-(p[1]+p[3]/2)*u,(p[0]+p[2]/2)*u);g.add(m)}
+ for(const p of ps){const m=new T.Mesh(box,wMat(w,p[5]));m.userData.role=p[5];m.scale.set(p[4]*u,p[3]*u,p[2]*u);m.position.set(0,-(p[1]+p[3]/2)*u,(p[0]+p[2]/2)*u);g.add(m)}
  g.rotation.x=w.melee?.9:Math.PI/2;g.position.set(0,-.7,.14);g.userData.hand=w.melee?0:-.2;return g}
 holdW=function(){const a=me.userData.arms[1];if(handM){a.remove(handM);handM=null}const m=gunMesh(curW().id);a.rotation.z=m&&m.userData.hand||0;if(m){a.add(m);handM=m}};
 function wIcon(w){const c=document.createElement('canvas');c.width=36;c.height=24;const x=c.getContext('2d');
@@ -3782,7 +3782,7 @@ addEventListener('keydown',e=>{try{if(e.key&&e.key.toLowerCase()==='v'&&!e.repea
    const mkA=x=>{const g=new T.Group();g.position.set(x,1.75,0);const m=new T.Mesh(amG,M(0xff8a1a));m.position.y=-.4;g.add(m);const h=new T.Mesh(new T.BoxGeometry(.2,.2,.24),M(skins[0]));h.position.y=-.86;g.add(h);sh.add(g);return g};
    fpVM={vm,gun:mkA(-.4),sup:mkA(.4),m:null,key:'',x:0,y:0};cam.add(vm);scene.add(cam)}
   const V=fpVM;V.vm.visible=!!FP&&!(so>.6);
-  if(FP){const A=me.userData.arms;V.gun.rotation.x=A[1].rotation.x;V.gun.rotation.z=-A[1].rotation.z;V.sup.rotation.x=A[0].rotation.x;V.sup.rotation.z=-A[0].rotation.z;
+  if(FP){const A=me.userData.arms;V.gun.rotation.order='YXZ';V.sup.rotation.order='YXZ';V.gun.rotation.x=A[1].rotation.x;V.gun.rotation.y=-A[1].rotation.y;V.gun.rotation.z=-A[1].rotation.z;V.sup.rotation.x=A[0].rotation.x;V.sup.rotation.y=-A[0].rotation.y;V.sup.rotation.z=-A[0].rotation.z;
    const k=handM?handM.uuid:'';if(k!==V.key){V.key=k;if(V.m){V.gun.remove(V.m);V.m=null}if(handM){V.m=handM.clone();V.gun.add(V.m)}}
    if(V.m&&handM){V.m.position.copy(handM.position);V.m.rotation.copy(handM.rotation)}
    const sp=fpPrev?Math.hypot(me.position.x-fpPrev.x,me.position.z-fpPrev.z)/Math.max(.001,d):0;fpPrev={x:me.position.x,z:me.position.z};
@@ -4130,7 +4130,7 @@ const BCREC={pist:.75,rev:1,smg:.35,ar:.5,shot:1.1,dmr:.8,snip:1.2,lmg:.3,enrg:.
   if(id!==u.wid){u.wid=id;u.dr=1}u.dr=Math.max(0,(u.dr||0)-dt/.45);
   const posing=aim&&!air&&!u.pas&&!u.clm&&rl<0&&BCPOSE[cl];
   if(posing){const P=BCPOSE[cl];a1=P[0];a0=P[1];z0=P[2];z1=P[3];
-   const k=BCREC[cl]||.55,rc=u.rc||0;a1+=rc*(.55*(k/.55));a0+=rc*(.4*(k/.55));
+   z1=P[3]-.38;const k=BCREC[cl]||.55,rc=u.rc||0;a1+=rc*(.55*(k/.55));a0+=rc*(.4*(k/.55));
    if(rc>.02&&handM&&!w.melee)handM.position.z=.14-.1*k*rc;else if(handM&&!w.melee&&handM.position.z!==.14)handM.position.z+=(.14-handM.position.z)*Math.min(1,dt*20);
    if(cl==='lmg'||cl==='smg')a1+=(Math.random()-.5)*.03*rc;
    const br=Math.sin(tt*1.7)*.012*(1-run),sw=(u.ca||0);a1+=br+Math.cos(ph*2)*.012*sw;a0+=br-Math.cos(ph*2)*.012*sw;z1+=Math.sin(ph)*.025*sw;z0+=Math.sin(ph)*.02*sw}
@@ -4140,7 +4140,7 @@ const BCREC={pist:.75,rev:1,smg:.35,ar:.5,shot:1.1,dmr:.8,snip:1.2,lmg:.3,enrg:.
   if(u.dr>0&&cl!=='fist'){const d=sm(u.dr);a1+=d*.95;a0+=d*.85;z0-=d*.3}
   // Nachladen-Varianten
   if(rl>=0&&aim){if(cl==='shot'){a0=-.95+Math.sin(rl*Math.PI*8)*.28;z0=.55;a1=-1.15;z1=-.15}
-   else if(cl==='dmr'||cl==='snip'){const t=rl;a1=-1.2;z1=-.1;a0=t<.25?mx(-1.45,-.9,t/.25):t<.75?-.9+Math.sin((t-.25)/.5*Math.PI*2)*.35:mx(-.9,-1.45,(t-.75)/.25);z0=.5}}
+   }
   // Wurf
   if(u.thr&&cl==='thr'){const t=(nw-u.thr)/550;if(t<1){rate=60;a1=t<.4?mx(-.95,-2.9,t/.4):mx(-2.9,-.5,(t-.4)/.2);z1=-.15;a0=-.7;z0=.4}}
   // Schlag (Nahkampf-Waffe + Fäuste)
@@ -4156,13 +4156,52 @@ const BCREC={pist:.75,rev:1,smg:.35,ar:.5,shot:1.1,dmr:.8,snip:1.2,lmg:.3,enrg:.
   if(u.fl>0){const f=u.fl;a0-=f*.5;a1-=f*.35;z0+=f*.2;z1-=f*.2}
   // Glätten
   const S=u.s2||(u.s2=[a0,a1,z0,z1]),k=Math.min(1,dt*rate);S[0]+=(a0-S[0])*k;S[1]+=(a1-S[1])*k;S[2]+=(z0-S[2])*k;S[3]+=(z1-S[3])*k;
-  A[0].rotation.x=S[0];A[1].rotation.x=S[1];A[0].rotation.z=S[2];A[1].rotation.z=S[3]+hand;
+  A[0].rotation.order='YXZ';A[1].rotation.order='YXZ';const f0=cl01(-S[0]/1.2),f1=cl01(-S[1]/1.2);
+  A[0].rotation.x=S[0];A[0].rotation.y=S[2]*.75*f0;A[0].rotation.z=S[2]*(1-f0);
+  A[1].rotation.x=S[1];A[1].rotation.y=S[3]*f1;A[1].rotation.z=S[3]*(1-f1);
+  if(handM){handM.rotation.order='ZXY';handM.rotation.z=handM.userData.hand?-S[3]*f1:0}
   const dip=(u.ld||0)*.14+(u.fl||0)*.05;
   if(dip>0){for(const q of u.bp)q[0].position.y-=dip;A[0].position.y-=dip;A[1].position.y-=dip;L[0].scale.y*=1-(u.ld||0)*.18;L[1].scale.y*=1-(u.ld||0)*.18}
   }catch(e){}}}
 
 // zweite Fähigkeit (Epische/Legendäre Tages-Waffen): Effekte laufen ein zweites Mal ohne neuen Schuss
 {const _g2=fire;fire=function(){const w=curW(),n0=bul.length;const r=_g2.apply(this,arguments);try{if(w&&w.sp2&&w.dly&&!w.ultra&&onFoot&&own[w.id]!==undefined&&bul.length>n0){try{globalThis.__dwE1(w,w.sp2)}catch(e){}try{globalThis.__dwE2(w,w.sp2,true)}catch(e){}}}catch(e){}return r}}
+
+// ===== V228: Echter Magazinwechsel beim Nachladen =====
+{const MD={pist:[1.5,3.4,2.2],smg:[1.6,4.6,2.4],ar:[1.8,4.4,2.6],dmr:[1.8,3.4,2.6],snip:[1.6,3,2.4],enrg:[1.8,3.6,2.6],lmg:[2.4,4.8,3]},U=.05,cl01=x=>Math.max(0,Math.min(1,x)),sm=x=>x*x*(3-2*x);
+ let ms=null,dropped=false,falls=[],fpMn=null;const mat=M(0x2a2a32),mat2=M(0xc9a24a);
+ const mkMag=d=>{const m=new T.Mesh(box,mat);m.scale.set(d[0]*U,d[1]*U,d[2]*U);const t=new T.Mesh(box,mat2);t.scale.set(1.02,.08,1.02);t.position.y=.5;m.add(t);m.visible=false;return m};
+ const build=()=>{try{
+   if(ms){try{ms.hand.parent&&ms.hand.parent.remove(ms.hand)}catch(e){}}ms=null;fpMn=null;
+   const w=curW();if(!w||w.melee||w.rpg||!MD[w.cls]||!handM)return;const ps=wParts(w);if(!ps||!ps.length)return;const b=ps[0],d=MD[w.cls].slice();d[0]=Math.min(d[0],b[4]*.85);
+   const zc=(b[0]+b[2]*.42)*U,yb=-(b[3]+d[1]/2)*U,g=handM.children.filter(c=>c.userData&&c.userData.role==='g');
+   const out=mkMag(d),inn=mkMag(d),hand=mkMag(d);out.position.set(0,yb,zc);inn.position.set(0,yb,zc);handM.add(out);handM.add(inn);
+   hand.position.set(0,-.86,.07);me.userData.arms[0].add(hand);
+   ms={out,inn,hand,d,g,yb,zc,hasG:g.length>0};}catch(e){ms=null}};
+ {const _h=holdW;holdW=function(){const r=_h.apply(this,arguments);build();dropped=false;return r}}
+ const wpos=new T.Vector3();
+ {const _wu=weatherUpdate;weatherUpdate=function(dt){const r=_wu.apply(this,arguments);try{
+  const d=DTR||dt||.016;
+  // herabfallende Magazine
+  for(let i=falls.length-1;i>=0;i--){const f=falls[i];f.t+=d;f.vy-=14*d;f.m.position.x+=f.vx*d;f.m.position.y+=f.vy*d;f.m.position.z+=f.vz*d;f.m.rotation.x+=f.rx*d;f.m.rotation.z+=f.rz*d;
+   const gy=H(f.m.position.x,f.m.position.z)+.08;if(f.m.position.y<gy){f.m.position.y=gy;f.vy=0;f.vx*=.5;f.vz*=.5;f.rx=f.rz=0}
+   if(f.t>4){scene.remove(f.m);falls.splice(i,1)}}
+  if(!ms)return;const w=curW(),rl=typeof RL!=='undefined'&&RL.t>0&&RL.id===(w&&w.id)&&MAGT[RL.id]?Math.max(0,Math.min(1,1-RL.t/MAGT[RL.id])):-1;
+  const A0=me.userData.arms[0];
+  if(rl<0){ms.out.visible=ms.inn.visible=ms.hand.visible=false;for(const c of ms.g)c.visible=true;dropped=false}
+  else{
+   // altes Magazin gleitet raus
+   ms.out.visible=!ms.hasG&&rl>.1&&rl<.22;if(ms.out.visible)ms.out.position.y=ms.yb-sm(cl01((rl-.1)/.12))*ms.d[1]*U*1.2;
+   if(rl>=.22&&!dropped){dropped=true;handM.updateMatrixWorld(true);const m=mkMag(ms.d);m.visible=true;try{handM.localToWorld(wpos.set(0,ms.yb-ms.d[1]*U*1.2,ms.zc))}catch(e){const Q=pp().position;wpos.set(Q.x,Q.y+.9,Q.z)}m.position.copy(wpos);m.rotation.y=me.rotation.y;scene.add(m);falls.push({m,t:0,vx:(Math.random()-.5)*.8,vy:-.5,vz:(Math.random()-.5)*.8,rx:(Math.random()-.5)*5,rz:(Math.random()-.5)*5})}
+   for(const c of ms.g)c.visible=rl<.22||rl>.8;
+   // neues Magazin in der Hand
+   ms.hand.visible=rl>=.36&&rl<.72;
+   // Einschieben
+   ms.inn.visible=rl>=.72&&rl<.8;if(ms.inn.visible)ms.inn.position.y=ms.yb-(1-sm(cl01((rl-.72)/.08)))*ms.d[1]*U*1.3}
+  // Ego-Sicht: Kopien synchronisieren
+  if(fpVM&&fpVM.m&&handM&&fpVM.vm.visible){const a=handM.children,b=fpVM.m.children;for(let i=0;i<a.length&&i<b.length;i++){b[i].visible=a[i].visible;b[i].position.copy(a[i].position)}
+   if(!fpMn||fpMn.parent!==fpVM.sup){fpMn=mkMag(ms.d);fpMn.position.set(0,-.86,.07);fpVM.sup.add(fpMn)}fpMn.visible=ms.hand.visible}
+  }catch(e){}return r}}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
