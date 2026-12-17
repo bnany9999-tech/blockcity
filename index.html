@@ -2044,8 +2044,8 @@ function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL'
   gr.scrollTop=sc};
  const act=ix=>{const w=WP[ix],has=own[w.id]!==undefined,eq=HB.indexOf(ix);
   if(!has){if(w.lbv){story('🔒 '+w.n+(w.lbv===7?' kannst du nur craften (Mythisch + Exotisch)!':' gibt es nur in den Kisten!'),3);return}if(money<w.price){story('Nicht genug Geld!');return}money-=w.price;own[w.id]=Infinity;if(!hbPlace(ix))story('Ausrüstung voll – '+w.n+' liegt im Lager.',3);hbSig=''}
-  else if(eq>=0){if(eq===0)return;HB[eq]=-1;if(wi===ix){wi=0;holdW()}hbSig=''}
-  else{HB[selS]=ix;hbSig=''}R()};
+  else if(eq>=0){if(eq===0&&ix===0)return;HB[eq]=eq===0?0:-1;if(wi===ix){wi=HB[0]>=0?HB[0]:0;holdW()}hbSig=''}
+  else{if(selS===0&&!w.melee){story('Auf Slot 1 (Hand) passen nur Nahkampfwaffen. Wähle einen anderen Slot.',3);return}HB[selS]=ix;hbSig=''}R()};
  R()}
 {const _cs=closeShop;closeShop=function(){try{modRevert()}catch(e){}lkClose();try{$('shT').style.display='';$('shM').style.display=''}catch(e){}return _cs.apply(this,arguments)}}
 $('shC').onclick=()=>closeShop();
@@ -4697,6 +4697,9 @@ try{for(const[id]of NBt)PROF[id]=PROF.boat||PROF.yacht}catch(e){}
 {const _tk=take;take=function(v,src){let m0=null,m1=null;try{if(v&&v.userData&&KD[v.userData.id]&&KD[v.userData.id].t==='s'){m0=v.children[0]&&v.children[0].material;m1=v.children[1]&&v.children[1].material}}catch(e){}const r=_tk.apply(this,arguments);try{if(m0&&skin&&skin.children[0]&&vk&&vk.t==='s'){skin.children[0].material=m0;if(m1&&skin.children[1])skin.children[1].material=m1;if(typeof v.userData.color==='number')curCol=v.userData.color}}catch(e){}return r}}
 // Boote aus dem Lager / vom Autohaus starten im Hafen
 {const _cv=callVeh;callVeh=function(id){const k=KD[id];if(k&&k.t==='s'&&running&&!paused&&pdead<=0&&onFoot&&!PS.u&&!railRide&&ownV[id]!==undefined){if(globalThis.__cvT&&performance.now()-globalThis.__cvT<2500){story('Einen Moment …',1);return}let hs=harborBoatSpot();if(!hs)hs=boatSpot(me.position.x,me.position.z);if(!hs){story('Kein Wasser und kein Hafen in der Nähe – bring dein Boot später zum Meer.',4);return}globalThis.__cvT=performance.now();const col=vcolOf(id),v=mkKind(id,col);Object.assign(v.userData,{id,color:col});v.position.set(hs.x,WL,hs.z);v.rotation.y=hs.a;GOING=1;try{take(v,'park')}finally{GOING=0}stolen=Math.max(0,stolen-1);story(k.n+(hs.harbor?' liegt im Hafen bereit – los geht\'s!':' liegt im Wasser bereit – los geht\'s!'),3);return}return _cv.apply(this,arguments)}}
+// ===== V264: Slot 1 (Hand) nur mit Nahkampfwaffen tauschbar =====
+{const _hl=hbLoad;hbLoad=function(a){_hl.apply(this,arguments);try{const ix=WP.findIndex(w=>w.id===a[0]);if(ix>0&&WP[ix].melee&&own[WP[ix].id]!==undefined&&HB.indexOf(ix)<0)HB[0]=ix;else HB[0]=0}catch(e){HB[0]=0}}
+ const _uh=updHotbar;updHotbar=function(){if(HB[0]<0||HB[0]===undefined||(HB[0]>0&&!(WP[HB[0]]&&WP[HB[0]].melee)))HB[0]=0;return _uh.apply(this,arguments)}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
