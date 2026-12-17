@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:,">
 <title>Blockcity VI</title>
+<meta name="claude:search" content="Blockcity VI is a 3D voxel open-world action game in the browser, in the style of GTA. You drive cars, boats and planes, fight with many weapons, rob shops and banks, follow a long story and explore endless cities and biomes. Also known as a blocky sandbox crime game.">
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
@@ -2781,7 +2782,7 @@ const TR={st:'idle',peer:null,my:null,their:null,an:0,bn:0,ts:0};OL.trn=0;
 const trName=u=>{for(const e of OL.rem.values())if(e.u===u)return e.name;return 'Spieler'};
 function trSend(to,st,o){OL.trm=Object.assign({n:++OL.trn,to,st},o||{},{t:performance.now()});try{olSend()}catch(e){}return OL.trm.n}
 function trReset(){TR.st='idle';TR.peer=null;TR.their=null;TR.my=null;try{trToast()}catch(e){}if(TR.R)TR.R()}
-function trGive(id){const w=WIX[id];if(!w||id==='fist')return false;if(EXTRA[id]>0){EXTRA[id]--;if(EXTRA[id]<=0)delete EXTRA[id]}else{if(own[id]===undefined)return false;const ix=WP.indexOf(w),e=HB.indexOf(ix);if(e>=0){HB[e]=-1;if(wi===ix){wi=0;try{holdW()}catch(er){}}}delete own[id];delete WM[id];delete ELM[id];try{if(modOK0(w))applyMods(w);else elmApply(w)}catch(er){}}hbSig='';return true}
+function trGive(id){const w=WIX[id];if(!w||id==='fist')return false;if(EXTRA[id]>0){EXTRA[id]--;if(EXTRA[id]<=0)delete EXTRA[id]}else{if(own[id]===undefined)return false;const ix=WP.indexOf(w),e=HB.indexOf(ix);if(e>=0){HB[e]=-1;if(wi===ix){wi=0;try{holdW()}catch(er){}}}delete own[id];delete WM[id];delete ELM[id];delete bcWXP[id];try{if(modOK0(w))applyMods(w);else elmApply(w)}catch(er){}}hbSig='';return true}
 function trTake(id){const w=WIX[id];if(!w)return;if(own[id]!==undefined)EXTRA[id]=(EXTRA[id]||0)+1;else own[id]=Infinity;hbSig=''}
 const trHas=id=>own[id]!==undefined&&id!=='fist';
 const trIds=v=>{if(typeof v!=='string')return null;const a=[...new Set(v.split(',').filter(x=>WIX[x]&&x!=='fist'))].slice(0,8);return a.length?a:null};
@@ -2908,7 +2909,7 @@ function rktProx(){for(let i=gr.length-1;i>=0;i--){const g=gr[i];if(!g.sh)contin
 
 // ===== Spielstand: Geld und gekaufte Waffen bleiben nach Neustart erhalten (localStorage dieses Browsers) =====
 const SAVEK='bc6save';
-function saveGame(){try{if(globalThis.NOSAVE||!running||!Number.isFinite(money))return;const w=[];for(const x of WP)if(own[x.id]!==undefined&&x.id!=='fist')w.push(x.id);localStorage.setItem(SAVEK,JSON.stringify({m:Math.max(0,Math.floor(money)),w,hb:HB.map(i=>i>=0&&WP[i]?WP[i].id:''),vo:Object.keys(ownV),vc:vcol,vb:VB,mo:Object.keys(ownM),wm:WM,ex:EXTRA,el:ELM,mi:mi,sd:sdGet(),sb:{cars:SN.cars,ow:SN.ow,om:SN.om},t:Date.now()}))}catch(e){}}
+function saveGame(){try{if(globalThis.NOSAVE||!running||!Number.isFinite(money))return;const w=[];for(const x of WP)if(own[x.id]!==undefined&&x.id!=='fist')w.push(x.id);localStorage.setItem(SAVEK,JSON.stringify({m:Math.max(0,Math.floor(money)),w,hb:HB.map(i=>i>=0&&WP[i]?WP[i].id:''),vo:Object.keys(ownV),vc:vcol,vb:VB,mo:Object.keys(ownM),wm:WM,ex:EXTRA,el:ELM,wx:bcWXP,mi:mi,sd:sdGet(),sb:{cars:SN.cars,ow:SN.ow,om:SN.om},t:Date.now()}))}catch(e){}}
 try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv&&Number.isFinite(sv.m)){money=Math.max(0,Math.min(1e9,Math.floor(sv.m)));if(Array.isArray(sv.w))for(const id of sv.w)if(WP.some(x=>x.id===id))own[id]=Infinity;if(Array.isArray(sv.hb))hbLoad(sv.hb);if(Array.isArray(sv.vo))for(const id of sv.vo)if(KD[id])ownV[id]=0;if(sv.vc&&typeof sv.vc==='object')for(const id in sv.vc)if(KD[id]&&Number.isFinite(sv.vc[id]))vcol[id]=sv.vc[id];if(Array.isArray(sv.vb))vbLoad(sv.vb);if(Array.isArray(sv.mo))for(const id of sv.mo){const q=String(id).split(':');if(q.length===2?(WIX[q[0]]&&MID[q[1]]):MID[id])ownM[id]=1}if(sv.wm&&typeof sv.wm==='object')for(const id in sv.wm){const w=WIX[id],q=sv.wm[id];if(!w||!q||typeof q!=='object')continue;const o={};for(const sl of MSL)if(MID[q[sl]]&&MID[q[sl]].slot===sl&&modOK(w,MID[q[sl]]))o[sl]=q[sl];WM[id]=o;applyMods(w)}}}catch(e){}
 {let _sv=0;const _w13=weatherUpdate;weatherUpdate=function(dt){const r=_w13.apply(this,arguments);try{_sv+=DTR;if(_sv>3){_sv=0;saveGame()}}catch(er){}return r}}
 addEventListener('pagehide',saveGame);addEventListener('visibilitychange',()=>{if(typeof document!=='undefined'&&document.hidden)saveGame()});
@@ -3502,7 +3503,7 @@ function elmOpen(w,done){const ov=document.createElement('div');ov.className='lb
   const pv=document.createElement('div');pv.className='rv7';pv.style.cssText='position:relative;width:min(340px,92vw);height:230px;border-radius:10px;border:2px solid '+col+';flex:0 0 auto;'+(q?'box-shadow:0 0 22px '+col+';':'');const im=document.createElement('img');im.className='sp3';im.setAttribute('data-k','w:'+w.id);im.src=HBI[w.id];im.style.cssText='position:absolute;left:5%;top:6%;width:90%;height:88%;object-fit:contain;image-rendering:pixelated';pv.appendChild(im);if(q)pv.appendChild(elmOrbit(q));
   const lv=document.createElement('div');lv.style.cssText='position:absolute;left:8px;bottom:6px;z-index:8;font:bold 14px sans-serif;text-shadow:0 0 6px #000';lv.textContent=q?ELEM[q.e].e+' Level '+q.l+' / '+ELMAX:'Noch kein Element';pv.appendChild(lv);row.appendChild(pv);
   const rt=document.createElement('div');rt.style.cssText='flex:1 1 300px;max-width:640px;min-width:260px';
-  rt.insertAdjacentHTML('beforeend','<div style="font-size:12px;color:#cde;margin-bottom:8px">Wähle ein Element. Je höher das Level, desto stärker Aura und Effekte (+6 % Schaden pro Level). Elementar-Waffen erscheinen nur im Lager und sind nicht stapelbar – pro Waffe gibt es genau ein Element.</div>');
+  rt.insertAdjacentHTML('beforeend',bcWlBar(w));rt.insertAdjacentHTML('beforeend','<div style="font-size:12px;color:#cde;margin-bottom:8px">Wähle ein Element. Das Element-Level kann nie höher sein als das Waffen-Level – das steigt mit Kills (+6 % Schaden pro Element-Level). Elementar-Waffen erscheinen nur im Lager und sind nicht stapelbar – pro Waffe gibt es genau ein Element.</div>');
   const eg=document.createElement('div');eg.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px';
   for(const k in ELEM){const E=ELEM[k],sel=q&&q.e===k,c=document.createElement('div');c.style.cssText='padding:8px;border-radius:8px;cursor:pointer;border:2px solid '+(sel?E.c:'#ffffff33')+';background:'+(sel?E.c+'33':'#0006')+';font-size:11px;'+(sel?'box-shadow:0 0 12px '+E.c:'');
    const cost=!q?50000:(sel?0:20000);c.innerHTML='<b style="font-size:14px;color:'+E.c+'">'+E.e+' '+E.n+'</b><div style="margin:3px 0;color:#dde">'+elmDesc(k,q&&sel?q.l:1,w)+'</div><div style="color:#ffd27a">'+(sel?'✓ aktiv':(q?'Wechseln':'Aktivieren')+' $'+cost)+'</div>';
@@ -3510,8 +3511,8 @@ function elmOpen(w,done){const ov=document.createElement('div');ov.className='lb
   rt.appendChild(eg);
   if(q){const bar=document.createElement('div');bar.style.cssText='display:flex;gap:3px;margin-bottom:8px';for(let i=1;i<=ELMAX;i++){const s=document.createElement('div');s.style.cssText='flex:1;height:12px;border-radius:3px;background:'+(i<=q.l?ELEM[q.e].c:'#ffffff22');bar.appendChild(s)}rt.appendChild(bar);
    const nx=document.createElement('div');nx.style.cssText='font-size:12px;margin-bottom:8px;color:#dde';nx.innerHTML='<b>Jetzt (Lv '+q.l+'):</b> '+elmDesc(q.e,q.l,w)+(q.l<ELMAX?'<br><b>Nächstes Level:</b> '+elmDesc(q.e,q.l+1,w):'<br><b style="color:#ffd27a">MAX-Level erreicht!</b>');rt.appendChild(nx);
-   const ub=document.createElement('button');const uc=elmCost(q.l);ub.textContent=q.l>=ELMAX?'MAX':'⬆ AUFWERTEN auf Level '+(q.l+1)+'   $'+uc;ub.style.cssText='width:100%;padding:11px;border:0;border-radius:8px;font:bold 15px sans-serif;cursor:pointer;color:#fff;background:'+(q.l>=ELMAX?'#555':money>=uc?'linear-gradient(90deg,#ff8a1f,#ff3d9a)':'#6a3a3a');
-   ub.onclick=()=>{if(q.l>=ELMAX)return;if(money<uc){story('Nicht genug Geld!',2);return}money-=uc;q.l++;elmApply(w);try{saveGame()}catch(e){}hbSig='';draw()};rt.appendChild(ub)}
+   const ub=document.createElement('button');const uc=elmCost(q.l),lk=q.l<ELMAX&&bcWL(w.id)<=q.l;ub.textContent=q.l>=ELMAX?'MAX':lk?'🔒 Waffen-Level '+(q.l+1)+' nötig (jetzt '+bcWL(w.id)+')':'⬆ AUFWERTEN auf Level '+(q.l+1)+'   $'+uc;ub.style.cssText='width:100%;padding:11px;border:0;border-radius:8px;font:bold 15px sans-serif;cursor:pointer;color:#fff;background:'+(q.l>=ELMAX||lk?'#555':money>=uc?'linear-gradient(90deg,#ff8a1f,#ff3d9a)':'#6a3a3a');
+   ub.onclick=()=>{if(q.l>=ELMAX)return;if(bcWL(w.id)<=q.l){story('Waffen-Level zu niedrig – erst mehr Kills mit dieser Waffe!',3);return}if(money<uc){story('Nicht genug Geld!',2);return}money-=uc;q.l++;elmApply(w);try{saveGame()}catch(e){}hbSig='';draw()};rt.appendChild(ub)}
   row.appendChild(rt);ov.appendChild(row)};
  draw()}
 function elmFx(w){const q=ELM[w.id];if(!q)return;const L=q.l,t=q.e,d=w.dmg||15;
@@ -3698,6 +3699,19 @@ mDone=function(){if(mi>=MS.length)return;const m=MS[mi],r=m.r||500;mi++;prog=0;m
 {const _go=$('go').onclick;$('go').onclick=function(){const r=_go.apply(this,arguments);try{if(mi===0&&!PH.q.length&&!PH.cur)setTimeout(()=>phoneQueue(MS[0]),2500)}catch(e){}return r}}
 {const b=document.getElementById('sVoice');if(b){b.checked=PH.voice;b.onchange=()=>{PH.voice=b.checked;try{localStorage.setItem('bc6voice',PH.voice?'1':'0')}catch(e){}if(!PH.voice)phStopSpeak()}}const rb=document.getElementById('sCall');if(rb)rb.onclick=()=>{phoneReplay();try{openSet(false)}catch(e){}}}
 
+// ===== V197: Waffen-Level (Chromatisch) – an Elementar-Level gekoppelt =====
+const bcWXP={};
+function bcWLT(L){return 10*(L-1)*L}
+function bcWL(id){const x=bcWXP[id]||0;let L=1;while(L<ELMAX&&x>=bcWLT(L+1))L++;return L}
+function bcIsChr(w){return !!w&&w.lbv===7&&own[w.id]!==undefined}
+function bcWlBar(w){const x=bcWXP[w.id]||0,L=bcWL(w.id),a=bcWLT(L),b=L<ELMAX?bcWLT(L+1):a,pc=L>=ELMAX?100:Math.round((x-a)/(b-a)*100),q=ELM[w.id];
+ return '<div style="margin-bottom:10px;padding:8px;border-radius:8px;background:#0006;border:1px solid #ffffff33"><b style="font-size:14px;color:#ffd27a">⭐ Waffen-Level '+L+' / '+ELMAX+'</b><div style="height:10px;border-radius:5px;background:#ffffff22;margin:5px 0;overflow:hidden"><div style="height:100%;width:'+pc+'%;background:linear-gradient(90deg,#ffd27a,#ff8a1f)"></div></div><div style="font-size:11px;color:#cde">'+(L>=ELMAX?'MAX – ':x+' / '+b+' Kills · ')+'Element-Level '+(q?q.l:0)+' (max. '+L+'). Kills mit dieser Waffe steigern das Waffen-Level, das Element lässt sich bis dorthin aufwerten.</div></div>'}
+{let lf=-9e9;const _f=fire;fire=function(){lf=performance.now();return _f.apply(this,arguments)};
+ const _k=killFoe;killFoe=function(c){const was=c&&c.userData&&c.userData.dead;const r=_k.apply(this,arguments);
+  try{if(!was&&performance.now()-lf<4500){const w=curW();if(bcIsChr(w)){const L0=bcWL(w.id);bcWXP[w.id]=(bcWXP[w.id]||0)+(c===bTarget?10:1);const L1=bcWL(w.id);if(L1>L0){story('⭐ '+w.n+' ist jetzt Waffen-Level '+L1+'! Element aufwertbar.',4);try{saveGame()}catch(e){}}}}}catch(e){}return r}}
+{const _w=wpTxt;wpTxt=function(w){const r=_w.apply(this,arguments);try{if(bcIsChr(w))return r+' ⭐'+bcWL(w.id)}catch(e){}return r}}
+try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv&&sv.wx&&typeof sv.wx==='object')for(const id in sv.wx){const w=WIX[id],n=Math.floor(sv.wx[id]);if(w&&w.lbv===7&&own[id]!==undefined&&Number.isFinite(n)&&n>0&&n<1e7)bcWXP[id]=n}}catch(e){}
+try{for(const id in ELM){const q=ELM[id];if(q&&(bcWXP[id]||0)<bcWLT(q.l))bcWXP[id]=bcWLT(q.l)}}catch(e){}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
