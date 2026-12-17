@@ -431,12 +431,13 @@ function anim(g,ph,amp,aim){const u=g.userData,L=u.legs,A=u.arms,nw=performance.
  else{
   if(a<.08){const b=Math.sin(tt*2);ax0=.04*b;ax1=-.04*b;az0=.07+.015*b;az1=-.07-.015*b}
   if(aim){ax1=-1.5+u.rc*.55;ax0=-1.46+u.rc*.4;az0=.95;az1=0;
+   if(u.pas&&g===me){ax1=-.62+Math.sin(ph*2)*.05;ax0=-.7+Math.sin(ph*2)*.05;az0=.75;az1=-.12}
    if(g===me&&typeof RL!=='undefined'&&RL.t>0&&MAGT[RL.id]){const p=Math.max(0,Math.min(1,1-RL.t/MAGT[RL.id])),sm=x=>x*x*(3-2*x),mx=(a,b,t)=>a+(b-a)*sm(Math.max(0,Math.min(1,t)));
     if(p<.2){const t=p/.2;ax1=mx(-1.5,-1.0,t);az1=mx(0,-.2,t);ax0=mx(-1.46,-1.1,t);az0=mx(.95,.7,t)}
     else if(p<.5){const t=(p-.2)/.3;ax1=-1.0;az1=-.2;ax0=mx(-1.1,-.25,t);az0=mx(.7,.35,t)}
     else if(p<.8){const t=(p-.5)/.3;ax1=-1.0;az1=-.2;ax0=mx(-.25,-1.05+.12*Math.sin(t*12),t);az0=mx(.35,.8,t)}
     else{const t=(p-.8)/.2;ax1=mx(-1.0,-1.5,t);az1=mx(-.2,0,t);ax0=mx(-1.05,-1.46,t)+.3*Math.sin(t*3.14);az0=mx(.8,.95,t)}}}}
- L[0].rotation.x=lx0;L[1].rotation.x=lx1;A[0].rotation.x=ax0;A[1].rotation.x=ax1;A[0].rotation.z=az0;A[1].rotation.z=az1;
+ L[0].rotation.x=lx0;L[1].rotation.x=lx1;A[0].rotation.x=ax0;A[1].rotation.x=ax1;A[0].rotation.z=az0;A[1].rotation.z=az1+((g===me&&typeof handM!=='undefined'&&handM&&handM.userData.hand)||0);
  const bob=air?0:Math.abs(Math.sin(ph))*a*.06+(a<.08?Math.sin(tt*2)*.008:0),lean=air?0:run*.12;
  L[0].scale.y=air?1:1-.1*Math.max(0,-lx0)/(a+.2);L[1].scale.y=air?1:1-.1*Math.max(0,-lx1)/(a+.2);
  for(const q of u.bp){const o=q[0];o.position.y=q[1]+bob;o.position.z=q[2]+(q[1]>1.9?lean:q[1]>1.1?lean*.5:0)}
@@ -822,7 +823,7 @@ function foot(dt){const dd=pdead>0;
    else if(bl&&mv>0&&bl.top>me.position.y+.6&&bl.top<=H(nx,nz)+3.6&&!bl.soft){climbing=true;jOff+=5.5*dt;mvy=0;stuckT=0;if(me.position.y+.4+5.5*dt*2>=bl.top){me.position.x+=Math.sin(fh)*1.0;me.position.z+=Math.cos(fh)*1.0;jOff=Math.max(jOff,bl.top-H(me.position.x,me.position.z)+.05)}}
    else if(vb&&mv>0){climbing=true;jOff+=5.5*dt;mvy=0;stuckT=0;const vt2=vehTop(nx,nz,.4);if(me.position.y+.3+5.5*dt*2>=vt2){me.position.x+=Math.sin(fh)*1.0;me.position.z+=Math.cos(fh)*1.0}}
    else if(mv!==0){stuckT+=dt;if(stuckT>3){stuckT=0;unstick()}}
-   me.userData.clm=climbing;mph+=dt*Math.abs(sp)*1.6;anim(me,mph,climbing?1.2:Math.abs(mv)*(sp>8?1.1:.8),aimT>0||curW().id!=='fist');
+   me.userData.clm=climbing;me.userData.pas=sp>8&&aimT<=0&&!(typeof RL!=='undefined'&&RL.t>0);mph+=dt*Math.abs(sp)*1.6;anim(me,mph,climbing?1.2:Math.abs(mv)*(sp>8?1.1:.8),aimT>0||curW().id!=='fist');
    if(climbing)me.userData.arms.forEach(a=>a.rotation.x=-2.8);
    if(!climbing){mvy-=26*dt;if(chute&&mvy<-4.5)mvy=-4.5;jOff+=mvy*dt}}
   me.rotation.y=fh;
@@ -3426,7 +3427,7 @@ function frame(t){if(!BG.on)requestAnimationFrame(frame);let dt=Math.min((t-last
   cyy=Math.max(cyy,H(cx,cz)+1.5);cam.position.x+=(cx-cam.position.x)*Math.min(1,10*dt);cam.position.z+=(cz-cam.position.z)*Math.min(1,10*dt);cam.position.y+=(cyy-cam.position.y)*Math.min(1,10*dt);
   if(FP){const a=(camPitch-.5)*1.2,ca=Math.cos(a);cam.position.set(P.position.x+Math.sin(camYaw)*.25,P.position.y+1.75,P.position.z+Math.cos(camYaw)*.25);cam.lookAt(cam.position.x+Math.sin(camYaw)*ca*10,cam.position.y-Math.sin(a)*10,cam.position.z+Math.cos(camYaw)*ca*10)}else cam.lookAt(P.position.x,P.position.y+1.8,P.position.z);
   if(shake>0){cam.position.x+=(rnd()-.5)*shake;cam.position.y+=(rnd()-.5)*shake;shake=Math.max(0,shake-dt*2)}
-  cam.fov=70+(onFoot?0:Math.abs(spd)*.35);cam.updateProjectionMatrix();
+  cam.fov=(70+(onFoot?0:Math.abs(spd)*.35))/fpZoomStep();cam.updateProjectionMatrix();
   const nc=nearCity(P.position.x,P.position.z),inC=isCity(Math.floor(P.position.x/CELL),Math.floor(P.position.z/CELL));
   $('where').textContent=WXL+(inC&&nc?nc.c.name:'Wildnis')+' · '+(BN[biomeAt(P.position.x,P.position.z)]||'')+(wanted>0?' · '+(wanted>=5?'Militär':'Polizei'):'')+(oxy<12?' · Luft '+Math.max(0,Math.ceil(oxy)):'')+(gps?' · Navi '+Math.round(Math.hypot(gps.x-P.position.x,gps.z-P.position.z))+' m':'')+(hidden&&wanted>0?' · versteckt':'');
   $('money').textContent='$ '+money+' · Chaos '+chaos;$('stars').textContent='★'.repeat(wanted)+'☆'.repeat(5-wanted);$('stars').style.color=wanted?(wanted>=5?'#9f9':'#ff5252'):'#fff8';
@@ -3752,6 +3753,35 @@ function milLvl(){return Math.min(10,Math.floor(milT/30))}
   const L=milLvl();if(L>milL){milL=L;if(wanted>=5){story('🪖 Das Militär eskaliert – Stufe '+L+'! Stärker, schneller, treffsicherer.',4)}}else if(L<milL)milL=L;
   if(wanted>=5&&pdead<=0&&L>=2){milSp-=d;if(milSp<=0){milSp=Math.max(1.2,3.6-.25*L);const mc=foes.filter(c=>!c.userData.dead&&c.userData.team==='mil').length;
    if(mc<Math.min(18,9+L)){const P=pp().position,an=Math.random()*6.283,x=P.x+Math.sin(an)*(50+Math.random()*20),z=P.z+Math.cos(an)*(50+Math.random()*20);if(H(x,z)>=WL+.3)spawnFoe('mil',x,z)}}}
+ }catch(e){}}}
+// ===== V203: Ego-Sicht – Maus-Lock, Zielen mit Visier, Waffe sichtbar =====
+let fpAim=false,fpZ=1,fpSens0=null,fpT=performance.now(),fpVM=null,fpPrev=null,fpSc=null;
+function fpScope(w){try{if(!w)return 0;const m=WM[w.id],id=m&&m.opt;if(!id||!MID[id])return 0;const v=MID[id].vis||id;return v==='o4'?3.6:v==='o3'?2.2:1.45}catch(e){return 0}}
+function fpLock(){try{if(FPV()&&!document.pointerLockElement&&!MOB&&running&&!paused)ren.domElement.requestPointerLock()}catch(e){}}
+function fpZoomStep(){const n=performance.now(),dt=Math.min(.1,(n-fpT)/1000);fpT=n;let t=1;try{if(fpAim&&FPV()){const sc=fpScope(curW());if(sc)t=sc;else fpAim=false}else fpAim=false}catch(e){}fpZ+=(t-fpZ)*Math.min(1,dt*11);if(Math.abs(fpZ-t)<.002)fpZ=t;return Math.max(1,fpZ)}
+addEventListener('mousedown',e=>{try{if(e.target!==ren.domElement)return;fpLock();if(!FPV())return;const sc=fpScope(curW());if(!sc)return;if(e.button===0){fpAim=true;e.stopImmediatePropagation();e.preventDefault()}else if(e.button===2){mdown=true;e.stopImmediatePropagation();e.preventDefault()}}catch(er){}},true);
+addEventListener('mouseup',e=>{try{if(e.button===0&&fpAim){fpAim=false;e.stopImmediatePropagation()}else if(e.button===2&&FPV()&&fpScope(curW())){mdown=false;e.stopImmediatePropagation()}}catch(er){}},true);
+addEventListener('keydown',e=>{try{if(e.key&&e.key.toLowerCase()==='v'&&!e.repeat)setTimeout(fpLock,40);else fpLock()}catch(er){}},true);
+{const _w=weatherUpdate;weatherUpdate=function(dt){_w.apply(this,arguments);
+ try{const FP=FPV()&&running,d=DTR||dt||.016,sc=FP?fpScope(curW()):0;
+  if(!FP||!sc)fpAim=false;
+  try{ren.domElement.style.cursor=FP?'none':''}catch(e){}
+  // Empfindlichkeit beim Zoomen
+  if(fpZ>1.03){if(fpSens0==null)fpSens0=SET.sens;SET.sens=fpSens0/fpZ}else if(fpSens0!=null){SET.sens=fpSens0;fpSens0=null}
+  // Scope-Overlay
+  if(!fpSc){fpSc=document.createElement('div');fpSc.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:2;pointer-events:none;display:none;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 0,rgba(0,0,0,0) 30vmin,#000 31.5vmin)';document.body.appendChild(fpSc)}
+  const so=FP&&sc>=2?Math.max(0,Math.min(1,(fpZ-1)/(sc-1)*1.3-.3)):0;fpSc.style.display=so>.02?'block':'none';fpSc.style.opacity=so;
+  // Viewmodel
+  if(!fpVM){const vm=new T.Group();vm.rotation.y=PI;vm.scale.setScalar(.6);const sh=new T.Group();sh.position.y=-1.75;vm.add(sh);
+   const mkA=x=>{const g=new T.Group();g.position.set(x,1.75,0);const m=new T.Mesh(amG,M(0xff8a1a));m.position.y=-.4;g.add(m);const h=new T.Mesh(new T.BoxGeometry(.2,.2,.24),M(skins[0]));h.position.y=-.86;g.add(h);sh.add(g);return g};
+   fpVM={vm,gun:mkA(-.4),sup:mkA(.4),m:null,key:'',x:0,y:0};cam.add(vm);scene.add(cam)}
+  const V=fpVM;V.vm.visible=!!FP&&!(so>.6);
+  if(FP){const A=me.userData.arms;V.gun.rotation.x=A[1].rotation.x;V.gun.rotation.z=-A[1].rotation.z;V.sup.rotation.x=A[0].rotation.x;V.sup.rotation.z=-A[0].rotation.z;
+   const k=handM?handM.uuid:'';if(k!==V.key){V.key=k;if(V.m){V.gun.remove(V.m);V.m=null}if(handM){V.m=handM.clone();V.gun.add(V.m)}}
+   if(V.m&&handM){V.m.position.copy(handM.position);V.m.rotation.copy(handM.rotation)}
+   const sp=fpPrev?Math.hypot(me.position.x-fpPrev.x,me.position.z-fpPrev.z)/Math.max(.001,d):0;fpPrev={x:me.position.x,z:me.position.z};
+   const bob=Math.sin(mph*1.0)*.012*Math.min(1,sp/6),ads=sc&&fpAim?Math.min(1,(fpZ-1)/Math.max(.3,sc-1)):0;
+   V.vm.position.set(-.2*ads+.02,-.27+.06*ads+bob,-.16)}
  }catch(e){}}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
