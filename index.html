@@ -4407,6 +4407,89 @@ function bcRemAim(e){const wid=e.w?String(e.w).split('|')[0]:'';return !!(wid&&w
  {const _a=anim;anim=function(g,ph,amp,aim){_a.apply(this,arguments);if(g!==me||!MEL.on)return;try{apply(g)}catch(e){}}}
  globalThis.__MEL=MEL;
 }
+// ===== V247: Elemente einmal festlegen & bestätigen (dann für immer) + Story-Orte stimmen mit dem Spiel überein =====
+{const ELK=new Set();try{const a=JSON.parse(localStorage.getItem('bc6elk')||'[]');if(Array.isArray(a))for(const id of a)if(typeof id==='string')ELK.add(id)}catch(e){}
+ const lkSave=()=>{try{localStorage.setItem('bc6elk',JSON.stringify([...ELK]))}catch(e){}};
+ globalThis.__ELK=ELK;
+ function elmCommit(w,pick){const dbl=!!w.ultra,need=dbl?2:1;if(ELK.has(w.id))return'locked';if(!pick||pick.length!==need||(dbl&&pick[0]===pick[1])||pick.some(k=>!ELEM[k]))return'bad';
+  const cost=(!ELM[w.id]&&!dbl)?50000:0;if(money<cost)return'money';money-=cost;const L=ELM[w.id]?ELM[w.id].l:Math.max(1,bcWL(w.id));
+  ELM[w.id]={e:pick[0],l:L};if(dbl)ELM2[w.id]={e:pick[1],l:L};try{elmApply(w)}catch(e){}ELK.add(w.id);lkSave();try{saveGame()}catch(e){}hbSig='';return'ok'}
+ globalThis.__elmCommit=elmCommit;
+ const _eo=elmOpen;
+ elmOpen=function(w,done){if(!w||!(w.lbv===7||w.ultra))return _eo.apply(this,arguments);
+  const dbl=!!w.ultra,need=dbl?2:1;
+  const ov=document.createElement('div');ov.className='lbov';ov.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99990;background:radial-gradient(circle at 50% 25%,#2a1458,#0a0820 80%);display:flex;flex-direction:column;align-items:center;color:#fff;font-family:sans-serif;overflow:auto;padding:10px;box-sizing:border-box';document.body.appendChild(ov);
+  const close=()=>{try{ov.remove()}catch(e){}try{done&&done()}catch(e){}};
+  let pick=[],armed=false;{const a=ELM[w.id],b=dbl?ELM2[w.id]:null;if(a)pick.push(a.e);if(b&&(!a||b.e!==a.e))pick.push(b.e)}
+  const draw=()=>{ov.innerHTML='';const locked=ELK.has(w.id),L=ELM[w.id]?ELM[w.id].l:Math.max(1,bcWL(w.id));
+   const sh=locked?[ELM[w.id]?ELM[w.id].e:null,dbl&&ELM2[w.id]?ELM2[w.id].e:null].filter(Boolean):pick.slice();
+   const c0=sh[0]?ELEM[sh[0]].c:'#ff8a1f',c1=sh[1]?ELEM[sh[1]].c:c0;
+   const hd=document.createElement('div');hd.style.cssText='width:min(1000px,98vw);display:flex;align-items:center;gap:10px;margin-bottom:8px';hd.innerHTML='<b style="font-size:20px;letter-spacing:1px;flex:1">🌌 '+(dbl?'DOPPEL-ELEMENT':'ELEMENTAR')+' – '+w.n+'</b><b style="color:#9dff9d">$ '+Math.floor(money)+'</b>';const x=document.createElement('button');x.textContent='✕';x.style.cssText='font-size:16px;padding:3px 10px;border:0;border-radius:5px;background:#d02a2a;color:#fff;cursor:pointer';x.onclick=close;hd.appendChild(x);ov.appendChild(hd);
+   const row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:14px;justify-content:center;width:min(1000px,98vw)';
+   const pv=document.createElement('div');pv.className='rv7';pv.style.cssText='position:relative;width:min(340px,92vw);height:230px;border-radius:10px;border:2px solid '+c0+';flex:0 0 auto;box-shadow:0 0 22px '+c0+(sh[1]?',0 0 22px '+c1:'');
+   const im=document.createElement('img');im.className='sp3';im.setAttribute('data-k','w:'+w.id);im.src=HBI[w.id];im.style.cssText='position:absolute;left:5%;top:6%;width:90%;height:88%;object-fit:contain;image-rendering:pixelated';pv.appendChild(im);
+   try{sh.forEach((k,i)=>pv.appendChild(elmOrbit({e:k,l:L},i)))}catch(e){}
+   const lv=document.createElement('div');lv.style.cssText='position:absolute;left:8px;bottom:6px;z-index:8;font:bold 14px sans-serif;text-shadow:0 0 6px #000';lv.textContent=sh.length?sh.map(k=>ELEM[k].e).join(' + ')+'  Level '+L+' / '+ELMAX:'Noch kein Element gewählt';pv.appendChild(lv);row.appendChild(pv);
+   const rt=document.createElement('div');rt.style.cssText='flex:1 1 300px;max-width:640px;min-width:260px';
+   rt.insertAdjacentHTML('beforeend',bcWlBar(w));
+   rt.insertAdjacentHTML('beforeend','<div style="font-size:12px;color:#cde;margin-bottom:8px">'+(locked?'<b style="color:#ffd27a">🔒 Festgelegt.</b> Die '+(dbl?'beiden Elemente':'Element')+' dieser Waffe bleiben für immer so und lassen sich nicht mehr ändern. Das Element-Level folgt automatisch dem Waffen-Level.':'Wähle '+(dbl?'<b>zwei verschiedene Elemente</b>':'<b>ein Element</b>')+' und bestätige. <b style="color:#ff9a7a">Danach bleibt die Wahl für immer und kann nicht mehr geändert werden.</b>'+(dbl?' Beide Elemente wirken bei jedem Schuss.':''))+'</div>');
+   const eg=document.createElement('div');eg.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px';
+   for(const k in ELEM){const E=ELEM[k],sel=sh.indexOf(k)>=0,c=document.createElement('div');c.style.cssText='padding:8px;border-radius:8px;cursor:'+(locked?'default':'pointer')+';opacity:'+(locked&&!sel?.35:1)+';border:2px solid '+(sel?E.c:'#ffffff33')+';background:'+(sel?E.c+'33':'#0006')+';font-size:11px;'+(sel?'box-shadow:0 0 12px '+E.c:'');
+    c.innerHTML='<b style="font-size:14px;color:'+E.c+'">'+E.e+' '+E.n+'</b><div style="margin:3px 0;color:#dde">'+elmDesc(k,L,w)+'</div><div style="color:#ffd27a">'+(locked?(sel?'🔒 aktiv':''):(sel?'✓ gewählt':'antippen'))+'</div>';
+    if(!locked)c.onclick=()=>{armed=false;const i=pick.indexOf(k);if(i>=0)pick.splice(i,1);else{if(pick.length>=need)pick.shift();pick.push(k)}draw()};eg.appendChild(c)}
+   rt.appendChild(eg);
+   if(!locked){const ok=pick.length===need,cost=(!ELM[w.id]&&!dbl)?50000:0,b=document.createElement('button');b.textContent=!ok?'Wähle '+need+' Element'+(need>1?'e':''):armed?'⚠ Wirklich für immer festlegen? Nochmal tippen':'✔ BESTÄTIGEN – für immer festlegen'+(cost?'  $'+cost:'');
+    b.style.cssText='width:100%;padding:12px;border:0;border-radius:8px;font:bold 15px sans-serif;cursor:'+(ok?'pointer':'not-allowed')+';color:#fff;background:'+(!ok?'#555':armed?'linear-gradient(90deg,#d02a2a,#ff8a1f)':'linear-gradient(90deg,#1a8f2e,#3ad06a)');
+    b.onclick=()=>{if(!ok)return;if(!armed){armed=true;draw();return}const r=elmCommit(w,pick);if(r==='money'){story('Nicht genug Geld!',2);armed=false;draw();return}if(r!=='ok'){story('Auswahl ungültig.',2);armed=false;draw();return}story('🔒 '+pick.map(k=>ELEM[k].e+' '+ELEM[k].n).join(' + ')+' für immer festgelegt!',4);armed=false;draw()};rt.appendChild(b)}
+   row.appendChild(rt);ov.appendChild(row)};
+  draw()}
+}
+// --- Story-Orte: feste, einheitliche Ziele, Himmelsrichtungen und sichtbare Wahrzeichen ---
+{const LMK='bc6loc';let LM={};try{const o=JSON.parse(localStorage.getItem(LMK)||'null');if(o&&typeof o==='object')LM=o}catch(e){}
+ const lmSave=()=>{try{localStorage.setItem(LMK,JSON.stringify(LM))}catch(e){}};
+ const land=(x,z)=>{const h=H(x,z);return h>WL+1&&!isNaN(h)};
+ // Norden = oben auf der Karte (-z), Westen = links (-x)
+ const MEMO=/^(base|harbor|air|desert|snowN|snow|far\d+|farW\d+)$/;
+ const westCity=d=>{const P=pp().position,i0=Math.floor(P.x/CELL),j0=Math.floor(P.z/CELL),R=Math.ceil(d*1.7/CELL)+2;let b=null,bs=1e9;
+  for(let di=-R;di<=R;di++)for(let dj=-R;dj<=R;dj++){const i=i0+di,j=j0+dj;if(!isCity(i,j))continue;const x=(i+.5)*CELL,z=(j+.5)*CELL,dx=x-P.x,dz=z-P.z,dist=Math.hypot(dx,dz);if(dx>-.5*d||Math.abs(dz)>.8*d||dist<d*.6)continue;const sc=Math.abs(dist-d);if(sc<bs){bs=sc;b={x,z}}}
+  if(b)return b;const a0=Math.PI*1.5;for(let i=0;i<24;i++){const a=a0+((i%2?1:-1)*Math.ceil(i/2)*.22),x=P.x+Math.sin(a)*d,z=P.z+Math.cos(a)*d;if(land(x,z))return{x,z}}return{x:P.x-d,z:P.z}};
+ const biomeFar=(kind,north)=>{const P=pp().position,ok=b=>kind==='desert'?(b==='desert'||b==='mesa'):(b==='snow'||b==='tundra');
+  for(let r=700;r<=9000;r+=250){const hits=[];for(let i=0;i<36;i++){const a=i/36*6.283,x=P.x+Math.sin(a)*r,z=P.z+Math.cos(a)*r;if(!ok(biomeAt(x,z))||!land(x,z)||isCity(Math.floor(x/CELL),Math.floor(z/CELL)))continue;if(kind==='desert'&&Math.hypot(x,z)<1400)continue;if(north&&z>P.z-.6*r)continue;hits.push({x,z})}if(hits.length)return hits[(hits.length/2)|0]}return north?biomeFar(kind,false):null};
+ const harborNear=()=>{const P=pp().position,c0=Math.floor(P.x/CH),d0=Math.floor(P.z/CH);for(const R of[24,48]){let b=null,bd=1e9;for(let di=-R;di<=R;di++)for(let dj=-R;dj<=R;dj++){let h=null;try{h=harborSpot(c0+di,d0+dj)}catch(e){}if(!h)continue;const d=Math.hypot(h.x-P.x,h.z-P.z);if(d<bd){bd=d;b={x:h.x,z:h.z}}}if(b)return b}return null};
+ const _ft=findTarget;
+ findTarget=function(k){if(typeof k!=='string')return _ft.apply(this,arguments);
+  if(MEMO.test(k)&&LM[k]&&Number.isFinite(LM[k].x)&&Number.isFinite(LM[k].z))return LM[k];
+  let r=null;try{if(k.indexOf('farW')===0)r=westCity(+k.slice(4)||1500);else if(k==='snowN')r=biomeFar('snow',true)||_ft('snow');else if(k==='desert')r=biomeFar('desert')||_ft(k);else if(k==='harbor')r=harborNear()}catch(e){r=null}
+  if(!r)r=_ft.apply(this,arguments);
+  if(r&&MEMO.test(k)&&Number.isFinite(r.x)&&Number.isFinite(r.z)){LM[k]={x:r.x,z:r.z};lmSave()}return r};
+ // Missionen anpassen
+ try{for(const m of MS){const t=m.t||'';
+  if(/Spur nach Westen/.test(t)&&m.k==='goto')m.w='farW1500';
+  if(/Weißer Rauch/.test(t)&&m.k==='goto'){m.w='snowN';m.o='Finde Frostmanns Villa im Schnee (Norden, gelber Punkt)'}
+  if(/Baron Frostmann/.test(t)&&m.k==='bossx')m.w='snowN';
+  if(/Postkarte aus den Dünen/.test(t)&&m.k==='goto')m.o='Finde Violettas goldenen Palast in den Dünen (gelber Punkt)';
+  if(/Violettas Oase/.test(t)&&m.k==='goto')m.o='Erreiche Violettas Palast'}}catch(e){}
+ // Wahrzeichen
+ const built={};const mk=(g,x,y,z,sx,sy,sz,c,e)=>{const m=new T.Mesh(box,e?new T.MeshBasicMaterial({color:c}):M(c));m.scale.set(sx,sy,sz);m.position.set(x,y+sy/2,z);g.add(m)};
+ const palace=(x,z)=>{const g=new T.Group(),y=H(x,z)+.3;mk(g,0,y-5,0,46,6.2,46,0xe8d9a0);mk(g,0,y+1.2,0,44,1.2,44,0xf1e4b0);
+  mk(g,0,y+2.4,0,26,10,26,0xf4e7b5);mk(g,0,y+12.2,0,27.5,1.1,27.5,0xffc531);mk(g,0,y+13.3,0,14,5,14,0xffc531);mk(g,0,y+18.3,0,6,4,6,0xffe27a);mk(g,0,y+22.3,0,1,6,1,0xffc531);
+  for(const [sx,sz] of[[-17,-17],[17,-17],[-17,17],[17,17]]){mk(g,sx,y+2.4,sz,6,16,6,0xf4e7b5);mk(g,sx,y+18.4,sz,7.4,1.6,7.4,0xffc531);mk(g,sx,y+20,sz,3.6,4,3.6,0xffe27a)}
+  mk(g,0,y+2.4,13.6,8,7,3,0x6a3a1a);mk(g,0,y+9.4,13.6,9,1,3.4,0xffc531);for(const wx of[-9,-5,5,9])mk(g,wx,y+6,13.1,2,3,.5,0xffe98a,1);
+  mk(g,0,y+.3,32,18,.4,13,0x2a9ad0);for(const [px,pz] of[[-12,30],[12,30],[-14,37],[14,37],[0,40]]){mk(g,px,y+.2,pz,1,6,1,0x7a4a22);mk(g,px,y+6.2,pz,6.5,1,6.5,0x2f9a35)}
+  g.position.set(x,0,z);return g};
+ const villa=(x,z)=>{const g=new T.Group(),y=H(x,z)+.3;mk(g,0,y-5,0,42,6.2,34,0xdfe9f2);mk(g,0,y+1.2,0,40,1,32,0xf4f9ff);
+  mk(g,0,y+2.2,0,24,9,18,0xbfd8ee);mk(g,0,y+11.2,0,27.5,2.4,21,0x3a4a66);mk(g,0,y+13.6,0,25,1.2,19,0xf4f9ff);mk(g,-7,y+14.8,2,2,5,2,0x555a66);
+  mk(g,14,y+2.2,-4,6.4,15,6.4,0x9cc4e4);mk(g,14,y+17.2,-4,8,1.6,8,0x3a4a66);mk(g,14,y+18.8,-4,5,3,5,0xf4f9ff);
+  for(const wx of[-8,-3,3,8])mk(g,wx,y+5,9.3,2.4,2.6,.5,0xffe98a,1);mk(g,0,y+2.2,9.4,4,5,.8,0x5a3a22);
+  for(const [px,pz] of[[-18,10],[-21,0],[-17,-12],[20,12],[22,-6],[-6,-18]]){mk(g,px,y+1.2,pz,1,3,1,0x5a3a22);mk(g,px,y+3.8,pz,6,2,6,0x1f5a3a);mk(g,px,y+5.6,pz,4.5,2,4.5,0x25704a);mk(g,px,y+7.4,pz,3,2,3,0x2f8a5a);mk(g,px,y+9.2,pz,1.6,.8,1.6,0xffffff)}
+  g.position.set(x,0,z);return g};
+ const LMS=[['desert',palace,'📍 Violettas goldener Palast'],['snowN',villa,'📍 Frostmanns Villa im Schnee']];
+ let acc=0;const _wu=weatherUpdate;weatherUpdate=function(dt){const r=_wu.apply(this,arguments);
+  try{acc-=DTR||dt||0;if(acc>0||!running)return r;acc=1;const P=pp().position;for(const [k,fn,txt] of LMS){const p=LM[k];if(!p)continue;const d=Math.hypot(P.x-p.x,P.z-p.z);
+   if(!built[k]&&d<1000){built[k]={g:fn(p.x,p.z),said:false};scene.add(built[k].g)}
+   const b=built[k];if(b){b.g.visible=d<1400;if(!b.said&&d<130){b.said=true;story(txt,4)}}}}catch(e){}return r}
+ globalThis.__LM=LM;
+}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
