@@ -2200,7 +2200,7 @@ function garageUI(l){paused=true;$('shop').style.display='flex';$('shT').style.d
   else bt('🚗 AUSFAHREN','#2f7be0',()=>go(id))
   body.appendChild(dp);gr.scrollTop=sc};
  const buy=id=>{const k=KD[id];if(money<k.price){story('Nicht genug Geld!');return}money-=k.price;ownV[id]=vcol[id]!==undefined?vcol[id]:PAL[0];R()};
- const go=id=>{const k=KD[id];if(ownV[id]===undefined){buy(id);return}const v=mkKind(id,vcolOf(id));Object.assign(v.userData,{id,color:vcolOf(id)});v.position.set(l.sx,0,l.sz);v.rotation.y=l.sa;if(k.t==='a'){try{const ap=airSpot();if(ap){v.position.set(ap.x,0,ap.z);v.rotation.y=ap.a;story('Dein Flugzeug steht auf dem nächsten Flughafen.')}}catch(e){}}closeShop();GOING=1;try{take(v,'park')}finally{GOING=0}};
+ const go=id=>{const k=KD[id];if(ownV[id]===undefined){buy(id);return}const v=mkKind(id,vcolOf(id));Object.assign(v.userData,{id,color:vcolOf(id)});v.position.set(l.sx,0,l.sz);v.rotation.y=l.sa;if(k.t==='a'){try{const ap=airSpot();if(ap){v.position.set(ap.x,0,ap.z);v.rotation.y=ap.a;story('Dein Flugzeug steht auf dem nächsten Flughafen.')}}catch(e){}}if(k.t==='s'){try{const ws=boatSpot(l.sx,l.sz);if(ws){v.position.set(ws.x,0,ws.z);v.rotation.y=ws.a;story('Dein Boot liegt im nächsten Wasser.')}else story('Kein Wasser in der Nähe – das Boot steht am Autohaus. Bring es zum Meer oder See.',5)}catch(e){}}closeShop();GOING=1;try{take(v,'park')}finally{GOING=0}};
  R()}
 
 // ===== Waffen-Mods (Visier, Muendung, Magazin, Griff) – sichtbar am Modell =====
@@ -4545,10 +4545,17 @@ try{for(const id in KD){const k=KD[id];if(k&&k.t==='a'&&k.pl==='glider')k.gun=1}
 {const _g=gunShopUI;gunShopUI=function(){globalThis.__shFirst=1;return _g.apply(this,arguments)}}
 // ===== V259: Wurfwaffen sind unendlich (Vorrat füllt sich sofort wieder) =====
 {const full=()=>{try{for(const k in STK)if(stk[k]<STK[k].max)stk[k]=STK[k].max;for(const w of WP)if(w.stx&&(STX[w.id]===undefined||STX[w.id]<w.stx.max))STX[w.id]=w.stx.max}catch(e){}};
- const _g=throwG;throwG=function(){full();const r=_g.apply(this,arguments);full();return r};
+ let lastT=-9e9;const _g=throwG;throwG=function(kind){const w=WIX[kind],cd=((w&&w.cd)||1.4)*1000,now=performance.now();if(now-lastT<cd)return;lastT=now;full();const r=_g.apply(this,arguments);full();return r};
  const _x=throwX;throwX=function(){full();const r=_x.apply(this,arguments);full();return r};
  const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);full();return r};
  const _t=wpTxt;wpTxt=function(w){const r=_t.apply(this,arguments);try{if(w&&(w.thrown||w.tt||STK[w.id]))return w.n+' ∞'}catch(e){}return r};full()}
+// ===== V260: Passagierflugzeug, Schnellboot und Yacht im Autohaus kaufbar =====
+function boatSpot(x0,z0){let best=null,bd=1e9;for(let r=30;r<=900;r+=30){for(let a=0;a<24;a++){const an=a/24*6.2832,x=x0+Math.sin(an)*r,z=z0+Math.cos(an)*r;if(H(x,z)<WL-2.5&&H(x+12,z)<WL-2&&H(x-12,z)<WL-2&&H(x,z+12)<WL-2&&H(x,z-12)<WL-2){return{x,z,a:an}}}}return null}
+try{const set=(id,gc,price,tier)=>{const k=KD[id];if(!k)return;k.gc=gc;k.price=price;k.tier=tier};set('airliner','Flugzeug',150000,3);set('boat','Boot',12000,1);set('yacht','Boot',65000,3);if(typeof VCL!=='undefined'&&VCL.indexOf('Boot')<0)VCL.push('Boot')}catch(e){}
+{const _vi=vIcon;vIcon=function(id,col){if(id==='airliner'||id==='boat'||id==='yacht'||id==='cg'){try{const cv=document.createElement('canvas');cv.width=120;cv.height=64;const x=cv.getContext('2d');if(!x)return _vi.apply(this,arguments);
+  if(id==='airliner'){x.fillStyle='#f4f4f4';x.fillRect(10,26,100,12);x.fillRect(96,22,12,8);x.fillStyle='#2a5bd7';x.fillRect(10,32,100,3);x.fillStyle='#d8dde2';x.fillRect(46,36,32,5);x.fillRect(46,18,30,8);x.fillStyle='#23364d';x.fillRect(100,28,8,4);x.fillStyle='#2a5bd7';x.fillRect(12,14,6,14)}
+  else{const y=id==='yacht',c=col!==undefined?('#'+(col>>>0).toString(16).padStart(6,'0')):(y?'#2a6fd0':'#ffffff');x.fillStyle='#2a6fd0';x.fillRect(0,48,120,16);x.fillStyle='#9ad';x.fillRect(0,48,120,2);x.fillStyle=y?'#2a6fd0':c;x.beginPath();x.moveTo(10,38);x.lineTo(112,38);x.lineTo(98,52);x.lineTo(20,52);x.closePath();x.fill();x.fillStyle='#f2f2f2';x.fillRect(y?34:48,y?20:26,y?52:30,y?18:12);x.fillStyle='#23364d';x.fillRect(y?38:52,y?24:29,y?44:22,5);if(y){x.fillRect(46,10,26,10);x.fillStyle='#f2f2f2';x.fillRect(48,10,22,10)}else{x.fillStyle='#222';x.fillRect(16,32,6,8)}}
+  return cv.toDataURL()}catch(e){}}return _vi.apply(this,arguments)}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
