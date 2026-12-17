@@ -3840,6 +3840,42 @@ try{const o=JSON.parse(localStorage.getItem('bc6thr')||'null');if(o){for(const k
  {const _c=wCol;wCol=function(w,r){if(w&&w.sec&&!w.dly&&!w.lbv&&(r==='e'||r==='a'))return w.sec;return _c(w,r)}}
  for(const w of WP){if(w.styP||(w.base&&WIX[w.base]&&WIX[w.base].styP)){try{HBI[w.id]=wIcon(w)}catch(e){}}}
 }
+// ===== V245: Detaillierte Wurfwaffen (Icon, Hand-Modell, Wurfobjekt) + automatische Aktualisierung =====
+{const shade=(c,f)=>{const r=Math.min(255,Math.round((c>>16&255)*f)),g=Math.min(255,Math.round((c>>8&255)*f)),b=Math.min(255,Math.round((c&255)*f));return(r<<16)|(g<<8)|b};
+ const hexs=c=>'#'+(c&0xffffff).toString(16).padStart(6,'0');
+ function thrParts(w){let tt=w.tt,c=w.col;if(w.id==='gren'){tt='bm';c=0x3f6b2a}else if(w.id==='molo'){tt='fi';c=0xcc6a1a}if(tt===undefined)tt='pr';if(c===undefined)c=0x6a7a3a;
+  const L=shade(c,1.4),D=shade(c,.6),M=0x8a8f98,DM=0x4a4f58,GOLD=0xe8c040;
+  switch(tt){
+   case'bm':return[[0,0,12,8,c],[0,4.5,9,3,L],[0,-4.5,9,3,D],[0,2,13,1.2,D],[0,-1.5,13,1.2,D],[0,7,4,3,M],[0,9,2,1.5,DM],[4.5,8,9,1.5,M],[7.5,5.5,1.6,5,M],[-3,0,2,6,L],[9,3.5,3,3,GOLD,0,1.2]];
+   case'fi':return[[0,-1,9,10,shade(c,.8)],[0,-2,7,6,c],[0,5.5,4,4,shade(c,.8)],[0,8,5,2,0xc8a46a],[0,10.5,3,4,0xff9a1f,1],[0,11.8,1.6,2.4,0xffe14a,1]];
+   case'dy':return[[-4.5,0,4,13,c],[0,0,4,13,shade(c,1.15)],[4.5,0,4,13,c],[0,1,14,2.2,0xc8a46a],[0,-4,14,2,0xc8a46a],[0,8,1,4,0x333333],[.5,10.5,2.2,2.2,0xffd21f,1]];
+   case'sm':return[[0,0,8,12,c],[0,6.5,6,2,D],[0,-6,9,2,D],[0,2,9,2,L],[0,8,2,2,DM],[-2,6.5,1.5,1.5,0x222222]];
+   case'gs':return[[0,-2,11,8,c],[0,-3.5,8,3,L],[0,3.5,4,5,shade(c,.8)],[0,6.5,5,2,0xc8a46a],[-2,-1,2,2,shade(c,1.7)],[2.5,-3,1.6,1.6,shade(c,1.7)]];
+   case'fl':return[[0,0,9,9,c],[0,5.5,5,3,0xdff6ff],[-4.5,3,2.4,5,0xffffff,1],[4.5,3,2.4,5,0xffffff,1],[0,-5,6,2,D]];
+   case'cl':return[[0,0,11,11,c],[0,0,3,9,0xfff04a,1],[-2,2.5,5,2,0xfff04a,1],[2,-2.5,5,2,0xfff04a,1]];
+   case'su':return[[0,0,10,10,c],[0,0,15,1.6,GOLD],[0,0,1.6,15,GOLD,0,1.6],[0,0,4,4,L,1]];
+   case'mi':return[[0,-1,14,3,DM],[0,1,10,2,c],[-5,2,2,3,M],[5,2,2,3,M],[0,3,3,1.4,0xff3a2a,1]];
+   default:return[[0,0,11,11,c],[-2.5,2.5,3.5,3.5,L],[0,0,11.5,1.2,D],[0,-2.5,11.5,1.2,D]]}}
+ function thrGroup(w,u){u=u||.011;const g=new T.Group();for(const p of thrParts(w)){const m=new T.Mesh(box,p[5]?new T.MeshBasicMaterial({color:p[4]}):M(p[4]));m.scale.set(p[2]*u,p[3]*u,(p[6]||p[2]*.9)*u);m.position.set(p[0]*u,p[1]*u,0);g.add(m)}return g}
+ function thrIcon(w){const c=document.createElement('canvas');c.width=36;c.height=24;const x=c.getContext('2d'),ps=thrParts(w);let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const p of ps){a0=Math.min(a0,p[0]-p[2]/2);a1=Math.max(a1,p[0]+p[2]/2);b0=Math.min(b0,p[1]-p[3]/2);b1=Math.max(b1,p[1]+p[3]/2)}
+  const k=Math.min(30/(a1-a0),20/(b1-b0)),ox=(36-(a1-a0)*k)/2,oy=(24-(b1-b0)*k)/2;
+  for(const p of ps){const px=Math.round(ox+(p[0]-p[2]/2-a0)*k),py=Math.round(oy+(b1-(p[1]+p[3]/2))*k),pw=Math.max(1,Math.round(p[2]*k)),ph=Math.max(1,Math.round(p[3]*k));x.fillStyle=hexs(p[4]);x.fillRect(px,py,pw,ph);if(!p[5]&&pw>3&&ph>3){x.fillStyle='rgba(0,0,0,.28)';x.fillRect(px,py+ph-1,pw,1);x.fillRect(px+pw-1,py,1,ph);x.fillStyle='rgba(255,255,255,.22)';x.fillRect(px,py,pw,1)}}
+  return c.toDataURL()}
+ {const _n=wIconNow;wIconNow=function(w){if(w&&(w.thrown||w.id==='gren'||w.id==='molo')){try{return thrIcon(w)}catch(e){}}return _n.apply(this,arguments)}}
+ {const _g=gunMesh;gunMesh=function(id){const w=WIX[id];if(w&&(w.thrown||id==='gren'||id==='molo')){try{const g=thrGroup(w,.012);g.position.y=-.82;return g}catch(e){}}return _g.apply(this,arguments)}}
+ const swap=(w,n0)=>{try{if(gr.length<=n0)return;const e=gr[gr.length-1];if(!e||!e.m||(w.tt==='mi'))return;const g=thrGroup(w,.03);g.position.copy(e.m.position);scene.remove(e.m);scene.add(g);e.m=g}catch(er){}};
+ {const _t=throwX;throwX=function(w){const n0=gr.length,r=_t.apply(this,arguments);swap(w,n0);return r}}
+ {const _t=throwG;throwG=function(kind){const w=WIX[kind],n0=gr.length,r=_t.apply(this,arguments);if(w&&!w.tt)swap(w,n0);return r}}
+ // alle vorhandenen Wurf-Icons neu (lazy) setzen
+ for(const w of WP)if(w.thrown||w.id==='gren'||w.id==='molo')HBI[w.id]=wIcon(w);
+}
+// ===== Automatische Aktualisierung: lädt die Seite neu, sobald eine neue Version veröffentlicht wurde =====
+try{if(location.protocol==='http:'||location.protocol==='https:'){
+ let base=null,tries=0;const tag=r=>r.headers.get('etag')||r.headers.get('last-modified')||null;
+ const check=async()=>{try{const r=await fetch(location.pathname+(location.search||''),{method:'HEAD',cache:'no-store'});if(!r.ok)return;const t=tag(r);if(!t)return;if(base===null){base=t;return}
+  if(t!==base){const last=+(sessionStorage.getItem('bcrl')||0);if(Date.now()-last<120000)return;sessionStorage.setItem('bcrl',String(Date.now()));try{saveGame()}catch(e){}
+   const d=document.createElement('div');d.style.cssText='position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:99999;background:#111d;color:#fff;font:bold 18px sans-serif;padding:18px 26px;border:3px solid #ffe14a;border-radius:12px;text-align:center';d.textContent='🔄 Neue Version! Spiel startet in 3 Sekunden neu …';document.body.appendChild(d);setTimeout(()=>location.reload(),3000)}}catch(e){}};
+ setTimeout(check,4000);setInterval(check,45000)}}catch(e){}
 // ===== V199: XP-Leiste (Minecraft-Stil) für Chromatische Waffen =====
 {let el=null,fill=null,num=null,lk='',tt=0;const _w=weatherUpdate;weatherUpdate=function(dt){_w.apply(this,arguments);
  try{tt-=DTR||dt||0;if(tt>0)return;tt=.2;
