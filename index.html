@@ -3736,6 +3736,17 @@ try{for(const id in ELM){const q=ELM[id];if(q&&(bcWXP[id]||0)<bcWLT(q.l))bcWXP[i
   if(hb){const r=hb.getBoundingClientRect();if(r&&r.top>0)el.style.top=(r.top-40)+'px'}
   el.style.display='block';if(k!==lk){lk=k;num.textContent=L;fill.style.width=pc+'%'}
  }catch(e){}}}
+// ===== V201: Militär wird stärker, je länger es dich jagt =====
+let milT=0,milL=0,milSp=0;
+function milLvl(){return Math.min(10,Math.floor(milT/30))}
+{const _sf=spawnFoe;spawnFoe=function(team,x,z){const c=_sf.apply(this,arguments);try{if(team==='mil'&&wanted>=5){const L=milLvl();if(L>0){const u=c.userData;u.hp=Math.round(u.hp*(1+.15*L));u.dm=u.dm*(1+.09*L);u.rate=Math.max(.14,u.rate*(1-.05*L));u.sp+=.35*L;u.spr=Math.max(.6,u.spr*(1-.07*L));u.rng=Math.min(85,u.rng+3*L);u.bs+=3*L}}}catch(e){}return c}}
+{const _w=weatherUpdate;weatherUpdate=function(dt){_w.apply(this,arguments);
+ try{if(!running||paused)return;const d=DTR||dt||0;
+  if(wanted>=5&&pdead<=0){milT+=d}else milT=Math.max(0,milT-d*1.5);
+  const L=milLvl();if(L>milL){milL=L;if(wanted>=5){story('🪖 Das Militär eskaliert – Stufe '+L+'! Stärker, schneller, treffsicherer.',4)}}else if(L<milL)milL=L;
+  if(wanted>=5&&pdead<=0&&L>=2){milSp-=d;if(milSp<=0){milSp=Math.max(1.2,3.6-.25*L);const mc=foes.filter(c=>!c.userData.dead&&c.userData.team==='mil').length;
+   if(mc<Math.min(18,9+L)){const P=pp().position,an=Math.random()*6.283,x=P.x+Math.sin(an)*(50+Math.random()*20),z=P.z+Math.cos(an)*(50+Math.random()*20);if(H(x,z)>=WL+.3)spawnFoe('mil',x,z)}}}
+ }catch(e){}}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
