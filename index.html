@@ -4499,6 +4499,14 @@ function bcRemAim(e){const wid=e.w?String(e.w).split('|')[0]:'';return !!(wid&&w
  let lh=null,lc=0;const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);try{if(lh&&!heist){if(CT.heist===lc&&lh.lm&&lh.lm.clerk)lh.lm.clerk.userData.robCd=Math.min(lh.lm.clerk.userData.robCd,20);lh=null}if(heist&&heist!==lh){lh=heist;lc=CT.heist}}catch(e){}try{if(btn){tt-=dt;if(tt<=0){tt=.25;let v=false;if(onFoot&&!pdead&&running){if(heist&&heist.stage===1&&!heist.armed&&Math.hypot(me.position.x-heist.lm.vault.dx,me.position.z-heist.lm.vault.dz)<6)v=true;else if(!heist||true){for(const c of clerks){const u=c.userData;if(u.shop!=='police'&&!u.dead&&u.robCd<=0&&near(c,me.position.x,me.position.z,9)){v=true;break}}}}if(v!==vis){vis=v;btn.style.display=v?'':'none'}}}}catch(e){}return r}}
 // ===== V250: Waffen-Icons im Hintergrund vorbereiten (kein Ruckeln beim Öffnen des Waffenladens) =====
 {let ix=0;const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);try{if(running&&!paused&&ix<WP.length){const t0=performance.now();let n=0;while(ix<WP.length&&performance.now()-t0<2.5&&n<6){const w=WP[ix++];n++;try{void HBI[w.id]}catch(e){}}}}catch(e){}return r}}
+// ===== V252: Flugzeuge am Boden rückwärts rollen (S) =====
+{let rv=0;const _j=jet;jet=function(dt){try{const x=car.position.x,z=car.position.z,gh=H(x,z),onG=car.position.y<=gh+.6,sK=!!(K.s||K.arrowdown),wK=!!(K.w||K.arrowup);
+  if(onG&&thr<.03&&spd<3&&(sK||rv<-.05)&&!wK&&!boostB){const mx=vk.max>90?6:9;if(sK)rv=Math.max(-mx,rv-5*dt);else rv=Math.min(0,rv+8*dt);
+   const ro=(K.a||K.arrowleft?1:0)-(K.d||K.arrowright?1:0);ang-=ro*.6*dt*Math.min(1,Math.abs(rv)/3);mang=ang;
+   const nx=x+Math.sin(ang)*rv*dt,nz=z+Math.cos(ang)*rv*dt,g2=H(nx,nz);
+   if(jetHit(nx,g2,nz)||g2<WL){rv=0}else car.position.set(nx,g2,nz);
+   thr=0;spd=0;jp=0;jr*=1-6*dt;car.rotation.set(0,ang,-jr*.8);return}
+  rv=0}catch(e){}return _j.apply(this,arguments)}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
