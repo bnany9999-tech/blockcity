@@ -3753,6 +3753,43 @@ try{for(const id in ELM){const q=ELM[id];if(q&&(bcWXP[id]||0)<bcWLT(q.l))bcWXP[i
  {const _k=killAir;killAir=function(q){const was=airs.indexOf(q)>=0;const r=_k.apply(this,arguments);if(was)xp(5);return r}}
  {const _k=killAnimal;killAnimal=function(a){const was=a&&a.userData&&a.userData.dead;const r=_k.apply(this,arguments);if(!was)xp(1);return r}}
  {const _k=hitHeli;hitHeli=function(a){const was=!!heli;const r=_k.apply(this,arguments);if(was&&!heli)xp(8);return r}}}
+// ===== V237: Aufladbare Waffen (Feuertaste halten = laden, loslassen = Super-Schuss) =====
+const CHGW=[
+ ['chg1','Funkenpistole','pist',1,.9,1,1.0,5,900,'#6ec6ff'],
+ ['chg2','Ladungsrevolver','rev',1,.9,1,1.2,5,1800,'#7aa8ff'],
+ ['chg3','Kondensator-MP','smg',2,1.1,1,1.6,4,5000,'#4fe0ff'],
+ ['chg4','Aufladegewehr','dmr',2,1,1,1.5,6,5200,'#3dd0ff'],
+ ['chg5','Plasma-Lader','enrg',2,1.1,1,1.6,6,6500,'#5cffd8'],
+ ['chg6','Ladeschrot','shot',2,1,1,1.4,4,3200,'#9d8cff'],
+ ['chg7','Blitzkarabiner','ar',3,1.1,1,1.8,6,9000,'#ffe14a'],
+ ['chg8','Kernbrecher','snip',3,1,1,2.0,7,12000,'#ff9a3a'],
+ ['chg9','Zyklotron','enrg',3,1.4,1,2.2,8,15000,'#ff5cf0'],
+ ['chg10','Reaktor-MG','lmg',3,1.2,1,2.2,5,14000,'#8aff4a'],
+ ['chg11','Sonnenpfeil','dmr',4,1.5,1,2.4,9,26000,'#ffc531'],
+ ['chg12','Supernova-Lader','snip',4,1.4,1,2.6,10,30000,'#ff4d78']];
+function chgMake(){for(const d of CHGW){if(WIX[d.id]||WIX[d[0]])continue;const [id,n,cls,rar,dm,cm,ct,cM,price,mc]=d,b=WCB[cls],i=WP.length;if(!b)continue;
+  const w=Object.assign({},b,{id,n,cls,tier:Math.min(3,rar-1),rar,price,mc,chg:ct,chgM:cM,sub:'',dmg:Math.max(1,Math.round(b.dmg*dm*(1+rar*.12))),cd:Math.max(.05,+(b.cd*cm).toFixed(3))});
+  w.v=.5;w.k=i%4;WP.push(w);WIX[id]=w;WC[id]=cls;if(b.mag){MAG[id]=b.mag;MAGT[id]=b.rl}
+  try{HBI[id]=wIcon(w)}catch(e){HBI[id]=HBI[WP.find(x=>x.cls===cls).id]}}}
+chgMake();
+try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv&&Array.isArray(sv.w))for(const id of sv.w)if(WIX[id]&&WIX[id].chg&&own[id]===undefined)own[id]=Infinity}catch(e){}
+{const CHG={t:0,keep:0,w:null,rel:false,hint:{}};let bar=null,fill=null,txt=null;
+ const hud=f=>{try{if(!bar){bar=document.createElement('div');bar.style.cssText='position:fixed;left:50%;top:60%;width:min(220px,50vw);height:14px;margin-left:calc(min(220px,50vw)/-2);border:2px solid #fff;border-radius:8px;background:#000a;z-index:6;display:none;overflow:hidden;pointer-events:none';fill=document.createElement('div');fill.style.cssText='height:100%;width:0%';bar.appendChild(fill);txt=document.createElement('div');txt.style.cssText='position:fixed;left:50%;top:60%;transform:translate(-50%,-150%);z-index:6;font:bold 13px sans-serif;color:#fff;text-shadow:0 2px 0 #000;pointer-events:none;display:none';document.body.appendChild(bar);document.body.appendChild(txt)}
+  if(f<0){bar.style.display='none';txt.style.display='none';return}
+  bar.style.display='block';txt.style.display='block';fill.style.width=Math.round(f*100)+'%';const full=f>=.99;fill.style.background=full?'linear-gradient(90deg,#fff6a0,#ffb52e)':'linear-gradient(90deg,#3dd0ff,#7a5cff)';bar.style.borderColor=full?'#ffe14a':'#fff';txt.textContent=full?'⚡ SUPER-SCHUSS BEREIT – loslassen!':'⚡ lädt … '+Math.round(f*100)+'%'}catch(e){}};
+ const _fc=fire;
+ fire=function(){const w=curW();if(!w||!w.chg||!onFoot||CHG.rel||RL.t>0)return _fc.apply(this,arguments);
+  if(MAG[w.id]&&magOf(w.id)<=0||own[w.id]===undefined)return _fc.apply(this,arguments);
+  if(CHG.w!==w){CHG.w=w;CHG.t=0}CHG.keep=.16;CHG.t=Math.min(w.chg,CHG.t+(DTR||.016));return};
+ const _wu=weatherUpdate;weatherUpdate=function(dt){const r=_wu.apply(this,arguments);
+  try{const w=CHG.w;if(w){if(curW()!==w||!onFoot||paused||!running){CHG.w=null;CHG.t=0;hud(-1)}
+   else{CHG.keep-=DTR||dt;const f=Math.min(1,CHG.t/w.chg);if(CHG.keep>0){hud(f);if(f>=.99){try{me.userData.rc=.4}catch(e){}}}
+    else{CHG.w=null;CHG.t=0;hud(-1);const d0=w.dmg;w.dmg=d0*(1+f*((w.chgM||5)-1));CHG.rel=true;try{fcd=0;_fc.call(null)}catch(e){}finally{CHG.rel=false;w.dmg=d0}
+     if(f>=.99){try{shake=Math.max(shake,.8);fcd=Math.max(fcd,w.cd+.5);const P=pp().position;for(let i=0;i<14;i++)spawn(P.x+Math.sin(fh)*.9,P.y+1.5,P.z+Math.cos(fh)*.9,(Math.random()-.5)*5,(Math.random()-.2)*4,(Math.random()-.5)*5,0xffe14a,.12,.5);story('⚡ SUPER-SCHUSS!',1.2)}catch(e){}}
+     else fcd=Math.max(fcd,w.cd+.15*f)}}}else hud(-1)}catch(e){}return r};
+ {const _h=holdW;holdW=function(){const r=_h.apply(this,arguments);try{const w=curW();if(w&&w.chg&&!CHG.hint[w.id]){CHG.hint[w.id]=1;story('⚡ '+w.n+' ist aufladbar: Feuertaste HALTEN lädt, LOSLASSEN gibt den Super-Schuss (bis ×'+w.chgM+' Schaden).',6)}}catch(e){}return r}}
+ {const _w=wpTxt;wpTxt=function(w){const r=_w.apply(this,arguments);return w&&w.chg?r+' ⚡':r}}
+}
 // ===== V199: XP-Leiste (Minecraft-Stil) für Chromatische Waffen =====
 {let el=null,fill=null,num=null,lk='',tt=0;const _w=weatherUpdate;weatherUpdate=function(dt){_w.apply(this,arguments);
  try{tt-=DTR||dt||0;if(tt>0)return;tt=.2;
