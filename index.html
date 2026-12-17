@@ -4796,6 +4796,10 @@ function spinDetail(redraw){const used=spinDone(),dv=document.createElement('div
  b.onclick=()=>{if(spinDone()){story('Die Gratis-Kiste ist heute schon geöffnet – morgen wieder!',3);return}try{dv.remove()}catch(e){}spinRun(redraw)};bx.appendChild(b);
  const x=document.createElement('button');x.textContent='Zurück';x.style.cssText='display:block;width:100%;margin-top:6px;padding:8px;border:0;border-radius:4px;background:#ffffff22;color:#fff;font:bold 13px Arial;cursor:pointer';x.onclick=()=>dv.remove();bx.appendChild(x);
  dv.appendChild(bx);dv.onclick=e=>{if(e.target===dv)dv.remove()};(document.getElementById('dlyOv')||document.body).appendChild(dv)}
+// ===== V274: Gekaufte neue Boote (und andere spät angelegte Fahrzeuge) werden wirklich geladen =====
+try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv){if(Array.isArray(sv.vo))for(const id of sv.vo)if(KD[id]&&ownV[id]===undefined)ownV[id]=0;
+ if(sv.vc&&typeof sv.vc==='object')for(const id in sv.vc)if(KD[id]&&Number.isFinite(sv.vc[id])&&vcol[id]===undefined)vcol[id]=sv.vc[id];
+ if(Array.isArray(sv.vb))vbLoad(sv.vb)}}catch(e){}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
