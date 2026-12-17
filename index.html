@@ -4518,6 +4518,22 @@ function bcRemAim(e){const wid=e.w?String(e.w).split('|')[0]:'';return !!(wid&&w
  }catch(e){}return r}}
 // ===== V253b: Flugzeug-Motorsound je nach Typ =====
 function planeProf(k){const t=k&&k.pl;if(t==='prop'||t==='bi'||t==='bush'||t==='glider'){if(!PROF.__prop)PROF.__prop={w1:'sawtooth',w2:'square',ga:.5,gb:.3,gc:.12,b:36,t:92,g:1,f0:260,f1:950,fl:0,v:t==='glider'?.03:.1,rum:t==='glider'?.03:.08,wh:[200,420,.015],air:1};return PROF.__prop}if(t==='heavy'||t==='biz'||(!t&&(k.span>10||k.len>10)))return PROF.airliner;return PROF.jet}
+// ===== V254: Loopings (Leertaste bzw. Shift in der Luft doppelt antippen) =====
+{const L={on:false,dir:1,pu:false,pd:false,lu:-9,ld:-9,cd:0,t:0};globalThis.__LOOP=L;const _j=jet;jet=function(dt){
+  try{car.rotation.order='YXZ';const now=performance.now()/1000,kU=!!K[' '],kD=!!K.shift,x=car.position.x,z=car.position.z,h=car.position.y-H(x,z),heavy=vk.span>10||vk.len>10||vk.pl==='heavy'||vk.pl==='biz'||vk.pl==='glider';
+   if(L.cd>0)L.cd-=dt;
+   const can=!L.on&&!heavy&&L.cd<=0&&spd>38&&Math.abs(jp)<.5;
+   if(kU&&!L.pu){if(can&&now-L.lu<.35&&h>60){L.on=true;L.dir=1;L.t=0;jp=0}L.lu=now}
+   if(kD&&!L.pd){if(can&&now-L.ld<.35&&h>90){L.on=true;L.dir=-1;L.t=0;jp=0}L.ld=now}
+   L.pu=kU;L.pd=kD;
+   if(L.on){const dur=Math.max(1.6,2.2-spd/120);L.t+=dt;jp+=L.dir*dt*2*Math.PI/dur;
+    const cp=Math.cos(jp),nx=x+Math.sin(ang)*cp*spd*dt,nz=z+Math.cos(ang)*cp*spd*dt,ny=car.position.y+Math.sin(jp)*spd*dt,g2=H(nx,nz);
+    if(jetHit(nx,ny,nz)||ny<=g2+1){wreck();L.on=false;jp=0;return}
+    jr*=1-5*dt;car.position.set(nx,ny,nz);car.rotation.set(-jp,ang,-jr*.8);
+    if(Math.abs(jp)>=2*Math.PI){L.on=false;jp=0;L.cd=.8;car.rotation.set(0,ang,0)}
+    return}
+  }catch(e){}return _j.apply(this,arguments)}
+ const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);try{if(vk&&vk.t!=='a'&&car.rotation.order==='YXZ')car.rotation.order='XYZ'}catch(e){}return r}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
