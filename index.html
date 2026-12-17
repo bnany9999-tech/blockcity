@@ -103,6 +103,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 .rs{position:relative!important;overflow:hidden}
 .rs5{background-image:linear-gradient(135deg,#ff4d78,#6e0c33)!important;box-shadow:inset 0 0 10px #ff9ab0aa;border-color:#ff8fab!important}
 .rs6{background-image:linear-gradient(120deg,#3dffe0,#7a5cff,#ff5ce1)!important;box-shadow:inset 0 0 10px #fff9;border-color:#fff!important}
+.rs8{background-image:linear-gradient(120deg,#ff2a2a,#ff8a1f,#ff3d9a,#ffe14a,#ff2a2a)!important;background-size:300% 100%!important;animation:dsg 3s linear infinite;box-shadow:inset 0 0 12px #fffb;border-color:#fff!important}
 .rs7{background-image:linear-gradient(120deg,#ff8a1f,#ff3d9a,#ffe14a)!important;box-shadow:inset 0 0 12px #fffb;border-color:#fff!important}
 .rs::before{content:'✦';position:absolute;right:4px;top:2px;font-size:12px;color:#fff;text-shadow:0 0 6px #fff;z-index:4;pointer-events:none}
 .rs:hover{animation:rvg5 1.2s ease-in-out infinite}
@@ -3722,7 +3723,7 @@ mDone=function(){if(mi>=MS.length)return;const m=MS[mi],r=m.r||500;mi++;prog=0;m
 const bcWXP={};
 function bcWLT(L){return 10*(L-1)*L}
 function bcWL(id){const x=bcWXP[id]||0;let L=1;while(L<ELMAX&&x>=bcWLT(L+1))L++;return L}
-function bcIsChr(w){return !!w&&w.lbv===7&&own[w.id]!==undefined}
+function bcIsChr(w){return !!w&&(w.lbv===7||w.ultra)&&own[w.id]!==undefined}
 function bcWlBar(w){const x=bcWXP[w.id]||0,L=bcWL(w.id),a=bcWLT(L),b=L<ELMAX?bcWLT(L+1):a,pc=L>=ELMAX?100:Math.round((x-a)/(b-a)*100),q=ELM[w.id];
  return '<div style="margin-bottom:10px;padding:8px;border-radius:8px;background:#0006;border:1px solid #ffffff33"><b style="font-size:14px;color:#ffd27a">⭐ Waffen-Level '+L+' / '+ELMAX+'</b><div style="height:10px;border-radius:5px;background:#ffffff22;margin:5px 0;overflow:hidden"><div style="height:100%;width:'+pc+'%;background:linear-gradient(90deg,#ffd27a,#ff8a1f)"></div></div><div style="font-size:11px;color:#cde">'+(L>=ELMAX?'MAX – ':x+' / '+b+' Kills · ')+'Element-Level '+(q?q.l:0)+' (automatisch = Waffen-Level). Kills mit dieser Waffe steigern beides.</div></div>'}
 {let lf=-9e9;const _f=fire;fire=function(){lf=performance.now();try{me.userData.rc=1}catch(e){}return _f.apply(this,arguments)};
@@ -3730,7 +3731,7 @@ function bcWlBar(w){const x=bcWXP[w.id]||0,L=bcWL(w.id),a=bcWLT(L),b=L<ELMAX?bcW
   try{if(!was&&performance.now()-lf<4500){const w=curW();if(bcIsChr(w)){const L0=bcWL(w.id);bcWXP[w.id]=(bcWXP[w.id]||0)+(c===bTarget?10:1);const L1=bcWL(w.id);if(L1>L0){try{if(ELM[w.id])elmApply(w)}catch(e){}story('⭐ '+w.n+' ist jetzt Waffen-Level '+L1+'!'+(ELM[w.id]?' Element-Level steigt mit.':''),4);try{saveGame()}catch(e){}}}}}catch(e){}return r}}
 {const _ea=elmApply;elmApply=function(w){try{const q=ELM[w.id];if(q)q.l=bcWL(w.id)}catch(e){}return _ea.apply(this,arguments)}}
 {const _w=wpTxt;wpTxt=function(w){const r=_w.apply(this,arguments);try{if(bcIsChr(w))return r+' ⭐'+bcWL(w.id)}catch(e){}return r}}
-try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv&&sv.wx&&typeof sv.wx==='object')for(const id in sv.wx){const w=WIX[id],n=Math.floor(sv.wx[id]);if(w&&w.lbv===7&&own[id]!==undefined&&Number.isFinite(n)&&n>0&&n<1e7)bcWXP[id]=n}}catch(e){}
+try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv&&sv.wx&&typeof sv.wx==='object')for(const id in sv.wx){const w=WIX[id],n=Math.floor(sv.wx[id]);if(w&&(w.lbv===7||w.ultra)&&own[id]!==undefined&&Number.isFinite(n)&&n>0&&n<1e7)bcWXP[id]=n}}catch(e){}
 try{for(const id in ELM){const q=ELM[id];if(q&&(bcWXP[id]||0)<bcWLT(q.l))bcWXP[id]=bcWLT(q.l)}for(const id in ELM)if(WIX[id])elmApply(WIX[id])}catch(e){}
 // ===== V199: XP-Leiste (Minecraft-Stil) für Chromatische Waffen =====
 {let el=null,fill=null,num=null,lk='',tt=0;const _w=weatherUpdate;weatherUpdate=function(dt){_w.apply(this,arguments);
@@ -3795,11 +3796,11 @@ addEventListener('keydown',e=>{try{if(e.key&&e.key.toLowerCase()==='v'&&!e.repea
 {let lt=null,mats=[],pT=0,col=new T.Color(),wp=new T.Vector3();
  const clr=()=>{for(const m of mats){try{m.emissive.setHex(m.userData.e0||0);if(m.emissiveIntensity!==undefined)m.emissiveIntensity=m.userData.i0===undefined?1:m.userData.i0}catch(e){}}mats=[]};
  const _w=weatherUpdate;weatherUpdate=function(dt){_w.apply(this,arguments);
- try{const w=curW(),lv=w&&w.lbv,rare=running&&!paused&&onFoot&&own[w.id]!==undefined&&(lv===5||lv===6||lv===7)&&handM;
+ try{const w=curW(),lv=w&&(w.lbv||(w.ultra?8:0)),rare=running&&!paused&&onFoot&&own[w.id]!==undefined&&(lv===5||lv===6||lv===7||lv===8)&&handM;
   if(!lt){lt=new T.PointLight(0xffffff,0,7);scene.add(lt)}
   if(!rare){if(lt.intensity>0)lt.intensity=0;if(mats.length)clr();return}
   const d=DTR||dt||.016,t=performance.now()/1000,fp=FPV()&&fpVM&&fpVM.m&&fpVM.vm.visible,src=fp?fpVM.m:handM;
-  if(lv===7){col.setHex(0xff8a1f);col.lerp(new T.Color(0xffc04a),.5+.5*Math.sin(t*4))}else if(lv===6){col.setHex(0x3dffe0);col.lerp(new T.Color(0xffffff),.25+.25*Math.sin(t*5))}else{col.setHex(0xff1f1f);col.lerp(new T.Color(0xff6a3a),.5+.5*Math.sin(t*7))}
+  if(lv===8){const q1=ELM[w.id],q2=ELM2[w.id];col.setHex(q1?ELEM[q1.e].h:0xff3b3b);if(q2)col.lerp(new T.Color(ELEM[q2.e].h),.5+.5*Math.sin(t*3))}else if(lv===7){col.setHex(0xff8a1f);col.lerp(new T.Color(0xffc04a),.5+.5*Math.sin(t*4))}else if(lv===6){col.setHex(0x3dffe0);col.lerp(new T.Color(0xffffff),.25+.25*Math.sin(t*5))}else{col.setHex(0xff1f1f);col.lerp(new T.Color(0xff6a3a),.5+.5*Math.sin(t*7))}
   const pul=.55+.45*Math.sin(t*(lv===5?9:6));
   // Leuchten der Waffenteile
   if(!mats.length||mats.src!==src){clr();src.traverse(o=>{const m=o.material;if(m&&m.emissive&&!mats.includes(m)){if(m.userData.e0===undefined){m.userData.e0=m.emissive.getHex();m.userData.i0=m.emissiveIntensity===undefined?1:m.emissiveIntensity}mats.push(m)}});mats.src=src}
@@ -3881,7 +3882,7 @@ function dlyOffers(){const day=dlyDay();let h=2166136261;for(const c of day){h^=
 function dlyBought(){try{const o=JSON.parse(localStorage.getItem('bc6daily')||'null');if(o&&o.day===dlyDay()&&Array.isArray(o.b))return o.b}catch(e){}return[]}
 function dlyMark(id){try{const b=dlyBought();b.push(id);localStorage.setItem('bc6daily',JSON.stringify({day:dlyDay(),b}))}catch(e){}}
 function dlyOpen(){
- const RC={2:['#2e9bff','#0b3a8a','#7fd0ff'],3:['#b25cff','#4a1a8a','#e0a8ff'],4:['#ffb52e','#a0430a','#ffe08a']};
+ const RC={2:['#2e9bff','#0b3a8a','#7fd0ff'],3:['#b25cff','#4a1a8a','#e0a8ff'],4:['#ffb52e','#a0430a','#ffe08a'],8:['#ff3b3b','#5a0a1a','#ffd0a0']};
  const ov=document.createElement('div');ov.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99991;background:radial-gradient(ellipse at 20% 0%,#2a5cff55,transparent 55%),radial-gradient(ellipse at 90% 100%,#b25cff44,transparent 55%),linear-gradient(160deg,#0a1a3f,#050b1e 70%);display:flex;flex-direction:column;align-items:center;color:#fff;font-family:Impact,"Arial Black",sans-serif;overflow:auto;padding:12px;box-sizing:border-box';
  const st=document.createElement('style');st.textContent='.dsc{position:relative;border-radius:6px;overflow:hidden;cursor:pointer;transition:transform .12s,box-shadow .12s;border:3px solid var(--c);box-shadow:0 4px 0 #0008}.dsc:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 8px 18px var(--c)}.dsc img{position:absolute;left:6%;top:6%;width:88%;height:68%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 6px 6px #000a)}.dsc .nm{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#0000,#000d 35%);padding:16px 8px 6px;text-align:center}.dsc .nm b{display:block;font-size:15px;font-style:italic;text-transform:uppercase;letter-spacing:.5px;text-shadow:0 2px 0 #000}.dsc .nm span{font:bold 12px Arial,sans-serif;color:#ffe98a}.dsc .tg{position:absolute;left:6px;top:6px;background:#ffe14a;color:#000;font:bold 12px Arial,sans-serif;padding:2px 7px;border-radius:3px;transform:skewX(-8deg)}.dsc .own{position:absolute;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;font-style:italic;letter-spacing:1px;padding:6px}@media(max-width:900px){.dsc{grid-column:span 1!important;grid-row:span 1!important}.dsc .nm b{font-size:12px}}.dsc .nm b{overflow-wrap:anywhere;line-height:1.1}@keyframes dsg{0%{background-position:0 0}100%{background-position:200% 0}}';ov.appendChild(st);document.body.appendChild(ov);
  let iv=0;const close=()=>{try{ov.remove()}catch(e){}try{clearInterval(iv)}catch(e){}};let day0=dlyDay();
@@ -3908,17 +3909,47 @@ function dlyOpen(){
   const gr=document.createElement('div');gr.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:max(190px,26vh);grid-auto-flow:dense;gap:10px';const bt=dlyBought();
   const offs=dlyOffers().slice().sort((a,b)=>rr(b.w)-rr(a.w));
   for(const {w,off} of offs){const R=rr(w),c=RC[R]||RC[2],pr=Math.round(w.dp*(100-off)/100/10)*10,sold=bt.includes(w.id),has=own[w.id]!==undefined,d=document.createElement('div');d.className='dsc';
-   d.style.cssText='--c:'+c[0]+';background:radial-gradient(circle at 50% 38%,'+c[0]+' 0,'+c[1]+' 80%);'+(R===4?'grid-column:span 2;grid-row:span 2;':'');
+   d.style.cssText='--c:'+c[0]+';background:radial-gradient(circle at 50% 38%,'+c[0]+' 0,'+c[1]+' 80%);'+(R>=4?'grid-column:span 2;grid-row:span 2;':'')+(R===8?'background:linear-gradient(135deg,#ff2a2a,#ff8a1f,#ff3d9a,#ffe14a,#ff2a2a)!important;background-size:300% 300%!important;animation:dsg 3.5s linear infinite;':'');
    const im=document.createElement('img');im.src=HBI[w.id]||'';d.appendChild(im);
    const nm=document.createElement('div');nm.className='nm';nm.innerHTML='<b></b><span></span>';nm.firstChild.textContent=w.n;nm.lastChild.textContent='$ '+pr+(off?'  (−'+off+'%)':'');d.appendChild(nm);
    if(off){const tg=document.createElement('div');tg.className='tg';tg.textContent='−'+off+' %';d.appendChild(tg)}
-   if(R===4&&!off){const tg=document.createElement('div');tg.className='tg';tg.textContent='★ FEATURED';d.appendChild(tg)}
+   if(R===8){const tg=document.createElement('div');tg.className='tg';tg.style.cssText+=';background:linear-gradient(90deg,#ff2a2a,#ffe14a);color:#000';tg.textContent='💥 ULTRA-LEGENDÄR';d.appendChild(tg)}else if(R===4&&!off){const tg=document.createElement('div');tg.className='tg';tg.textContent='★ FEATURED';d.appendChild(tg)}
    if(sold){const o=document.createElement('div');o.className='own';o.textContent='HEUTE GEKAUFT';d.appendChild(o)}else if(has){const tg=document.createElement('div');tg.className='tg';tg.style.cssText+=';left:auto;right:6px;background:#9dff9d';tg.textContent='IM BESITZ';d.appendChild(tg)}
    d.onclick=()=>detail(w,off,pr,draw);gr.appendChild(d)}
   W.appendChild(gr);const ft=document.createElement('div');ft.style.cssText='margin-top:12px;font:12px Arial,sans-serif;color:#9ab;text-align:center';ft.textContent='Exklusive Waffen – nur hier erhältlich. Das Angebot wechselt jeden Tag um Mitternacht.';W.appendChild(ft);ov.appendChild(W)};
  draw()}
 function dlyBtn(){const b=document.createElement('button');b.textContent='📅 TAGES-SHOP';b.style.cssText='white-space:nowrap;font-size:12px;padding:5px 10px;border-radius:5px;border:0;cursor:pointer;color:#fff;font-weight:bold;background:linear-gradient(90deg,#1fa86a,#e0a02f);margin-left:4px';b.onclick=()=>dlyOpen();return b}
 {const _t=trBtn;trBtn=function(){const s=document.createElement('span');s.style.cssText='display:inline-flex;align-items:center';s.appendChild(_t.apply(this,arguments));s.appendChild(dlyBtn());return s}}
+// ===== V216: Ultra-Legendär (nur Tages-Shop, Doppel-Element) =====
+RAR.push({n:'Ultra-Legendär',c:'#ff3b3b'});GRR.push('#ff3b3b,#5a0c0c');
+const ELM2={};
+const DLYU=[
+ {id:'du1',n:'Dampfhydra',cls:'lmg',dmg:16,cd:.085,spr:.05,mag:150,rl:4,dp:150000,mc:'#c04a2a',ec:0xff7a2a,els:['fire','water'],sp:'steam',desc:'Doppel-Element 🔥 Feuer + 💧 Wasser. Jeder 8. Schuss lässt eine Dampfwolke platzen: 9 m Radius, Schaden und Verlangsamung.',
+  pt:k=>[[0,0,12,3.6,2.6,'b'],[12,-.6,9,1,1,'m'],[12,.8,9,1,1,'m'],[12,2.2,9,1,1,'m'],[21,-1,1,4.6,3.6,'a'],[5,3.6,4,4.4,3.2,'g'],[-7,.3,7,3.4,1.6,'f'],[1,3.6,2,3.8,1.5,'f'],[8,-2.4,4,1.6,2,'e'],[-2,-2.4,6,1.6,2,'e']]},
+ {id:'du2',n:'Gaia-Donnerlanze',cls:'dmr',dmg:70,cd:.4,spr:.004,mag:8,rl:2.4,dp:180000,mc:'#3a8a4a',ec:0xc04dff,els:['nature','energy'],sp:'gaia',desc:'Doppel-Element 🌿 Natur + ⚡ Energie. Blitze springen auf 3 weitere Gegner über, jeder Treffer heilt dich.',
+  pt:k=>[[0,0,10,2.8,1.8,'b'],[10,.4,12,1.6,1.4,'m'],[22,.7,3,.9,.9,'e'],[-6,.2,7,3.2,1.5,'f'],[1,2.8,2,4,1.5,'f'],[3,-2.4,8,2,1.6,'s'],[4,0,5,.5,5,'a'],[8,0,5,.5,4.4,'e'],[12,-1,6,.5,3.4,'a']]},
+ {id:'du3',n:'Novaschmelzer',cls:'enrg',dmg:34,cd:.25,spr:.008,mag:20,rl:2.2,dp:220000,mc:'#ff5a3a',ec:0xffe14a,els:['fire','energy'],sp:'nova',desc:'Doppel-Element 🔥 Feuer + ⚡ Energie. Jeder Treffer zündet eine Mini-Nova, jeder 10. Schuss eine riesige Explosion.',
+  pt:k=>[[0,0,9,3.2,2.4,'b'],[9,-1,6,5.2,5.2,'e'],[9,-1.4,.8,6,6,'a'],[15,-1.4,.8,6,6,'a'],[3,-2.6,4,1.6,1.6,'e'],[1,3.2,2,4,1.5,'f'],[-4,.4,4,2.4,1.8,'m'],[5,3.2,3,1,2.8,'a']]}];
+function ultMake(){for(const d of DLYU){if(WIX[d.id])continue;const b=WCB[d.cls],i=WP.length;
+  const w=Object.assign({},b,{id:d.id,n:d.n,cls:d.cls,tier:3,rar:8,dly:1,ultra:1,price:0,dp:d.dp,mc:d.mc,ec:d.ec,sp:d.sp,els:d.els,desc:d.desc,dmg:d.dmg,cd:d.cd,spr:d.spr,sub:''});
+  w.v=.5;w.k=i%4;WP.push(w);WIX[d.id]=w;WC[d.id]=d.cls;MAG[d.id]=d.mag;MAGT[d.id]=d.rl;WPARTS['dwm_'+d.id]=d.pt;WPART2[d.id]='dwm_'+d.id;
+  try{HBI[d.id]=wIcon(w)}catch(e){HBI[d.id]=HBI[WP.find(x=>x.cls===d.cls).id]}}}
+ultMake();
+// Besitz geladen? Dann Doppel-Element setzen
+try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv&&Array.isArray(sv.w))for(const id of sv.w)if(WIX[id]&&WIX[id].ultra)own[id]=Infinity;if(sv&&Array.isArray(sv.hb))hbLoad(sv.hb)}catch(e){}
+function ultSync(){for(const d of DLYU){const w=WIX[d.id];if(!w||own[w.id]===undefined)continue;const L=bcWL(w.id),chg=!ELM[w.id]||ELM[w.id].l!==L;if(!ELM[w.id]||ELM[w.id].e!==d.els[0])ELM[w.id]={e:d.els[0],l:L};ELM[w.id].l=L;if(chg)try{elmApply(w)}catch(e){}if(!ELM2[w.id]||ELM2[w.id].e!==d.els[1])ELM2[w.id]={e:d.els[1],l:L};ELM2[w.id].l=L;if(w.dmg0===undefined)w.dmg0=w.dmg}}
+ultSync();
+{let t=0;const _w=weatherUpdate;weatherUpdate=function(dt){_w.apply(this,arguments);try{t-=DTR||dt||0;if(t>0)return;t=.5;ultSync()}catch(e){}}}
+// Zweites Element wirkt bei jedem Schuss mit
+{let lt=0;const _f=fire;fire=function(){const w=curW(),n0=bul.length;const r=_f.apply(this,arguments);
+ try{if(w&&w.ultra&&onFoot&&own[w.id]!==undefined&&bul.length>n0){const n=performance.now();if(n-lt>=Math.max(90,(w.cd||.3)*800)){lt=n;const q=ELM[w.id],q2=ELM2[w.id];if(q&&q2){ELM[w.id]=q2;try{elmFx(w)}finally{ELM[w.id]=q}}}
+  const P=pp().position,c=w.ec;
+  if(w.sp==='steam'){dwN++;if(dwN%8===0){for(const f of foes){if(f.userData.dead)continue;if(Math.hypot(f.position.x-P.x-Math.sin(fh)*10,f.position.z-P.z-Math.cos(fh)*10)<9){dwHit(f,45,0xdddddd);dwSlow(f,.5,2500)}}for(let a=0;a<30;a++)spawn(P.x+Math.sin(fh)*10+(Math.random()-.5)*8,P.y+1+Math.random()*3,P.z+Math.cos(fh)*10+(Math.random()-.5)*8,(Math.random()-.5)*2,1+Math.random()*2,(Math.random()-.5)*2,0xe8e8e8,.3,.9)}}
+  else if(w.sp==='gaia'){const L=dwLine(100,1.6,1);if(L.length){const f0=L[0][1];dwHit(f0,w.dmg*.4,c);hp=Math.min(100,hp+4);const O=foes.filter(f=>f!==f0&&!f.userData.dead&&Math.hypot(f.position.x-f0.position.x,f.position.z-f0.position.z)<20).slice(0,3);for(const f of O)dwHit(f,w.dmg*.6,0xc04dff)}}
+  else if(w.sp==='nova'){const L=dwLine(80,1.8,1);if(L.length){const f0=L[0][1];dwN++;const big=dwN%10===0;for(const q of foes.slice()){if(!q.userData.dead&&Math.hypot(q.position.x-f0.position.x,q.position.z-f0.position.z)<(big?9:3.5))dwHit(q,big?200:30,0xffb04a)}if(big)try{boom(f0.position.x,f0.position.z,8,true)}catch(e){}else for(let a=0;a<10;a++)spawn(f0.position.x,f0.position.y+2,f0.position.z,(Math.random()-.5)*7,Math.random()*3,(Math.random()-.5)*7,0xffe14a,.2,.4)}}
+ }}catch(e){}return r}}
+// Tagesangebot: zusätzlich 1 Ultra-Legendär pro Tag
+{const _o=dlyOffers;dlyOffers=function(){const out=_o.apply(this,arguments);try{const day=dlyDay();let h=7;for(const c of day){h=Math.imul(h^c.charCodeAt(0),16777619)}const u=DLYU[((h>>>0)%DLYU.length)];if(u&&!out.some(o=>o.w.id===u.id))out.push({w:WIX[u.id],off:0})}catch(e){}return out}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
