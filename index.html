@@ -1086,7 +1086,7 @@ let BF=null,LAIR=null;
 function spawnBigfoot(x,z){const a=mkAnimal('bigfoot');a.position.set(x,H(x,z),z);Object.assign(a.userData,{hx:x,hz:z,rr:18,t:2,hd:0});scene.add(a);animals.push(a);BF=a;shake=Math.max(shake,.8);story('Ein tiefes Brüllen hallt durch den Wald … BIGFOOT!',8)}
 const HARB=new Map();
 function harborSpot(ci,cj){const k=ci+','+cj;let v=HARB.get(k);if(v!==undefined)return v;v=null;const x0=ci*CH,z0=cj*CH,nc=nearCity(x0+64,z0+64);
- if(hash(ci*41+5,cj*43+9)>=.45&&!isCity(Math.floor((x0+64)/CELL),Math.floor((z0+64)/CELL))){
+ if(hash(ci*41+5,cj*43+9)>=.85&&!isCity(Math.floor((x0+64)/CELL),Math.floor((z0+64)/CELL))){
   for(let t=0;t<70;t++){const sx=x0+8+hash(ci*61+t,cj*67+3)*112,sz=z0+8+hash(ci*71+5,cj*73+t)*112,h=H(sx,sz);if(h<WL+.2||h>2.5||0)continue;
    let f=null;for(const d of[[1,0],[-1,0],[0,1],[0,-1]])if(H(sx+d[0]*14,sz+d[1]*14)<WL-1&&H(sx+d[0]*26,sz+d[1]*26)<WL-1&&H(sx-d[0]*10,sz-d[1]*10)>WL+.3){f=d;break}
    if(f&&harbOK(sx,sz,f[0],f[1])){v={x:sx,z:sz,dx:f[0],dz:f[1]};break}}}
