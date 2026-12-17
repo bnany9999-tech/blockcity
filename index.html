@@ -1874,7 +1874,7 @@ function tapVeh(cx,cy){if(!running||paused||!onFoot||pdead>0||railRide||PS.u)ret
  for(const n of traf)test(n.position.x,n.position.y,n.position.z);
  if(OL.on){for(const e of OL.rem.values()){const k=e.v?KD[e.v]:null;if(e.a&&e.g.visible&&k&&k.t==='g'&&!k.bike&&!e.ps)test(e.x,e.y,e.z)}
   if(NZ.guest)for(const g of NZ.gh.values())if(g.kind==='c'&&!g.st)test(g.x,g.ya!==undefined?g.ya:H(g.x,g.z),g.z)}
- if(!best&&heist&&heist.stage===1&&!heist.armed&&Math.hypot(me.position.x-heist.lm.vault.dx,me.position.z-heist.lm.vault.dz)<6){robShop();return}
+ if(heist&&heist.stage===1&&!heist.armed&&Math.hypot(me.position.x-heist.lm.vault.dx,me.position.z-heist.lm.vault.dz)<6){robShop();return}
  if(!best)return;
  const d=Math.hypot(best.x-me.position.x,best.z-me.position.z);
  if(best.tag==='clerk'){if(d>9){story('Zu weit weg – geh näher an den Verkäufer.',2);return}robShop();return}
@@ -4492,6 +4492,11 @@ function bcRemAim(e){const wid=e.w?String(e.w).split('|')[0]:'';return !!(wid&&w
 }
 // ===== V248: Nahkampfwaffe im Leerlauf natürlich halten =====
 {const _a=anim;anim=function(g,ph,amp,aim){_a.apply(this,arguments);if(g!==me)return;try{const w=curW();if(!w||!w.melee||w.id==='fist'||!handM||!onFoot)return;const ML=globalThis.__MEL,sw=(ML&&ML.on)||SWG>0;const tgt=sw?.9:-.25;handM.rotation.x+=(tgt-handM.rotation.x)*Math.min(1,(DTR||.016)*12);}catch(e){}}}
+// ===== V249: Handy-Knopf zum Ausrauben (Kasse / Bank / Tresor) =====
+{let btn=null,tt=0,vis=false;
+ try{const pad=document.getElementById('pad');if(pad&&pad.lastElementChild&&document.createElement){btn=document.createElement('b');btn.id='brob';btn.textContent='💰';btn.style.display='none';pad.lastElementChild.appendChild(btn);
+  btn.addEventListener('touchstart',e=>{e.preventDefault();robShop()});btn.addEventListener('click',e=>{robShop()})}}catch(e){btn=null}
+ let lh=null,lc=0;const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);try{if(lh&&!heist){if(CT.heist===lc&&lh.lm&&lh.lm.clerk)lh.lm.clerk.userData.robCd=Math.min(lh.lm.clerk.userData.robCd,20);lh=null}if(heist&&heist!==lh){lh=heist;lc=CT.heist}}catch(e){}try{if(btn){tt-=dt;if(tt<=0){tt=.25;let v=false;if(onFoot&&!pdead&&running){if(heist&&heist.stage===1&&!heist.armed&&Math.hypot(me.position.x-heist.lm.vault.dx,me.position.z-heist.lm.vault.dz)<6)v=true;else if(!heist||true){for(const c of clerks){const u=c.userData;if(u.shop!=='police'&&!u.dead&&u.robCd<=0&&near(c,me.position.x,me.position.z,9)){v=true;break}}}}if(v!==vis){vis=v;btn.style.display=v?'':'none'}}}}catch(e){}return r}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
