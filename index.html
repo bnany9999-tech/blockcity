@@ -4536,6 +4536,12 @@ function planeProf(k){const t=k&&k.pl;if(t==='prop'||t==='bi'||t==='bush'||t==='
  const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);try{if(vk&&vk.t!=='a'&&car.rotation.order==='YXZ')car.rotation.order='XYZ'}catch(e){}return r}}
 // ===== V255: Segelflugzeug (Gleiter) kann schießen (F) und Bomben werfen (G) =====
 try{for(const id in KD){const k=KD[id];if(k&&k.t==='a'&&k.pl==='glider')k.gun=1}}catch(e){}
+// ===== V256: Waffen-Level (Ultra / Exotisch / Chromatisch) zuverlässig speichern und laden =====
+{try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv&&sv.wx&&typeof sv.wx==='object')for(const id in sv.wx){const w=WIX[id],n=Math.floor(sv.wx[id]);if(w&&(w.ultra||w.lbv>=5)&&own[id]!==undefined&&Number.isFinite(n)&&n>0&&n<1e7&&n>(bcWXP[id]||0))bcWXP[id]=n;}
+  try{ultSync()}catch(e){}}catch(e){}
+ let last='',t=0;const sig=()=>{let q='';for(const id in bcWXP)q+=id+':'+bcWXP[id]+',';return q};
+ const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);try{t-=dt;if(t<=0){t=15;const q=sig();if(q!==last){last=q;saveGame()}}}catch(e){}return r};
+ try{addEventListener('pagehide',()=>{try{saveGame()}catch(e){}});document.addEventListener('visibilitychange',()=>{try{if(document.hidden)saveGame()}catch(e){}})}catch(e){}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
