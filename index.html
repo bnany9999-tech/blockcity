@@ -4701,6 +4701,25 @@ try{for(const[id]of NBt)PROF[id]=PROF.boat||PROF.yacht}catch(e){}
 // ===== V264: Slot 1 (Hand) nur mit Nahkampfwaffen tauschbar =====
 {const _hl=hbLoad;hbLoad=function(a){_hl.apply(this,arguments);try{const ix=WP.findIndex(w=>w.id===a[0]);if(ix>0&&WP[ix].melee&&own[WP[ix].id]!==undefined&&HB.indexOf(ix)<0)HB[0]=ix;else HB[0]=0}catch(e){HB[0]=0}}
  const _uh=updHotbar;updHotbar=function(){if(HB[0]<0||HB[0]===undefined||(HB[0]>0&&!(WP[HB[0]]&&WP[HB[0]].melee)))HB[0]=0;return _uh.apply(this,arguments)}}
+// ===== V266: eigene Autohaus-Bilder für die neuen Boote =====
+{const _vi=vIcon;vIcon=function(id,col){const k=KD[id];if(!k||!k.bb)return _vi.apply(this,arguments);try{const cv=document.createElement('canvas');cv.width=120;cv.height=64;const x=cv.getContext('2d');if(!x)return _vi.apply(this,arguments);
+ const c=col!==undefined?('#'+(col>>>0).toString(16).padStart(6,'0')):('#'+(k.c0>>>0).toString(16).padStart(6,'0')),R=(f,a,b,w,h)=>{x.fillStyle=f;x.fillRect(a,b,w,h)},P=(f,pts)=>{x.fillStyle=f;x.beginPath();x.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)x.lineTo(pts[i],pts[i+1]);x.closePath();x.fill()};
+ R('#2a6fd0',0,50,120,14);R('#9ad',0,50,120,2);const W='#f4f4f4',D='#23364d',G='#2a2d33';
+ switch(id){
+ case'jetski':P(c,[22,44,100,44,92,52,28,52]);R(W,60,36,26,8);R(G,44,34,18,10);R(G,56,26,3,10);R(D,76,30,12,6);break;
+ case'schlauch':R(c,14,40,92,12);R(c,8,42,8,8);R(c,104,42,8,8);R('#9a8a6a',28,36,64,4);R(G,92,30,6,12);break;
+ case'segel':P(c,[10,42,110,42,96,54,24,54]);R('#8a6a3a',58,6,3,36);P(W,[60,8,60,40,96,40]);P('#e8a0a0',[56,12,56,40,26,40]);R(W,36,34,18,8);break;
+ case'kat':R(c,6,42,108,6);R(c,6,52,108,6);R(W,22,34,76,8);R(D,28,36,64,4);R('#8a6a3a',58,8,3,28);P(W,[60,10,60,34,92,34]);break;
+ case'race':P(c,[6,44,116,40,96,54,18,54]);R(W,6,46,100,3);R(D,56,34,22,10);R(G,12,38,16,6);R(G,10,34,6,6);break;
+ case'fisch':P(c,[8,38,112,38,100,54,20,54]);R(W,52,24,34,14);R(D,56,28,26,5);R(G,26,10,3,28);R(G,26,10,28,3);R('#ff5533',22,40,6,6);R('#ffd21f',32,40,6,6);break;
+ case'ausflug':P(c,[4,40,116,40,104,54,14,54]);R(W,22,26,78,14);R(D,26,30,70,5);R(W,40,16,48,10);R(D,44,19,40,4);R('#d01c2a',64,6,8,10);break;
+ case'pirat':P('#5a3a1a',[6,36,114,36,100,54,18,54]);R('#8a6a3a',40,6,3,32);R('#8a6a3a',74,10,3,28);R('#1b1d22',44,8,26,18);R('#1b1d22',78,12,22,16);R('#d01c2a',40,2,10,5);R(c,22,40,80,4);break;
+ case'tret':R(c,26,42,64,10);R(W,40,34,26,8);R(c,88,24,4,18);R(c,88,24,14,6);R('#ff9a1f',98,26,6,4);break;
+ case'fracht':R(c,4,42,112,10);R(W,6,32,18,10);R(D,8,35,14,4);const cc=['#d01c2a','#1e66e0','#f5c518','#20a84a','#ff7a00'];for(let i=0;i<5;i++)R(cc[i],30+i*17,32,15,10);for(let i=0;i<3;i++)R(cc[(i+2)%5],38+i*17,22,15,10);break;
+ case'hover':R('#15171c',8,44,104,10);R(c,16,34,88,10);R(W,50,22,34,12);R(D,56,26,24,5);R('#15171c',16,18,4,22);R('#c9ced6',6,12,24,3);break;
+ case'drache':P(c,[8,42,112,42,104,52,14,52]);R('#f5c518',10,40,100,3);R(c,104,28,10,14);R('#f5c518',110,24,4,8);R('#d01c2a',112,32,6,4);for(let i=0;i<6;i++)R(G,22+i*14,44,8,2);break;
+ default:return _vi.apply(this,arguments)}
+ return cv.toDataURL()}catch(e){}return _vi.apply(this,arguments)}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
