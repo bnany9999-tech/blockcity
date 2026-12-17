@@ -2015,7 +2015,7 @@ function gunShopUI(l){paused=true;$('shop').style.display='flex';const L=$('shL'
    if(w&&rr(w)>=5)d.className='rs rs'+rr(w);
    d.style.cssText='position:relative;flex:1 1 0;min-height:0;border-radius:5px;cursor:pointer;'+(i===selS?'outline:2px solid #ffe14a;outline-offset:1px;':'')+'border:2px solid '+(i===selS?'#ffe14a':'#ffffff22')+';background:'+(w?'linear-gradient(160deg,'+g[0]+','+g[1]+')':'#0005');
    d.innerHTML=(w?'<img src="'+HBI[w.id]+'" style="position:absolute;left:14px;top:12%;width:62px;height:76%;object-fit:contain;image-rendering:pixelated">':'')+'<span style="position:absolute;left:3px;top:0;font:bold 10px monospace;color:#fff">'+(i+1)+'</span>';
-   if(w&&ELM[w.id]){const E=ELEM[ELM[w.id].e],eb=document.createElement('span');eb.textContent=E.e+ELM[w.id].l;eb.style.cssText='position:absolute;right:3px;bottom:1px;font:bold 11px sans-serif;color:#fff;text-shadow:0 0 4px '+E.c+',0 0 6px '+E.c;d.appendChild(eb)}d.onclick=()=>{if(i>0)selS=i;if(x>=0)selW=x;R()};lo.appendChild(d)}
+   if(w&&ELM[w.id]){const E=ELEM[ELM[w.id].e],eb=document.createElement('span');eb.textContent=E.e+ELM[w.id].l;eb.style.cssText='position:absolute;right:3px;bottom:1px;font:bold 11px sans-serif;color:#fff;text-shadow:0 0 4px '+E.c+',0 0 6px '+E.c;d.appendChild(eb)}d.onclick=()=>{selS=i;if(x>=0)selW=x;R()};lo.appendChild(d)}
   body.appendChild(lo);
   // Raster
   const list=WP.filter(w=>(w.id!=='fist'||tab==='alle'||(tab==='lager'&&HB[0]!==0))&&(!w.dly||tab==='lager')&&(!w.lbv||own[w.id]!==undefined)&&(tab==='lager'||(!ELM[w.id]&&!hasMods(w)))&&(tab==='alle'||(tab==='lager'?(own[w.id]!==undefined&&(HB.indexOf(WP.indexOf(w))<0||EXTRA[w.id]>0||ELM[w.id]||hasMods(w))):tab==='lade'?!!w.chg:(w.cls===tab&&!w.chg))));
