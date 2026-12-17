@@ -422,7 +422,20 @@ function mkPed(c,pc,gun,fem,hat){if(fem===undefined)fem=rnd()<.5;const g=new T.G
  const legs=[limb(lgG,.85,pt,-.14,.85),limb(lgG,.85,pt,.14,.85)],arms=[limb(amG,.8,cl,-.4,1.75),limb(amG,.8,cl,.4,1.75)];
  if(gun){const w=new T.Mesh(box,gunM);w.scale.set(.1,.16,.4);w.position.set(0,-.78,.15);arms[1].add(w)}
  g.userData={legs,arms,ph:rnd()*6};return g}
-function anim(g,ph,amp,aim){const u=g.userData,s=Math.sin(ph)*amp;u.legs[0].rotation.x=s;u.legs[1].rotation.x=-s;u.arms[0].rotation.x=aim?-1.5:-s;u.arms[1].rotation.x=aim?-1.5:s}
+function anim(g,ph,amp,aim){const u=g.userData,L=u.legs,A=u.arms,nw=performance.now();
+ if(!u.bp){u.bp=g.children.filter(o=>o.isMesh||o.geometry).map(o=>[o,o.position.y,o.position.z]);u.ca=amp;u.lt=nw;u.rc=0}
+ const dt=Math.min(.1,(nw-u.lt)/1000);u.lt=nw;u.ca+=(amp-u.ca)*Math.min(1,dt*14);const a=u.ca,s=Math.sin(ph)*a,run=Math.min(1,a/1.1),tt=nw/1000+(u.bo||(u.bo=Math.random()*6));
+ u.rc=Math.max(0,u.rc-dt*5);const air=g===me&&typeof jOff!=='undefined'&&jOff>.2&&!u.clm;
+ let lx0=s,lx1=-s,ax0=-s,ax1=s,az0=0,az1=0;
+ if(air){const f=Math.max(-1,Math.min(1,mvy/9));lx0=.5-f*.2;lx1=-.35;ax0=-1.9+f*.5;ax1=-1.7+f*.5;az0=.35;az1=-.35}
+ else{
+  if(a<.08){const b=Math.sin(tt*2);ax0=.04*b;ax1=-.04*b;az0=.07+.015*b;az1=-.07-.015*b}
+  if(aim){ax1=-1.5+u.rc*.55;ax0=-1.38+u.rc*.35;az0=.28;az1=0}}
+ L[0].rotation.x=lx0;L[1].rotation.x=lx1;A[0].rotation.x=ax0;A[1].rotation.x=ax1;A[0].rotation.z=az0;A[1].rotation.z=az1;
+ const bob=air?0:Math.abs(Math.sin(ph))*a*.06+(a<.08?Math.sin(tt*2)*.008:0),lean=air?0:run*.12;
+ L[0].scale.y=air?1:1-.1*Math.max(0,-lx0)/(a+.2);L[1].scale.y=air?1:1-.1*Math.max(0,-lx1)/(a+.2);
+ for(const q of u.bp){const o=q[0];o.position.y=q[1]+bob;o.position.z=q[2]+(q[1]>1.9?lean:q[1]>1.1?lean*.5:0)}
+ A[0].position.y=1.75+bob;A[1].position.y=1.75+bob}
 // ===== Fahrzeuge =====
 const KD={
  escooter:{n:'E-Scooter ⚡',cls:'Elektro',price:0,free:1,t:'g',max:72,acc:46,turn:2.3,rw:.7,bike:1},scooter:{n:'Roller',cls:'Motorrad',price:600,t:'g',max:24,acc:16,turn:2.6,rw:.8,bike:1},chopper:{n:'Chopper',cls:'Motorrad',price:1800,t:'g',max:32,acc:19,turn:2.2,rw:.8,bike:1},sportbike:{n:'Sportbike',cls:'Motorrad',price:3500,t:'g',max:42,acc:26,turn:2.5,rw:.8,bike:1},
@@ -804,7 +817,7 @@ function foot(dt){const dd=pdead>0;
    else if(bl&&mv>0&&bl.top>me.position.y+.6&&bl.top<=H(nx,nz)+3.6&&!bl.soft){climbing=true;jOff+=5.5*dt;mvy=0;stuckT=0;if(me.position.y+.4+5.5*dt*2>=bl.top){me.position.x+=Math.sin(fh)*1.0;me.position.z+=Math.cos(fh)*1.0;jOff=Math.max(jOff,bl.top-H(me.position.x,me.position.z)+.05)}}
    else if(vb&&mv>0){climbing=true;jOff+=5.5*dt;mvy=0;stuckT=0;const vt2=vehTop(nx,nz,.4);if(me.position.y+.3+5.5*dt*2>=vt2){me.position.x+=Math.sin(fh)*1.0;me.position.z+=Math.cos(fh)*1.0}}
    else if(mv!==0){stuckT+=dt;if(stuckT>3){stuckT=0;unstick()}}
-   mph+=dt*Math.abs(sp)*1.6;anim(me,mph,climbing?1.2:Math.abs(mv)*(sp>8?1.1:.8),aimT>0||curW().id!=='fist');
+   me.userData.clm=climbing;mph+=dt*Math.abs(sp)*1.6;anim(me,mph,climbing?1.2:Math.abs(mv)*(sp>8?1.1:.8),aimT>0||curW().id!=='fist');
    if(climbing)me.userData.arms.forEach(a=>a.rotation.x=-2.8);
    if(!climbing){mvy-=26*dt;if(chute&&mvy<-4.5)mvy=-4.5;jOff+=mvy*dt}}
   me.rotation.y=fh;
@@ -3706,7 +3719,7 @@ function bcWL(id){const x=bcWXP[id]||0;let L=1;while(L<ELMAX&&x>=bcWLT(L+1))L++;
 function bcIsChr(w){return !!w&&w.lbv===7&&own[w.id]!==undefined}
 function bcWlBar(w){const x=bcWXP[w.id]||0,L=bcWL(w.id),a=bcWLT(L),b=L<ELMAX?bcWLT(L+1):a,pc=L>=ELMAX?100:Math.round((x-a)/(b-a)*100),q=ELM[w.id];
  return '<div style="margin-bottom:10px;padding:8px;border-radius:8px;background:#0006;border:1px solid #ffffff33"><b style="font-size:14px;color:#ffd27a">⭐ Waffen-Level '+L+' / '+ELMAX+'</b><div style="height:10px;border-radius:5px;background:#ffffff22;margin:5px 0;overflow:hidden"><div style="height:100%;width:'+pc+'%;background:linear-gradient(90deg,#ffd27a,#ff8a1f)"></div></div><div style="font-size:11px;color:#cde">'+(L>=ELMAX?'MAX – ':x+' / '+b+' Kills · ')+'Element-Level '+(q?q.l:0)+' (max. '+L+'). Kills mit dieser Waffe steigern das Waffen-Level, das Element lässt sich bis dorthin aufwerten.</div></div>'}
-{let lf=-9e9;const _f=fire;fire=function(){lf=performance.now();return _f.apply(this,arguments)};
+{let lf=-9e9;const _f=fire;fire=function(){lf=performance.now();try{me.userData.rc=1}catch(e){}return _f.apply(this,arguments)};
  const _k=killFoe;killFoe=function(c){const was=c&&c.userData&&c.userData.dead;const r=_k.apply(this,arguments);
   try{if(!was&&performance.now()-lf<4500){const w=curW();if(bcIsChr(w)){const L0=bcWL(w.id);bcWXP[w.id]=(bcWXP[w.id]||0)+(c===bTarget?10:1);const L1=bcWL(w.id);if(L1>L0){story('⭐ '+w.n+' ist jetzt Waffen-Level '+L1+'! Element aufwertbar.',4);try{saveGame()}catch(e){}}}}}catch(e){}return r}}
 {const _w=wpTxt;wpTxt=function(w){const r=_w.apply(this,arguments);try{if(bcIsChr(w))return r+' ⭐'+bcWL(w.id)}catch(e){}return r}}
