@@ -3839,8 +3839,9 @@ addEventListener('keydown',e=>{try{if(e.key&&e.key.toLowerCase()==='v'&&!e.repea
    fpVM={vm,gun:mkA(-.4),sup:mkA(.4),m:null,key:'',x:0,y:0};cam.add(vm);scene.add(cam)}
   const V=fpVM;V.vm.visible=!!FP&&!(so>.6);
   if(FP){const A=me.userData.arms;V.gun.rotation.order='YXZ';V.sup.rotation.order='YXZ';V.gun.rotation.x=A[1].rotation.x;V.gun.rotation.y=-A[1].rotation.y;V.gun.rotation.z=-A[1].rotation.z;V.sup.rotation.x=A[0].rotation.x;V.sup.rotation.y=-A[0].rotation.y;V.sup.rotation.z=-A[0].rotation.z;
+   V.cls=false;{const S2=me.userData.s2;if(S2&&handM){V.cls=true;V.gun.rotation.y=0;V.gun.rotation.z=-(S2[3]+(handM.userData.hand||0));V.sup.rotation.y=0;V.sup.rotation.z=-S2[2]}}
    const k=handM?handM.uuid:'';if(k!==V.key){V.key=k;if(V.m){V.gun.remove(V.m);V.m=null}if(handM){V.m=handM.clone();V.gun.add(V.m)}}
-   if(V.m&&handM){V.m.position.set(-handM.position.x,handM.position.y,handM.position.z);V.m.rotation.order=handM.rotation.order;V.m.rotation.set(handM.rotation.x,-handM.rotation.y,-handM.rotation.z)}
+   if(V.m&&handM){V.m.position.set(-handM.position.x,handM.position.y,handM.position.z);V.m.rotation.order=handM.rotation.order;if(V.cls)V.m.rotation.set(handM.rotation.x,0,0);else V.m.rotation.set(handM.rotation.x,-handM.rotation.y,-handM.rotation.z)}
    const sp=fpPrev?Math.hypot(me.position.x-fpPrev.x,me.position.z-fpPrev.z)/Math.max(.001,d):0;fpPrev={x:me.position.x,z:me.position.z};
    const bob=Math.sin(mph*1.0)*.012*Math.min(1,sp/6),ads=sc&&fpAim?Math.min(1,(fpZ-1)/Math.max(.15,sc-1)):0;
    V.vm.position.set(-.2*ads+.02,-.27+.06*ads+bob,-.16)}
