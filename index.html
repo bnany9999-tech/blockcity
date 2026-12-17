@@ -3140,9 +3140,9 @@ function perfTick(dt){const e=PF.ema+=(Math.min(dt,.1)-PF.ema)*.06;PF.fr++;
  // Schatten nur jedes 2. Bild neu rendern, wenn das Spiel unter ~45 fps laeuft
  try{const th=e>.022;sun.shadow.autoUpdate=!th;if(th)sun.shadow.needsUpdate=(PF.fr&1)===0}catch(er){}
  if(SET.k4)return;
- if(e>.030){PF.slow+=dt;PF.fast=0}else if(e<.0185){PF.fast+=dt;PF.slow=0}else{PF.slow=PF.fast=0}
- if(PF.slow>1.5&&PF.s>.6){PF.s=Math.max(.6,PF.s-.15);PF.slow=0;try{ren.setPixelRatio(PF.base*PF.s);ren.setSize(innerWidth,innerHeight)}catch(er){}}
- else if(PF.fast>4&&PF.s<1){PF.s=Math.min(1,PF.s+.15);PF.fast=0;try{ren.setPixelRatio(PF.base*PF.s);ren.setSize(innerWidth,innerHeight)}catch(er){}}}
+ if(e>.034){PF.slow+=dt;PF.fast=0}else if(e<.022){PF.fast+=dt;PF.slow=0}else{PF.slow=PF.fast=0}
+ if(PF.slow>3.5&&PF.s>.75){PF.s=Math.max(.75,PF.s-.125);PF.slow=0;try{ren.setPixelRatio(PF.base*PF.s);ren.setSize(innerWidth,innerHeight)}catch(er){}}
+ else if(PF.fast>1.8&&PF.s<1){PF.s=Math.min(1,PF.s+.125);PF.fast=0;try{ren.setPixelRatio(PF.base*PF.s);ren.setSize(innerWidth,innerHeight)}catch(er){}}}
 function farCull(){const P=pp(),px=P.position.x,pz=P.position.z,R2=320*320;for(const a of animals){const u=a.userData,dx=a.position.x-px,dz=a.position.z-pz,far=dx*dx+dz*dz>R2;if(far&&a.visible){a.visible=false;u.farHid=1}else if(!far&&u.farHid){a.visible=true;u.farHid=0}}
  for(const n of nboats){const u=n.userData,dx=n.position.x-px,dz=n.position.z-pz,far=dx*dx+dz*dz>R2;if(far&&n.visible){n.visible=false;u.farHid=1}else if(!far&&u.farHid){n.visible=true;u.farHid=0}}}
 {const _w6=weatherUpdate;weatherUpdate=function(dt){const r=_w6.apply(this,arguments);try{perfTick(DTR);if((PF.fr&7)===0)farCull()}catch(e){globalThis.PFERR=e.stack}return r}}
