@@ -3870,9 +3870,43 @@ const DLYW2=[
  {id:'dw34',n:'Jägersiegel',cls:'ar',rar:4,dmg:16,cd:.11,spr:.02,mag:30,rl:2,dp:62000,mc:'#2a5a3a',ec:0x7dff9a,sp:'lock',desc:'Zielsuchend: jeder Schuss trifft zusätzlich den nächsten Gegner vor dir (60 % Schaden).',pt:k=>dwP({L:10,bl:7,st:6,sc:true,sl:6,mg:3,ex:[[2,-3.2,4,1.2,1.2,'e'],[14,-1,1,2,2,'a']]})},
  {id:'dw35',n:'Donnergott',cls:'enrg',rar:4,dmg:22,cd:.22,spr:.012,mag:24,rl:2.2,dp:66000,mc:'#3a3a8a',ec:0xffff6a,sp:'thor',desc:'Jeder 7. Schuss ruft bis zu 5 Blitzeinschläge auf Gegner im Umkreis von 30 m (55 Schaden).',pt:k=>dwP({L:9,H:3,bl:5,ex:[[9,-1.2,1,5,.8,'e'],[11,-1.2,1,5,.8,'e'],[13,-1.2,1,5,.8,'e'],[3,-3,4,1.4,3.4,'a']]})},
  {id:'dw36',n:'Kugelblitz',cls:'pist',rar:4,dmg:30,cd:.45,spr:.01,mag:8,rl:1.6,dp:72000,mc:'#8a8ae8',ec:0x9aeaff,sp:'orb',desc:'Verschießt eine langsame Energiekugel: 2 s lang 6 Schaden alle 0,1 s an allen Gegnern in ihrer Nähe.',pt:k=>dwP({L:7,bl:3,ex:[[7,-1,1.4,3.4,3.4,'e'],[8.4,-.5,1,2.4,2.4,'a'],[1,-2,4,.8,2.4,'e']]})}];
+
+// ===== V227: Tages-Waffen-Pool so gross wie das normale Sortiment (generierte, einzigartige Waffen) =====
+const DLYG=(()=>{try{
+ const r=dlyRng(20261217),R=(a,b)=>a+r()*(b-a),Ri=(a,b)=>Math.floor(R(a,b+.999));
+ const PRE=['Aschen','Basalt','Chrom','Dorn','Eisen','Falken','Glut','Hagel','Irrlicht','Jade','Kobalt','Lava','Mond','Nebel','Onyx','Pfeil','Quarz','Rabe','Sturm','Titan','Umbra','Viper','Wolf','Xenon','Yeti','Zenit','Adler','Bernstein','Drachen','Echo','Fuchs','Geist','Habicht','Iris','Jäger','Kometen','Luchs','Magma','Nova','Orkan','Phantom','Rubin','Schatten','Tiger','Vulkan','Wächter','Zyklon','Nacht'];
+ const NOUN={pist:['Pistole','Nagler','Taschenfeuer','Schnapper','Handkanone'],rev:['Revolver','Trommel','Sechsschuss','Donnerhand'],smg:['MP','Sprüher','Schwärmer','Kurzläufer','Stakkato'],ar:['Karabiner','Sturmgewehr','Läufer','Stürmer','Gewehr'],shot:['Flinte','Streuer','Schrotspeier','Brecher'],dmr:['Präzisionsgewehr','Späher','Schütze','Spitzer'],snip:['Scharfschütze','Fernrohr','Reißer','Weitschuss'],lmg:['MG','Hagelwerfer','Dauerfeuer','Brummer'],enrg:['Strahler','Plasmawerfer','Ionenkanone','Pulser']};
+ const CNT=[['pist',70],['rev',29],['smg',57],['ar',59],['shot',49],['dmr',31],['snip',31],['lmg',29],['enrg',44]];
+ const base=[].concat(DLYW,DLYW2),spl=base.map(d=>d.sp),spd={};for(const d of base)spd[d.sp]=d.desc;
+ const rars=[];for(let i=0;i<190;i++)rars.push(2);for(let i=0;i<130;i++)rars.push(3);for(let i=0;i<79;i++)rars.push(4);
+ for(let i=rars.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[rars[i],rars[j]]=[rars[j],rars[i]]}
+ const used=new Set(WP.map(w=>w.n)),out=[];let n=0;
+ const HUE=h=>{h=((h%360)+360)%360;const c=.5,x=c*(1-Math.abs((h/60)%2-1)),m=.25;let a=[0,0,0];if(h<60)a=[c,x,0];else if(h<120)a=[x,c,0];else if(h<180)a=[0,c,x];else if(h<240)a=[0,x,c];else if(h<300)a=[x,0,c];else a=[c,0,x];return'#'+a.map(v=>Math.round((v+m)*255).toString(16).padStart(2,'0')).join('')};
+ const HEX=h=>{h=((h%360)+360)%360;const c=1,x=1-Math.abs((h/60)%2-1);let a=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return(Math.round(a[0]*255)<<16)|(Math.round(a[1]*255)<<8)|Math.round(a[2]*255)};
+ const SH={pist:{L:[5,7],H:[2.2,3],bl:[2,5]},rev:{L:[5,7],H:[2.4,3],bl:[4,8]},smg:{L:[6,9],H:[2.6,3.2],bl:[3,6],mg:1},ar:{L:[8,11],H:[2.4,3],bl:[4,8],st:[4,7]},shot:{L:[5,7],H:[2.8,3.6],W:[2.2,2.8],bl:[6,10],st:[4,6]},dmr:{L:[8,11],H:[2.2,2.6],bl:[9,15],st:[5,7],sc:1},snip:{L:[8,10],H:[2.2,2.6],bl:[16,24],st:[6,8],sc:1},lmg:{L:[9,12],H:[3,3.6],bl:[6,10],st:[4,6],mg:1},enrg:{L:[7,9],H:[2.6,3.2],bl:[2,5]}};
+ for(const [cl,cnt] of CNT){const b=WCB[cl],sh=SH[cl];
+  for(let i=0;i<cnt;i++){const R2=rars[n],id='dg'+String(n+1).padStart(3,'0');n++;
+   let nm='',t=0;do{const pr=PRE[Math.floor(r()*PRE.length)],no=NOUN[cl][Math.floor(r()*NOUN[cl].length)];nm=pr+'-'+no+(t>12?' '+['II','III','IV','V','VI','VII'][t%6]:'');t++}while(used.has(nm)&&t<40);used.add(nm);
+   const sp1=spl[Math.floor(r()*spl.length)];let sp2=null;if(R2>=3){do{sp2=spl[Math.floor(r()*spl.length)]}while(sp2===sp1)}
+   const hue=r()*360,mc=HUE(hue),ec=HEX(hue+150+r()*60),pm=1+.12*(R2-2);
+   const o={L:R(...sh.L),H:R(...sh.H),W:sh.W?R(...sh.W):R(1.5,2.2),bl:R(...sh.bl),bn:(cl==='shot'||cl==='lmg'||cl==='smg')&&r()<.35?2:1,mz:r()<.45,gh:R(3.4,4.6),ex:[]};
+   if(sh.st)o.st=R(...sh.st);if(sh.sc){o.sc=true;o.sl=R(4,8)}if(sh.mg&&r()<.8){o.mg=R(3,5);o.mgz=R(2,5)}
+   const nx=Ri(0,3);for(let k=0;k<nx;k++){const q=Math.floor(r()*5);const L=o.L,H=o.H,W=o.W;
+    if(q===0)o.ex.push([R(1,3),-.25,L*R(.4,.7),.5,W+.9,'e']);
+    else if(q===1)o.ex.push([L+o.bl*R(.3,.7),-.5,1,H*.8+1.4,W+1.4,'e']);
+    else if(q===2)o.ex.push([L*R(.2,.5),H,3,R(1,2),W+1.6,'a']);
+    else if(q===3)o.ex.push([R(1,3),-1.2,L*.7,.5,.6,'a']);
+    else o.ex.push([R(2,5),H*.4,R(3,5),H*.5,W+1.2,'e'])}
+   const dmg=Math.max(4,Math.round(b.dmg*R(.85,1.35)*pm)),cd=Math.max(.04,+(b.cd*R(.85,1.25)).toFixed(3)),mag=Math.max(2,Math.round(b.mag*R(.85,1.3)));
+   const dp=Math.round((R2===2?R(6000,10000):R2===3?R(14000,24000):R(40000,72000))/100)*100;
+   const e=Object.assign({id,n:nm,cls:cl,rar:R2,dmg,cd,spr:+(b.spr*R(.8,1.2)).toFixed(4),mag,rl:+(b.rl*R(.85,1.15)).toFixed(2),dp,mc,ec,sp:sp1,pt:k=>dwP(o)},b.pel?{pel:b.pel}:{});
+   if(sp2)e.sp2=sp2;
+   e.desc='Fähigkeit: '+(spd[sp1]||'')+(sp2?' · Zweite Fähigkeit: '+(spd[sp2]||''):'');
+   out.push(e)}}
+ return out}catch(e){globalThis.__DLYGERR=e.message;return[]}})();
 function dlyMake(){try{rr(WP[1])}catch(e){}
- for(const d of DLYW.concat(DLYW2)){if(WIX[d.id])continue;const b=WCB[d.cls],i=WP.length;
-  const w=Object.assign({},b,{id:d.id,n:d.n,cls:d.cls,tier:Math.min(3,d.rar-1),rar:d.rar,dly:1,price:0,dp:d.dp,mc:d.mc,ec:d.ec,sp:d.sp,desc:d.desc,dmg:d.dmg,cd:d.cd,spr:d.spr,sub:''});
+ for(const d of DLYW.concat(DLYW2,DLYG)){if(WIX[d.id])continue;const b=WCB[d.cls],i=WP.length;
+  const w=Object.assign({},b,{id:d.id,n:d.n,cls:d.cls,tier:Math.min(3,d.rar-1),rar:d.rar,dly:1,price:0,dp:d.dp,mc:d.mc,ec:d.ec,sp:d.sp,sp2:d.sp2,desc:d.desc,dmg:d.dmg,cd:d.cd,spr:d.spr,sub:''});
   if(d.pel)w.pel=d.pel;w.v=.5;w.k=i%4;WP.push(w);WIX[d.id]=w;WC[d.id]=d.cls;MAG[d.id]=d.mag;MAGT[d.id]=d.rl;WPARTS['dwm_'+d.id]=d.pt;WPART2[d.id]='dwm_'+d.id;
   try{HBI[d.id]=wIcon(w)}catch(e){HBI[d.id]=HBI[WP.find(x=>x.cls===d.cls).id]}}}
 dlyMake();
@@ -3884,9 +3918,8 @@ function dwHit(f,dm,c){const u=f.userData;if(u.dead)return;u.hp-=dm;dwSpk(f,c||0
 function dwSlow(f,mul,ms){const u=f.userData;if(u.sp0===undefined)u.sp0=u.sp;u.sp=u.sp0*mul;clearTimeout(u.slT);u.slT=setTimeout(()=>{try{u.sp=u.sp0}catch(e){}},ms)}
 function dwBeam(P,c,len){const dx=Math.sin(fh),dz=Math.cos(fh);for(let t=2;t<len;t+=1.6)spawn(P.x+dx*t,P.y+1.5,P.z+dz*t,0,.2,0,c,.09,.35)}
 let dwN=0,dwSt=0,dwLt=0;
-{const _f=fire;fire=function(){const w=curW(),n0=bul.length;try{if(w&&w.sp==='spin'&&performance.now()-dwLt>=380)w.cd=.12}catch(e){}const r=_f.apply(this,arguments);
- try{if(w&&w.dly&&onFoot&&own[w.id]!==undefined&&bul.length>n0){const P=pp().position,c=w.ec,now=performance.now(),dx=Math.sin(fh),dz=Math.cos(fh);
-  switch(w.sp){
+{function dwE1(w,sp){const P=pp().position,c=w.ec,now=performance.now(),dx=Math.sin(fh),dz=Math.cos(fh);
+  switch(sp){
    case'burst':for(const dl of[70,140])setTimeout(()=>{try{if(!running)return;const Q=pp().position;pshot(Q.x+dx*.8,Q.y+1.5,Q.z+dz*.8,dx,0,dz,95,w.dmg)}catch(e){}},dl);break;
    case'chain':{const L=dwLine(60,3,1);if(L.length&&Math.random()<.35){const f0=L[0][1],O=foes.filter(f=>f!==f0&&!f.userData.dead&&Math.hypot(f.position.x-f0.position.x,f.position.z-f0.position.z)<18).slice(0,2);for(const f of O)dwHit(f,w.dmg*.9,c);dwHit(f0,w.dmg*.5,c)}break}
    case'suck':for(const f of foes){if(f.userData.dead)continue;const rx=f.position.x-P.x,rz=f.position.z-P.z,d=Math.hypot(rx,rz);if(d<14&&d>2&&(rx*dx+rz*dz)/d>.6){f.position.x-=rx/d*3;f.position.z-=rz/d*3;dwHit(f,w.dmg*.6,c)}}break;
@@ -3899,7 +3932,10 @@ let dwN=0,dwSt=0,dwLt=0;
    case'spin':dwSt=now-dwLt<380?Math.min(30,dwSt+1):0;dwLt=now;w.cd=Math.max(.032,.12-dwSt*.003);break;
    case'timeslow':if(Math.random()<.3){for(const f of foes){if(f.userData.dead)continue;if(Math.hypot(f.position.x-P.x,f.position.z-P.z)<22)dwSlow(f,.35,2500)}for(let a=0;a<28;a++)spawn(P.x+Math.cos(a/28*6.283)*6,P.y+1,P.z+Math.sin(a/28*6.283)*6,0,.4,0,c,.1,.7);story('⏳ Zeitverzerrung!',1)}break;
    case'mark':{const L=dwLine(100,1.6,1);if(L.length){const f=L[0][1],u=f.userData;u.mk=(u.mk||0)+1;dwHit(f,12*u.mk,c);if(u.mk>=6){u.mk=0;for(const q of foes.slice())if(!q.userData.dead&&Math.hypot(q.position.x-f.position.x,q.position.z-f.position.z)<5)dwHit(q,100,c);try{boom(f.position.x,f.position.z,4,true)}catch(e){}}}break}
-  }}}catch(e){}return r}}
+  }}
+ globalThis.__dwE1=dwE1;
+ const _f=fire;fire=function(){const w=curW(),n0=bul.length;try{if(w&&w.sp==='spin'&&performance.now()-dwLt>=380)w.cd=.12}catch(e){}const r=_f.apply(this,arguments);
+ try{if(w&&w.dly&&!w.ultra&&onFoot&&own[w.id]!==undefined&&bul.length>n0){dwE1(w,w.sp);}}catch(e){}return r}}
 // gespeicherte Tages-Waffen laden
 try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv){if(Array.isArray(sv.w))for(const id of sv.w)if(WIX[id]&&WIX[id].dly)own[id]=Infinity;
  if(sv.ex&&typeof sv.ex==='object')for(const id in sv.ex){const n=Math.floor(sv.ex[id]);if(WIX[id]&&WIX[id].dly&&n>0&&n<1e6&&own[id]!==undefined)EXTRA[id]=n}
@@ -3940,9 +3976,13 @@ function dlyOpen(){
   const all=WP.filter(w=>w&&w.dly).sort((a,b)=>rr(b)-rr(a)||a.dp-b.dp);
   let got=0;for(const w of all)if(own[w.id]!==undefined)got++;
   const pg=document.createElement('div');pg.style.cssText='font:bold 13px Arial;color:#ffe98a;margin-bottom:8px';pg.textContent='Gesammelt: '+got+' / '+all.length;bx.appendChild(pg);
-  let lastR=-1;
-  for(const w of all){const R=rr(w),c=RC[R]||RC[2];
-   if(R!==lastR){lastR=R;const h=document.createElement('div');h.style.cssText='margin:12px 0 6px;font:italic 18px Impact,Arial Black,sans-serif;text-transform:uppercase;color:'+c[2];h.textContent=RAR[R].n;bx.appendChild(h)}
+  const chips=document.createElement('div');chips.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px';bx.appendChild(chips);
+  const lst=document.createElement('div');bx.appendChild(lst);let FR=null,LIM=30;
+  const rend=()=>{lst.innerHTML='';chips.innerHTML='';
+   for(const [lb,v] of [['Alle',null],['Selten',2],['Episch',3],['Legendär',4],['Ultra',8]]){const cn=all.filter(w=>v===null||rr(w)===v).length,b=document.createElement('button');b.textContent=lb+' ('+cn+')';b.style.cssText='padding:5px 10px;border:0;border-radius:14px;font:bold 12px Arial;cursor:pointer;color:#fff;background:'+(FR===v?'#7a2cff':'#ffffff22');b.onclick=()=>{FR=v;LIM=30;rend()};chips.appendChild(b)}
+   let lastR=-1,shown=0;const al=all.filter(w=>FR===null||rr(w)===FR);
+  for(const w of al){if(shown>=LIM)break;shown++;const R=rr(w),c=RC[R]||RC[2];
+   if(R!==lastR){lastR=R;const h=document.createElement('div');h.style.cssText='margin:12px 0 6px;font:italic 18px Impact,Arial Black,sans-serif;text-transform:uppercase;color:'+c[2];h.textContent=RAR[R].n;lst.appendChild(h)}
    const row=document.createElement('div');row.style.cssText='display:flex;gap:10px;align-items:stretch;margin-bottom:6px;border-radius:6px;border:2px solid '+c[0]+';background:#0007;overflow:hidden';
    const l=document.createElement('div');l.style.cssText='flex:0 0 110px;position:relative;min-height:70px;background:radial-gradient(circle at 50% 45%,'+c[0]+','+c[1]+' 85%)'+(R===8?';background-image:linear-gradient(135deg,#0a7a2a,#2aff5a,#b6ff3a,#2aff5a,#0a7a2a);background-size:300% 300%;animation:dsg 3.5s linear infinite':'');
    const im=document.createElement('img');im.src=HBI[w.id]||'';im.style.cssText='position:absolute;left:6%;top:6%;width:88%;height:88%;object-fit:contain;image-rendering:pixelated';l.appendChild(im);row.appendChild(l);
@@ -3954,7 +3994,9 @@ function dlyOpen(){
    const tag=(t,bg,fg)=>{const e=document.createElement('div');e.style.cssText='padding:3px 7px;border-radius:3px;background:'+bg+';color:'+fg;e.textContent=t;st.appendChild(e)};
    if(today.has(w.id))tag(bt.includes(w.id)?'HEUTE GEKAUFT':'🛒 HEUTE IM ANGEBOT',bt.includes(w.id)?'#444':'#ffe14a',bt.includes(w.id)?'#bbb':'#000');
    if(own[w.id]!==undefined)tag('✔ IM BESITZ','#9dff9d','#000');else tag('noch nicht erhalten','#ffffff22','#cde');
-   row.appendChild(st);bx.appendChild(row)}
+   row.appendChild(st);lst.appendChild(row)}
+   if(al.length>shown){const mb=document.createElement('button');mb.textContent='Mehr anzeigen ('+(al.length-shown)+' weitere)';mb.style.cssText='display:block;margin:10px auto;padding:9px 18px;border:0;border-radius:6px;background:#1e7bff;color:#fff;font:bold 13px Arial;cursor:pointer';mb.onclick=()=>{LIM+=40;rend()};lst.appendChild(mb)}};
+  rend();
   dv.appendChild(bx);dv.onclick=e=>{if(e.target===dv)dv.remove()};ov.appendChild(dv)};
  const draw=()=>{while(ov.childNodes.length>1)ov.removeChild(ov.lastChild);
   const W=document.createElement('div');W.style.cssText='width:min(1100px,98vw)';
@@ -4018,9 +4060,8 @@ ultSync();
  const area=(x,z,r,dm,c)=>{for(const f of foes.slice()){if(f.userData.dead)continue;if(Math.hypot(f.position.x-x,f.position.z-z)<r)dwHit(f,dm,c)}};
  const push=(f,P,m)=>{const rx=f.position.x-P.x,rz=f.position.z-P.z,d=Math.hypot(rx,rz)||1;f.position.x+=rx/d*m;f.position.z+=rz/d*m};
  const cnt=(id,n)=>{dn[id]=(dn[id]||0)+1;return dn[id]%n===0};
- const _f3=fire;fire=function(){const w=curW(),n0=bul.length;const r=_f3.apply(this,arguments);
- try{if(w&&w.dly&&w.id&&/^dw(1[3-9]|2\d|3[0-6])$/.test(w.id)&&onFoot&&own[w.id]!==undefined&&bul.length>n0){const P=pp().position,c=w.ec,now=performance.now(),dx=Math.sin(fh),dz=Math.cos(fh),id=w.id,idle=now-lastT>3000;lastT=now;
-  switch(w.sp){
+ function dwE2(w,sp,second){const P=pp().position,c=w.ec,now=performance.now(),dx=Math.sin(fh),dz=Math.cos(fh),id=w.id,idle=now-lastT>3000;if(!second)lastT=now;
+  switch(sp){
    case'zap':if(cnt(id,4)){const t=near(P.x,P.z,25,1)[0];if(t){dwHit(t,25,c);for(let k=0;k<10;k++)spawn(P.x+(t.position.x-P.x)*k/10,P.y+2,P.z+(t.position.z-P.z)*k/10,0,.3,0,c,.1,.3)}}break;
    case'rust':{const L=dwLine(70,1.6,1);if(L.length)dwSlow(L[0][1],.7,2500)}break;
    case'burn':{const hit=near(P.x,P.z,14,12).filter(f=>{const rx=f.position.x-P.x,rz=f.position.z-P.z,d=Math.hypot(rx,rz)||1;return(rx*dx+rz*dz)/d>.6});for(const f of hit)for(let k=1;k<=3;k++)setTimeout(()=>{try{if(running&&!f.userData.dead)dwHit(f,6,0xff6a1f)}catch(e){}},k*500)}break;
@@ -4045,7 +4086,10 @@ ultSync();
    case'lock':{const t=near(P.x,P.z,40,12).find(f=>{const rx=f.position.x-P.x,rz=f.position.z-P.z,d=Math.hypot(rx,rz)||1;return(rx*dx+rz*dz)/d>.9});if(t)dwHit(t,w.dmg*.6,c)}break;
    case'thor':if(cnt(id,7)){for(const f of near(P.x,P.z,30,5)){const tx=f.position.x,tz=f.position.z;for(let k=0;k<8;k++)spawn(tx,H(tx,tz)+k*1.6,tz,0,0,0,c,.25,.3);dwHit(f,55,c);try{boom(tx,tz,2,true)}catch(e){}}}break;
    case'orb':{let n=0;const iv=setInterval(()=>{try{n++;const ox=P.x+dx*n*1.5,oz=P.z+dz*n*1.5;area(ox,oz,3,6,c);for(let a=0;a<4;a++)spawn(ox+(Math.random()-.5)*2,P.y+1.5+Math.random(),oz+(Math.random()-.5)*2,0,.2,0,c,.2,.3);if(n>=20||!running)clearInterval(iv)}catch(e){clearInterval(iv)}},100)}break;
-  }}}catch(e){}return r}}
+  }}
+ globalThis.__dwE2=dwE2;
+ const _f3=fire;fire=function(){const w=curW(),n0=bul.length;const r=_f3.apply(this,arguments);
+ try{if(w&&w.dly&&!w.ultra&&onFoot&&own[w.id]!==undefined&&bul.length>n0){dwE2(w,w.sp);}}catch(e){}return r}}
 
 // ===== V222: Ultra-Waffen – beide Elemente frei wählbar =====
 {const _eo=elmOpen;elmOpen=function(w,done){if(!w||!w.ultra)return _eo.apply(this,arguments);
@@ -4116,6 +4160,9 @@ const BCREC={pist:.75,rev:1,smg:.35,ar:.5,shot:1.1,dmr:.8,snip:1.2,lmg:.3,enrg:.
   const dip=(u.ld||0)*.14+(u.fl||0)*.05;
   if(dip>0){for(const q of u.bp)q[0].position.y-=dip;A[0].position.y-=dip;A[1].position.y-=dip;L[0].scale.y*=1-(u.ld||0)*.18;L[1].scale.y*=1-(u.ld||0)*.18}
   }catch(e){}}}
+
+// zweite Fähigkeit (Epische/Legendäre Tages-Waffen): Effekte laufen ein zweites Mal ohne neuen Schuss
+{const _g2=fire;fire=function(){const w=curW(),n0=bul.length;const r=_g2.apply(this,arguments);try{if(w&&w.sp2&&w.dly&&!w.ultra&&onFoot&&own[w.id]!==undefined&&bul.length>n0){try{globalThis.__dwE1(w,w.sp2)}catch(e){}try{globalThis.__dwE2(w,w.sp2,true)}catch(e){}}}catch(e){}return r}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
