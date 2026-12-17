@@ -3935,7 +3935,7 @@ let dwN=0,dwSt=0,dwLt=0;
   }}
  globalThis.__dwE1=dwE1;
  const _f=fire;fire=function(){const w=curW(),n0=bul.length;try{if(w&&w.sp==='spin'&&performance.now()-dwLt>=380)w.cd=.12}catch(e){}const r=_f.apply(this,arguments);
- try{if(w&&w.dly&&!w.ultra&&onFoot&&own[w.id]!==undefined&&bul.length>n0){dwE1(w,w.sp);}}catch(e){}return r}}
+ try{if(w&&w.dly&&(!w.ultra||w.gen)&&onFoot&&own[w.id]!==undefined&&bul.length>n0){dwE1(w,w.sp);}}catch(e){}return r}}
 // gespeicherte Tages-Waffen laden
 try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv){if(Array.isArray(sv.w))for(const id of sv.w)if(WIX[id]&&WIX[id].dly)own[id]=Infinity;
  if(sv.ex&&typeof sv.ex==='object')for(const id in sv.ex){const n=Math.floor(sv.ex[id]);if(WIX[id]&&WIX[id].dly&&n>0&&n<1e6&&own[id]!==undefined)EXTRA[id]=n}
@@ -4030,9 +4030,19 @@ const DLYU=[
  {id:'du2',n:'Gaia-Donnerlanze',cls:'dmr',dmg:70,cd:.4,spr:.004,mag:8,rl:2.4,dp:180000,mc:'#2a6a3a',ec:0x2aff9a,els:['nature','energy'],sp:'gaia',desc:'Doppel-Element 🌿 Natur + ⚡ Energie. Blitze springen auf 3 weitere Gegner über, jeder Treffer heilt dich.',
   pt:k=>[[0,0,10,2.8,1.8,'b'],[10,.4,12,1.6,1.4,'m'],[22,.7,3,.9,.9,'e'],[-6,.2,7,3.2,1.5,'f'],[1,2.8,2,4,1.5,'f'],[3,-2.4,8,2,1.6,'s'],[4,0,5,.5,5,'a'],[8,0,5,.5,4.4,'e'],[12,-1,6,.5,3.4,'a']]},
  {id:'du3',n:'Novaschmelzer',cls:'enrg',dmg:34,cd:.25,spr:.008,mag:20,rl:2.2,dp:220000,mc:'#2a4a1a',ec:0x7aff2a,els:['fire','energy'],sp:'nova',desc:'Doppel-Element 🔥 Feuer + ⚡ Energie. Jeder Treffer zündet eine Mini-Nova, jeder 10. Schuss eine riesige Explosion.',
-  pt:k=>[[0,0,9,3.2,2.4,'b'],[9,-1,6,5.2,5.2,'e'],[9,-1.4,.8,6,6,'a'],[15,-1.4,.8,6,6,'a'],[3,-2.6,4,1.6,1.6,'e'],[1,3.2,2,4,1.5,'f'],[-4,.4,4,2.4,1.8,'m'],[5,3.2,3,1,2.8,'a']]}];
+  pt:k=>[[0,0,9,3.2,2.4,'b'],[9,-1,6,5.2,5.2,'e'],[9,-1.4,.8,6,6,'a'],[15,-1.4,.8,6,6,'a'],[3,-2.6,4,1.6,1.6,'e'],[1,3.2,2,4,1.5,'f'],[-4,.4,4,2.4,1.8,'m'],[5,3.2,3,1,2.8,'a']]}
+ ,{id:'du4',n:'Mooskanone',cls:'shot',dmg:15,pel:8,cd:.95,spr:.07,mag:6,rl:2.6,dp:160000,mc:'#1f5a2a',ec:0x7aff9a,els:['nature','water'],sp:'fog',sp2:'suck',gen:1,pt:k=>dwP({L:6,H:3.8,W:3,bl:9,bn:2,mz:true,st:6,ex:[[2,-.3,6,.6,3.8,'e'],[10,-.6,2,4.2,4.6,'a']]})},
+ {id:'du5',n:'Blitzsturm',cls:'ar',dmg:19,cd:.1,spr:.025,mag:36,rl:2,dp:170000,mc:'#1f4a6a',ec:0x7ae6ff,els:['water','energy'],sp:'arc',sp2:'freeze',gen:1,pt:k=>dwP({L:10,H:3,bl:7,st:6,sc:true,mg:4,mgz:3,ex:[[3,-.3,8,.5,2.8,'e'],[10,-.3,6,.5,2.4,'e'],[16,.2,1,3,3,'a']]})},
+ {id:'du6',n:'Lavadorn',cls:'dmr',dmg:80,cd:.42,spr:.004,mag:8,rl:2.4,dp:180000,mc:'#4a1f0a',ec:0xff5a1f,els:['fire','nature'],sp:'lava',sp2:'echo',gen:1,pt:k=>dwP({L:10,H:2.6,bl:15,st:7,sc:true,sl:8,ex:[[10,.6,15,.5,.5,'e'],[24,-.4,2,2.6,2.6,'a'],[4,-.4,6,.4,3.4,'e']]})},
+ {id:'du7',n:'Weltenfeuer',cls:'lmg',dmg:20,cd:.09,spr:.055,mag:180,rl:4.4,dp:200000,mc:'#3a1a1a',ec:0xff9a2a,els:['fire','nature'],sp:'meteor',sp2:'aura',gen:1,pt:k=>dwP({L:12,H:3.8,bl:10,bn:3,mz:true,mg:5.6,mgz:4,st:5,ex:[[2,-2.4,9,1.2,4.6,'e'],[-5,.2,2,3,5,'a']]})},
+ {id:'du8',n:'Tiefsee-Orgel',cls:'smg',dmg:14,cd:.065,spr:.04,mag:60,rl:1.9,dp:190000,mc:'#0a3a5a',ec:0x3aa8ff,els:['water','energy'],sp:'drone',sp2:'rust',gen:1,pt:k=>dwP({L:8,H:3.4,W:2.6,bl:5,bn:3,mg:4.4,ex:[[4,-3.4,7,1.2,4.6,'e'],[13,-.6,2,4,4,'a'],[1,-.6,5,.5,3.6,'e']]})},
+ {id:'du9',n:'Sonnenschmied',cls:'snip',dmg:160,cd:1.15,spr:.001,mag:5,rl:2.8,dp:240000,mc:'#6a4a0a',ec:0xffe14a,els:['fire','energy'],sp:'sun',sp2:'crit',gen:1,pt:k=>dwP({L:9,H:2.6,bl:24,st:8,sc:true,sl:9,ex:[[3,0,7,.4,5.6,'a'],[9,-.8,24,.5,.5,'e'],[33,-.5,2,4,4,'e'],[12,1.6,12,.4,.4,'e']]})},
+ {id:'du10',n:'Wurzelkönig',cls:'ar',dmg:21,cd:.11,spr:.02,mag:30,rl:2.1,dp:210000,mc:'#2a4a1a',ec:0x7aff2a,els:['nature','water'],sp:'lock',sp2:'leech',gen:1,pt:k=>dwP({L:9,H:3,bl:6,st:6,sc:true,mg:3.6,ex:[[1,-1,3,1,3,'a'],[5,-1,3,1,3,'a'],[9,-1,3,1,3,'a'],[3,3,5,.8,2.4,'e']]})},
+ {id:'du11',n:'Gewitterzorn',cls:'enrg',dmg:40,cd:.22,spr:.01,mag:24,rl:2.3,dp:250000,mc:'#1a1a5a',ec:0xffff6a,els:['energy','water'],sp:'thor',sp2:'orb',gen:1,pt:k=>dwP({L:9,H:3.2,bl:5,ex:[[9,-1.4,1,5.4,.8,'e'],[11,-1.4,1,5.4,.8,'e'],[13,-1.4,1,5.4,.8,'e'],[15,-1.4,1,5.4,.8,'e'],[3,-3.2,5,1.4,3.6,'a']]})},
+ {id:'du12',n:'Phönixherz',cls:'rev',dmg:110,cd:.5,spr:.008,mag:6,rl:1.9,dp:260000,mc:'#7a2a0a',ec:0xff8a2a,els:['fire','nature'],sp:'phoenix',sp2:'bite',gen:1,pt:k=>dwP({L:7,H:3,bl:9,mz:true,ex:[[-3,-1,6,.5,6.4,'e'],[-1,-1.4,5,.5,4.4,'e'],[2,-.6,2,3.6,3,'a'],[8,.2,9,.5,.5,'e']]})}];
 function ultMake(){for(const d of DLYU){if(WIX[d.id])continue;const b=WCB[d.cls],i=WP.length;
-  const w=Object.assign({},b,{id:d.id,n:d.n,cls:d.cls,tier:3,rar:8,dly:1,ultra:1,price:0,dp:d.dp,mc:d.mc,ec:d.ec,sp:d.sp,els:d.els,desc:d.desc,dmg:d.dmg,cd:d.cd,spr:d.spr,sub:''});
+  const w=Object.assign({},b,{id:d.id,n:d.n,cls:d.cls,tier:3,rar:8,dly:1,ultra:1,price:0,dp:d.dp,mc:d.mc,ec:d.ec,sp:d.sp,sp2:d.sp2,gen:d.gen,els:d.els,desc:d.desc,dmg:d.dmg,cd:d.cd,spr:d.spr,sub:''});
+  if(d.pel)w.pel=d.pel;if(d.gen){const sd=sp=>{const q=[].concat(DLYW,DLYW2).find(x=>x.sp===sp);return q?q.desc:''};w.desc='Doppel-Element '+ELEM[d.els[0]].e+' '+ELEM[d.els[0]].n+' + '+ELEM[d.els[1]].e+' '+ELEM[d.els[1]].n+'. '+sd(d.sp)+' · '+sd(d.sp2)}
   w.v=.5;w.k=i%4;WP.push(w);WIX[d.id]=w;WC[d.id]=d.cls;MAG[d.id]=d.mag;MAGT[d.id]=d.rl;WPARTS['dwm_'+d.id]=d.pt;WPART2[d.id]='dwm_'+d.id;
   try{HBI[d.id]=wIcon(w)}catch(e){HBI[d.id]=HBI[WP.find(x=>x.cls===d.cls).id]}}}
 ultMake();
@@ -4051,7 +4061,7 @@ ultSync();
   else if(w.sp==='nova'){const L=dwLine(80,1.8,1);if(L.length){const f0=L[0][1];dwN++;const big=dwN%10===0;for(const q of foes.slice()){if(!q.userData.dead&&Math.hypot(q.position.x-f0.position.x,q.position.z-f0.position.z)<(big?9:3.5))dwHit(q,big?200:30,0xffb04a)}if(big)try{boom(f0.position.x,f0.position.z,8,true)}catch(e){}else for(let a=0;a<10;a++)spawn(f0.position.x,f0.position.y+2,f0.position.z,(Math.random()-.5)*7,Math.random()*3,(Math.random()-.5)*7,0xffe14a,.2,.4)}}
  }}catch(e){}return r}}
 // Tagesangebot: zusätzlich 1 Ultra-Legendär pro Tag
-{const _o=dlyOffers;dlyOffers=function(){const out=_o.apply(this,arguments);try{const day=dlyDay();let h=7;for(const c of day){h=Math.imul(h^c.charCodeAt(0),16777619)}const u=DLYU[((h>>>0)%DLYU.length)];if(u&&!out.some(o=>o.w.id===u.id))out.push({w:WIX[u.id],off:0})}catch(e){}return out}}
+{const _o=dlyOffers;dlyOffers=function(){const out=_o.apply(this,arguments);try{const day=dlyDay();let h=7;for(const c of day){h=Math.imul(h^c.charCodeAt(0),16777619)}const u=DLYU[((h>>>0)%DLYU.length)];if(u&&!out.some(o=>o.w.id===u.id))out.push({w:WIX[u.id],off:0});const i2=(((h>>>0)%DLYU.length)+1+((h>>>11)%(DLYU.length-1)))%DLYU.length,u2=DLYU[i2];if(u2&&!out.some(o=>o.w.id===u2.id))out.push({w:WIX[u2.id],off:0})}catch(e){}return out}}
 
 // ===== V221: 24 neue Tages-Waffen – Fähigkeiten =====
 {const dn={};let phT=0,lastT=0;
@@ -4089,7 +4099,7 @@ ultSync();
   }}
  globalThis.__dwE2=dwE2;
  const _f3=fire;fire=function(){const w=curW(),n0=bul.length;const r=_f3.apply(this,arguments);
- try{if(w&&w.dly&&!w.ultra&&onFoot&&own[w.id]!==undefined&&bul.length>n0){dwE2(w,w.sp);}}catch(e){}return r}}
+ try{if(w&&w.dly&&(!w.ultra||w.gen)&&onFoot&&own[w.id]!==undefined&&bul.length>n0){dwE2(w,w.sp);}}catch(e){}return r}}
 
 // ===== V222: Ultra-Waffen – beide Elemente frei wählbar =====
 {const _eo=elmOpen;elmOpen=function(w,done){if(!w||!w.ultra)return _eo.apply(this,arguments);
@@ -4165,7 +4175,7 @@ const BCREC={pist:.75,rev:1,smg:.35,ar:.5,shot:1.1,dmr:.8,snip:1.2,lmg:.3,enrg:.
   }catch(e){}}}
 
 // zweite Fähigkeit (Epische/Legendäre Tages-Waffen): Effekte laufen ein zweites Mal ohne neuen Schuss
-{const _g2=fire;fire=function(){const w=curW(),n0=bul.length;const r=_g2.apply(this,arguments);try{if(w&&w.sp2&&w.dly&&!w.ultra&&onFoot&&own[w.id]!==undefined&&bul.length>n0){try{globalThis.__dwE1(w,w.sp2)}catch(e){}try{globalThis.__dwE2(w,w.sp2,true)}catch(e){}}}catch(e){}return r}}
+{const _g2=fire;fire=function(){const w=curW(),n0=bul.length;const r=_g2.apply(this,arguments);try{if(w&&w.sp2&&w.dly&&(!w.ultra||w.gen)&&onFoot&&own[w.id]!==undefined&&bul.length>n0){try{globalThis.__dwE1(w,w.sp2)}catch(e){}try{globalThis.__dwE2(w,w.sp2,true)}catch(e){}}}catch(e){}return r}}
 
 // ===== V228: Echter Magazinwechsel beim Nachladen =====
 {const MD={pist:[1.5,3.4,2.2],smg:[1.6,4.6,2.4],ar:[1.8,4.4,2.6],dmr:[1.8,3.4,2.6],snip:[1.6,3,2.4],enrg:[1.8,3.6,2.6],lmg:[2.4,4.8,3]},U=.05,cl01=x=>Math.max(0,Math.min(1,x)),sm=x=>x*x*(3-2*x);
