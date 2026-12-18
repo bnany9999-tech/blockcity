@@ -4802,6 +4802,40 @@ try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv){if(Array.isA
  if(Array.isArray(sv.vb))vbLoad(sv.vb)}}catch(e){}
 // ===== V277: Schuss-Texturen zeigen in Flugrichtung (jeder Winkel, auch nach oben/unten) =====
 {const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);try{for(let i=0;i<bul.length;i++){const b=bul[i];if(!b||b.__o||!b.m||!b.m.scale)continue;b.__o=1;const m=b.m,vx=b.vx||0,vy=b.vy||0,vz=b.vz||0,v=Math.hypot(vx,vy,vz);if(v<1||!(m.scale.z>m.scale.x*2))continue;m.rotation.order='YXZ';m.rotation.y=Math.atan2(vx,vz);m.rotation.x=-Math.asin(Math.max(-1,Math.min(1,vy/v)))}}catch(e){}return r}}
+// ===== V278: Gratis-Kiste mit derselben Roll-Animation wie die normalen Kisten =====
+spinRun=function(redraw){
+ const pool=WP.filter(w=>w.dly&&!w.lbv&&w.id!=='fist');if(!pool.length)return;
+ const wt={2:55,3:30,4:14.999,8:.001},ks=[2,3,4,8].filter(k=>pool.some(w=>rr(w)===k));let tot=0;for(const k of ks)tot+=wt[k];
+ let R0=Math.random()*tot,rar=ks[0];for(const k of ks){R0-=wt[k];if(R0<=0){rar=k;break}}
+ const pick=r=>{const sub=pool.filter(w=>rr(w)===r);return sub[(Math.random()*sub.length)|0]||pool[0]};
+ const randW=()=>{let x=Math.random()*tot,r=ks[0];for(const k of ks){x-=wt[k];if(x<=0){r=k;break}}return pick(r)};
+ const win=pick(rar);let final=win,mut=0;
+ if(rr(win)===4){const q=Math.random();if(q<.01&&WIX[win.id+'c'])mut=7;else if(q<.05&&WIX[win.id+'x'])mut=6;else if(q<.20&&WIX[win.id+'m'])mut=5;if(mut)final=WIX[win.id+(mut===5?'m':mut===6?'x':'c')]}
+ try{if(!localStorage.getItem('bc6gift1'))localStorage.setItem('bc6gift1','1');else localStorage.setItem('bc6spin',dlyDay())}catch(e){}
+ const ov=document.createElement('div');ov.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99995;background:radial-gradient(circle at 50% 30%,#2a1458,#0a0820 80%);display:flex;flex-direction:column;align-items:center;color:#fff;font-family:sans-serif;overflow:auto;padding:10px;box-sizing:border-box';document.body.appendChild(ov);
+ const card=(w,big)=>{const g=GRR[Math.max(0,Math.min(4,rr(w)))].split(',');const c=document.createElement('div');c.style.cssText='flex:0 0 110px;width:110px;height:'+(big?130:100)+'px;margin-right:6px;border-radius:6px;position:relative;overflow:hidden;box-sizing:border-box;background:linear-gradient(160deg,'+g[0]+','+g[1]+');border-bottom:4px solid '+RAR[rr(w)].c;c.innerHTML='<img src="'+(HBI[w.id]||'')+'" style="position:absolute;left:6%;top:6%;width:88%;height:62%;object-fit:contain;image-rendering:pixelated"><div style="position:absolute;left:0;right:0;bottom:0;background:#000a;font:bold 10px sans-serif;text-align:center;padding:3px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+w.n+'</div>';return c};
+ const t=document.createElement('b');t.style.cssText='font-size:20px;margin:6px';t.textContent='🎁 Gratis-Kiste wird geöffnet …';ov.appendChild(t);
+ const cw=116,WI=52,DUR=6500,N=60,off=(Math.random()-.5)*80;
+ const vp=document.createElement('div');vp.style.cssText='position:relative;width:min(1000px,98vw);height:110px;flex:0 0 auto;overflow:hidden;border-radius:8px;background:#000a;border:2px solid #2aff5a;margin-top:30px';const strip=document.createElement('div');strip.style.cssText='display:flex;align-items:center;height:100%;padding-left:0;will-change:transform';vp.appendChild(strip);
+ const mk=document.createElement('div');mk.style.cssText='position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1px;background:#ffe14a;box-shadow:0 0 8px #ffe14a;z-index:2';vp.appendChild(mk);ov.appendChild(vp);
+ for(let i=0;i<N;i++)strip.appendChild(card(i===WI?win:randW()));strip.style.transform='translateX(0px)';
+ const W=vp.clientWidth||600,target=-(WI*cw+55+off-W/2);
+ const sk=document.createElement('button');sk.textContent='Überspringen';sk.style.cssText='margin-top:14px;padding:6px 14px;border:0;border-radius:6px;cursor:pointer;background:#ffffff22;color:#fff;flex:0 0 auto';ov.appendChild(sk);
+ let done=false,last=-1,raf=0;const t0=performance.now();
+ const reveal=()=>{const w=final,had=own[w.id]!==undefined;let msg='';if(had){EXTRA[w.id]=(EXTRA[w.id]||0)+1;msg='Doppelt! Liegt im Lager.'}else{own[w.id]=Infinity;let pl=false;try{pl=hbPlace(WP.indexOf(w))}catch(e){}hbSig='';msg=pl?'Neu in deiner Ausrüstung!':'Neu im Lager (Ausrüstung voll).'}
+  try{saveGame()}catch(e){}try{if(SND.ctx){for(let i=0;i<2+Math.min(4,rr(w));i++)tn(660+i*220,.25,.12,'sine',null,i*.09)}}catch(e){}
+  ov.innerHTML='';const col=RAR[rr(w)].c,pn=document.createElement('div');pn.style.cssText='text-align:center;padding:12px 30px;border-radius:10px;border:2px solid '+col+';background:#0009;box-shadow:0 0 24px '+col+'66;margin-top:30px';
+  const bx3=document.createElement('div');bx3.style.cssText='position:relative;width:min(300px,80vw);height:170px;margin:0 auto 8px;border-radius:8px;background:linear-gradient(160deg,'+GRRd(w)[0]+','+GRRd(w)[1]+')';const im=document.createElement('img');im.src=HBI[w.id]||'';im.style.cssText='position:absolute;left:5%;top:6%;width:90%;height:88%;object-fit:contain;image-rendering:pixelated';bx3.appendChild(im);pn.appendChild(bx3);
+  pn.insertAdjacentHTML('beforeend','<div style="font:bold 20px sans-serif;color:'+col+'">'+RAR[rr(w)].n+'</div><div style="font:bold 17px sans-serif">'+w.n+'</div><div style="font-size:12px;color:#bfc">'+msg+(rr(win)===4?'<br>⭐ Goldene Waffe – Mutations-Wurf: '+(mut?'<b style="color:'+RAR[mut].c+'">'+RAR[mut].n+'!</b>':'keine Mutation'):'')+'</div>');ov.appendChild(pn);
+  const ok=document.createElement('button');ok.textContent='OK';ok.style.cssText='margin-top:16px;padding:10px 40px;border:0;border-radius:6px;background:linear-gradient(90deg,#1e7bff,#3ad0ff);color:#fff;font:bold 18px sans-serif;cursor:pointer';ok.onclick=()=>{try{ov.remove()}catch(e){}try{redraw()}catch(e){}};ov.appendChild(ok)};
+ const finish=()=>{if(done)return;done=true;cancelAnimationFrame(raf);strip.style.transition='none';strip.style.transform='translateX('+target+'px)';
+  setTimeout(()=>{if(!mut){reveal();return}
+   // Mutation: Gewinnerkarte wird zur mutierten Version
+   t.textContent='✨ MUTATION!';t.style.color=RAR[mut].c;try{const c=strip.children[WI];const n=card(final,true);n.style.boxShadow='0 0 30px '+RAR[mut].c;strip.replaceChild(n,c);if(SND.ctx)for(let i=0;i<5;i++)tn(440+i*140,.2,.12,'sawtooth',null,i*.07)}catch(e){}
+   setTimeout(reveal,1400)},450)};
+ sk.onclick=finish;
+ requestAnimationFrame(()=>{strip.style.transition='transform '+DUR+'ms cubic-bezier(.08,.6,.12,1)';strip.style.transform='translateX('+target+'px)'});
+ const tick=()=>{if(done)return;try{const m=new DOMMatrix(getComputedStyle(strip).transform);const ix=Math.floor((W/2-m.m41)/cw);if(ix!==last){last=ix;if(SND.ctx)tn(500+(ix%5)*40,.03,.06,'square')}}catch(e){}if(performance.now()-t0>=DUR+200){finish();return}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
