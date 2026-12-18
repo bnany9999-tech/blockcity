@@ -152,7 +152,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <div id="xh" style="display:none;position:fixed;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;z-index:2;mix-blend-mode:difference"><i style="position:absolute;left:10px;top:0;width:2px;height:22px;background:#fff"></i><i style="position:absolute;top:10px;left:0;height:2px;width:22px;background:#fff"></i></div>
 <div class="ov" id="bm"><div><h2>🗺 Karte</h2><canvas id="bmc" width="560" height="560" style="width:100%;max-width:560px;border:2px solid #fff;cursor:crosshair"></canvas><p style="font-size:13px">Klick auf die Karte = Navi-Ziel (blaue Linie auf der Minimap). 🚓 Polizei · 🚗 Garage · 🔫 Waffen · 🏦 Bank · 🛒 Laden · ⛽ Tankstelle · 🏰 Mafia-Basis · BASIS = Militär</p><button id="bmP">＋ Zoom</button> <button id="bmM">－ Zoom</button> <button id="bmClose">Schließen</button></div></div>
 <div id="rot"><i>📱</i>Bitte das Handy quer halten<br><small style="font-size:14px;opacity:.8">Blockcity VI läuft nur im Querformat</small></div><div id="jz"></div><div id="jb"><div id="jk"></div></div><div id="pad"><div><b id="bg">▲</b><b id="bb">▼</b><b id="bj">⬆</b><b id="bl">◀</b><b id="br">▶</b><b id="bsp">🏃</b></div><div><b id="bs">🔫</b><b id="bf">💣</b><b id="be">🚪</b><b id="bq">🔄</b><b id="bn">🚀</b><b id="bd">🌀</b><b id="bk">🎯</b></div></div>
-<div id="title"><div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V297</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
+<div id="title"><div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V298</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
@@ -5025,8 +5025,9 @@ try{pbM.fog=false;ebM.fog=false;pbM.needsUpdate=true;ebM.needsUpdate=true}catch(
 {const RL={bote:{c:0xff9a1a,t:['Hey du! Ich muss dringend ein Paket zustellen, aber ich hab keine Zeit.','Kannst du mir kurz helfen? Ein Paket muss noch heute ankommen.']},
   snack:{c:0x35d06a,t:['Frische Snacks! Heiß und lecker, nur $25.','Hunger? Ich hab was für dich – $25.']},
   tipp:{c:0xffd23a,t:['Psst … ich weiß, wo jemand eine Tasche voll Bargeld versteckt hat. Für $50 sag ich es dir.','Ich hab was gesehen … eine Tasche mit Geld. Interesse? $50.']},
+  wache:{c:0x3a9bff,t:['Brauchst du Schutz? Ich bin bewaffnet und kämpfe gegen die Polizei für dich – $150.','Leibwächter gesucht? Ich komme mit und halte dir die Cops vom Leib. $150.']},
   cop:{c:0xa24bff,t:['Mein Cousin ist bei der Polizei. Für $400 kann er die Fahndung senken.','Ärger mit dem Gesetz? Ich kenne jemanden. $400.']}};
- const keys=['bote','snack','tipp','bote','cop','snack'];
+ const keys=['wache','wache','wache','bote','snack','tipp','cop'];
  const mkMat={};const mat=c=>mkMat[c]||(mkMat[c]=new T.MeshBasicMaterial({color:c,fog:false}));
  let panel=null,hud=null,JB=null,ST=null,tk=0,cur=null,shown=0;
  const el=(t,css,txt)=>{const e=document.createElement(t);if(css)e.style.cssText=css;if(txt!==undefined)e.textContent=txt;return e};
@@ -5045,6 +5046,7 @@ try{pbM.fog=false;ebM.fog=false;pbM.needsUpdate=true;ebM.needsUpdate=true}catch(
   else if(u.role==='snack'){const ok=money>=25&&hp<100;btn('Snack kaufen $25 (+30 Leben)',()=>{money-=25;hp=Math.min(100,hp+30);story('Lecker! +30 Leben.');done(1)},ok)}
   else if(u.role==='tipp'){const ok=money>=50&&!ST;btn('Tipp kaufen $50',()=>{const P=pp().position,t=land(P,90,200);if(!t){story('Der Tipp war leider falsch …');done(1);return}money-=50;
     const m=new T.Mesh(box,mat(0xffd23a));m.scale.set(.7,.45,.5);m.position.set(t.x,t.y+.3,t.z);scene.add(m);ST={m,x:t.x,z:t.z};gps={x:t.x,z:t.z};story('Die Tasche liegt am Punkt auf der Karte.');done(1)},ok)}
+  else if(u.role==='wache'){const ok=money>=150&&globalThis.__recruit;btn('Leibwächter anheuern $150',()=>{const nm=globalThis.__recruit(p);if(!nm){story('Du hast schon genug Leibwächter.');done(0);return}money-=150;story('Leibwächter angeheuert! Waffe: '+nm+'.');done(1)},ok)}
   else if(u.role==='cop'){const ok=money>=400&&heat>0;btn(heat>0?'Zahlen $400 (Fahndung runter)':'Keine Fahndung',()=>{money-=400;heat=Math.max(0,heat-60);story('Die Fahndung wurde gesenkt.');done(1)},ok)}
   btn('Nein danke',()=>done(0));panel.appendChild(row);document.body.appendChild(panel)};
  const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);
@@ -5083,6 +5085,40 @@ try{pbM.fog=false;ebM.fog=false;pbM.needsUpdate=true;ebM.needsUpdate=true}catch(
    const key={tank:'tank',jet:'jet',airliner:'airliner',boat:'boat1.2_6',yacht:'boat1.8_10',cg:'boat1.4_7'}[id]||(k.bike?'bike'+id:null);
    if(key){mkKind(id,col!==undefined?col:(k.c||PAL[0]));const P=globalThis.__PP&&globalThis.__PP[key];if(P){const top=id==='jet'||id==='airliner';return draw(P,c,top,k.bike?[[-.85,.45],[.95,.45]]:null)}}
   }catch(e){}return _vi.apply(this,arguments)}}
+// ===== V298: Leibwächter (Wachen) – folgen dir, bekämpfen Polizei mit echten Waffen, können erschossen werden =====
+{const GD=[];let gt=0,wt=0;
+ const pool=()=>WP.filter(w=>!w.melee&&!w.thrown&&!w.rpg&&w.dmg>0&&w.id!=='fist');
+ globalThis.__recruit=function(p){if(GD.length>=4)return null;const pl=pool();if(!pl.length)return null;const w=pl[(Math.random()*pl.length)|0];
+  const g=mkPed(0x1f6f5c,0x1d1f24,true,false);g.position.copy(p.position);g.rotation.y=p.rotation.y;scene.add(g);
+  try{const i=peds.indexOf(p);if(i>=0)peds.splice(i,1);scene.remove(p)}catch(e){}
+  const u=g.userData;u.guard=1;u.hp=90;u.w=w;u.cd=.5;u.idx=GD.length;GD.push(g);return w.n||w.id};
+ const shoot=(g,tx,ty,tz)=>{const u=g.userData,w=u.w,o=g.position,ox=o.x,oy=o.y+1.4,oz=o.z;let dx=tx-ox,dy=ty-oy,dz=tz-oz;const d=Math.hypot(dx,dy,dz)||1;dx/=d;dy/=d;dz/=d;
+  const n=Math.max(1,w.pel||1),sp=w.spr||.03;
+  for(let i=0;i<n&&i<8;i++){const ax=dx+(Math.random()-.5)*sp*2,ay=dy+(Math.random()-.5)*sp,az=dz+(Math.random()-.5)*sp*2,l=Math.hypot(ax,ay,az)||1;const n0=bul.length;
+   pshot(ox+dx*.9,oy,oz+dz*.9,ax/l,ay/l,az/l,95,Math.max(4,(w.dmg||10)*.7));const b=bul[bul.length-1];if(bul.length>n0&&b){b.g=1;try{const c=w.ec!==undefined?w.ec:(typeof w.col==='number'?w.col:undefined);if(c!==undefined)b.m.material=colMat(c)}catch(e){}}}
+  try{spawn(ox+dx*.9,oy,oz+dz*.9,0,1,0,0xffcc33,.3,.08)}catch(e){}};
+ const kill=g=>{const u=g.userData;if(u.dead)return;u.dead=1;u.t=12;g.rotation.set(Math.PI/2,g.rotation.y,0);g.position.y+=.3;try{bloodAt(g.position.x,g.position.y+.5,g.position.z,16,1)}catch(e){}try{story('Dein Leibwächter ist gefallen.',3)}catch(e){}};
+ const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);
+  try{if(!GD.length||!running)return r;const P=pp().position,px=P.x,pz=P.z;
+   // Treffer durch deine eigenen Kugeln (Guard-Kugeln sind harmlos für Guards)
+   for(let i=0;i<bul.length;i++){const b=bul[i];if(!b||b.g||!b.m)continue;const bp=b.m.position;for(const g of GD){const u=g.userData;if(u.dead)continue;if(Math.abs(bp.x-g.position.x)<1&&Math.abs(bp.z-g.position.z)<1&&bp.y>g.position.y&&bp.y<g.position.y+2.1){u.hp-=b.dm||10;try{bloodAt(bp.x,bp.y,bp.z,5,.5)}catch(e){}b.l=0;if(u.hp<=0)kill(g);break}}}
+   gt-=dt;const doAI=gt<=0;if(doAI)gt=.2;
+   for(let i=GD.length-1;i>=0;i--){const g=GD[i],u=g.userData;
+    if(u.dead){u.t-=dt;if(u.t<=0){scene.remove(g);GD.splice(i,1)}continue}
+    if(!g.parent){GD.splice(i,1);continue}
+    const a=(u.idx||0)*1.7+Math.PI,tx=px+Math.sin(a+(typeof fh==='number'?fh:0))*4,tz=pz+Math.cos(a+(typeof fh==='number'?fh:0))*4,dx=tx-g.position.x,dz=tz-g.position.z,d=Math.hypot(dx,dz);
+    if(d>70){const nx=px+(Math.random()-.5)*10,nz=pz+(Math.random()-.5)*10;if(H(nx,nz)>WL+.3){g.position.set(nx,H(nx,nz),nz)}}
+    else if(d>1.4){const sp=Math.min(9,d*1.6+1.5),nx=g.position.x+dx/d*sp*dt,nz=g.position.z+dz/d*sp*dt,h=H(nx,nz);if(h>WL+.2){g.position.set(nx,h,nz);g.rotation.y=Math.atan2(dx,dz);u.mv=1}else u.mv=0}else u.mv=0;
+    const l=u.legs;if(u.legs&&u.legs.length){const s=u.mv?Math.sin(tm*10+i)*.7:0;u.legs[0].rotation.x=s;u.legs[1]&&(u.legs[1].rotation.x=-s)}
+    u.cd-=dt;
+    if(doAI){ // Ziel: nächste Polizei/Militär in 45 m, sonst Heli
+     let bt=null,bd=2025;for(const c of foes){const cu=c.userData;if(!cu||cu.dead||(cu.team!=='pol'&&cu.team!=='mil'))continue;const q=(c.position.x-g.position.x)**2+(c.position.z-g.position.z)**2;if(q<bd){bd=q;bt=c}}
+     u.tgt=bt;u.theli=false;if(!bt&&heli&&Math.hypot(heli.position.x-g.position.x,heli.position.z-g.position.z)<60){u.theli=true}
+     // Gegner treffen Wachen
+     for(const c of foes){const cu=c.userData;if(!cu||cu.dead||(cu.team!=='pol'&&cu.team!=='mil'))continue;if(Math.abs(c.position.x-g.position.x)<30&&Math.abs(c.position.z-g.position.z)<30&&Math.random()<.35){u.hp-=(cu.dm||4)*.5;try{spawn(g.position.x,g.position.y+1.2,g.position.z,0,1,0,0xff5533,.3,.1)}catch(e){}if(u.hp<=0){kill(g);break}}}}
+    if(!u.dead&&u.cd<=0&&u.w){const t=u.tgt;if(t&&t.userData&&!t.userData.dead){g.rotation.y=Math.atan2(t.position.x-g.position.x,t.position.z-g.position.z);shoot(g,t.position.x,t.position.y+1.2,t.position.z);u.cd=Math.max(.15,(u.w.cd||.3)*1.3)}
+     else if(u.theli&&heli){shoot(g,heli.position.x,heli.position.y,heli.position.z);u.cd=Math.max(.3,(u.w.cd||.3)*1.6)}}}
+  }catch(e){}return r}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
