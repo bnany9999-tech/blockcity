@@ -152,7 +152,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <div id="xh" style="display:none;position:fixed;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;z-index:2;mix-blend-mode:difference"><i style="position:absolute;left:10px;top:0;width:2px;height:22px;background:#fff"></i><i style="position:absolute;top:10px;left:0;height:2px;width:22px;background:#fff"></i></div>
 <div class="ov" id="bm"><div><h2>🗺 Karte</h2><canvas id="bmc" width="560" height="560" style="width:100%;max-width:560px;border:2px solid #fff;cursor:crosshair"></canvas><p style="font-size:13px">Klick auf die Karte = Navi-Ziel (blaue Linie auf der Minimap). 🚓 Polizei · 🚗 Garage · 🔫 Waffen · 🏦 Bank · 🛒 Laden · ⛽ Tankstelle · 🏰 Mafia-Basis · BASIS = Militär</p><button id="bmP">＋ Zoom</button> <button id="bmM">－ Zoom</button> <button id="bmClose">Schließen</button></div></div>
 <div id="rot"><i>📱</i>Bitte das Handy quer halten<br><small style="font-size:14px;opacity:.8">Blockcity VI läuft nur im Querformat</small></div><div id="jz"></div><div id="jb"><div id="jk"></div></div><div id="pad"><div><b id="bg">▲</b><b id="bb">▼</b><b id="bj">⬆</b><b id="bl">◀</b><b id="br">▶</b><b id="bsp">🏃</b></div><div><b id="bs">🔫</b><b id="bf">💣</b><b id="be">🚪</b><b id="bq">🔄</b><b id="bn">🚀</b><b id="bd">🌀</b><b id="bk">🎯</b></div></div>
-<div id="title"><div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V292</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
+<div id="title"><div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V293</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
@@ -258,7 +258,7 @@ const seaM=new T.MeshLambertMaterial({color:0x2a78d0,transparent:true,opacity:.8
 const flash=new T.PointLight(0xffa040,0,90,2);scene.add(flash);
 // ===== Helfer =====
 const M=c=>new T.MeshLambertMaterial({color:c}),Mf=(c,e)=>new T.MeshLambertMaterial({color:c,emissive:e,emissiveIntensity:1});
-const box=new T.BoxGeometry(1,1,1),cyl8=new T.CylinderGeometry(.5,.5,1,8),sphG=new T.SphereGeometry(1,8,6);
+const box=new T.BoxGeometry(1,1,1),cyl8=new T.CylinderGeometry(.5,.5,1,8),cyl16=new T.CylinderGeometry(.5,.5,1,16),sphG=new T.SphereGeometry(1,8,6);
 let PG=scene;
 function mk(g,m,x,y,z,sh){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=!!sh;o.receiveShadow=true;PG.add(o);return o}
 function bx(m,x,y,z,sx,sy,sz,sh){const o=mk(box,m,x,y,z,sh);o.scale.set(sx,sy,sz);return o}
@@ -466,7 +466,7 @@ const KD={
  cg:{n:'Küstenwache',cls:'Polizei',price:0,t:'s',max:30,acc:15,turn:1.5,rw:2},boat:{n:'Schnellboot',cls:'Boot',price:0,t:'s',max:32,acc:20,turn:1.7,rw:2},yacht:{n:'Yacht',cls:'Boot',price:0,t:'s',max:20,acc:9,turn:1,rw:3.5}};
 const tireM=M(0x1b1b1b),rimM=M(0xb8bcc2),glassM=M(0x23364d),hlM=Mf(0xffffff,0xfff2cc),tlM=Mf(0x661111,0xff2222);
 function adder(g){return(geo,m,x,y,z,sx,sy,sz)=>{const q=new T.Mesh(geo,m);q.position.set(x,y,z);if(sx!==undefined)q.scale.set(sx,sy,sz);q.castShadow=true;g.add(q);return q}}
-function wheelsFor(g,xs,zs,r,wd){const ws=[];for(const x of xs)for(const z of zs){const w=new T.Group();w.position.set(x,r,z);const t=new T.Mesh(cyl8,tireM);t.rotation.z=PI/2;t.scale.set(r*2,wd,r*2);t.castShadow=true;const rm=new T.Mesh(cyl8,rimM);rm.rotation.z=PI/2;rm.scale.set(r*1.1,wd+.02,r*1.1);w.add(t,rm);g.add(w);ws.push(w)}return ws}
+function wheelsFor(g,xs,zs,r,wd){const ws=[];for(const x of xs)for(const z of zs){const w=new T.Group();w.position.set(x,r,z);const t=new T.Mesh(cyl16,tireM);t.rotation.z=PI/2;t.scale.set(r*2,wd,r*2);t.castShadow=true;const rm=new T.Mesh(cyl16,rimM);rm.rotation.z=PI/2;rm.scale.set(r*1.1,wd+.02,r*1.1);w.add(t,rm);g.add(w);ws.push(w)}return ws}
 function veh(o,c){const g=new T.Group(),add=adder(g),p=M(c);let lr,lb;
  add(box,p,0,o.by+o.bh/2,0,o.w,o.bh,o.l);add(box,glassM,0,o.by+o.bh+o.ch/2,o.cz,o.w*.9,o.ch,o.cl);add(box,p,0,o.by+o.bh+o.ch+.05,o.cz,o.w*.95,.1,o.cl+.1);
  if(o.bed)add(box,p,0,o.by+o.bh+.4,-o.l*.28,o.w,.8,o.l*.4);if(o.sign)add(box,Mf(0xffffff,0xffffaa),0,o.by+o.bh+o.ch+.4,o.cz,.9,.3,.4);
@@ -4899,7 +4899,7 @@ try{const st=document.createElement('style');st.textContent='@keyframes bcIn{fro
   }catch(e){}return r}
  const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);try{if(WF.mat&&(!globalThis.__LV||globalThis.__LV.lv===0)){WF.t+=dt;WF.mat.opacity=.72+Math.sin(WF.t*7)*.1}}catch(e){}return r}}
 // ===== V285: Echte Auto-Silhouette für Standard-Fahrzeuge (zusammengeführt: wenige Draw-Calls) =====
-{const GC={},dkM=M(0x1b1d22),chM=M(0xc9ced6);
+{const GC={},dkM=M(0x1b1d22),chM=M(0xc9ced6),gl2=M(0x23364d);try{gl2.side=T.DoubleSide}catch(e){}
  const pieces=o=>{const W=o.w,L=o.l,yb=o.by,bh=o.bh,ch=o.ch,cl=o.cl,cz=o.cz,top=yb+bh,roof=top+ch,wr=o.wr,P=[];
   const a=(r,x,y,z,sx,sy,sz,rx)=>P.push([r,x,y,z,sx,sy,sz,rx||0]);
   a('p',0,yb+bh*.32,0,W,bh*.64,L);a('d',0,yb+bh*.08,0,W*.9,bh*.16,L*.96);
@@ -4912,7 +4912,7 @@ try{const st=document.createElement('style');st.textContent='@keyframes bcIn{fro
   a('g',0,top+ch*.5,cz+gl/2+run/2,W*.84,sl,.05,-.55);a('g',0,top+ch*.5,cz-gl/2-run/2,W*.84,sl,.05,.55);
   for(const s of[-1,1]){a('p',s*W*.45,top+ch*.5,cz+gl/2,.12,ch,.14);a('p',s*W*.45,top+ch*.5,cz-gl/2,.12,ch,.14);a('p',s*W*.45,top+ch*.5,cz,.1,ch,.1);
    a('p',s*(W/2+.1),top+ch*.18,cz+cl*.38,.16,.12,.2);a('d',s*(W/2+.01),yb+bh*.14,0,.06,.12,L*.55);
-   for(const z of[-o.wz,o.wz])a('d',s*(W/2+.012),wr,z,.1,wr*2.1,wr*2.3)}
+   }
   a('d',0,yb+bh*.28,L/2+.04,W*1.02,bh*.3,.22);a('d',0,yb+bh*.28,-L/2-.04,W*1.02,bh*.3,.22);
   a('d',0,yb+bh*.55,L/2+.02,W*.5,bh*.22,.06);a('c',0,yb+bh*.43,L/2+.03,W*.52,.04,.05);
   if(o.bed){const z1=cz-cl/2-.05,z0=-L/2,lb=z1-z0,zb=(z0+z1)/2;const bt=yb+bh*.8;a('p',0,yb+bh*.72,zb,W,bh*.16,lb);a('d',0,bt+.02,zb,W*.9,.06,lb);a('p',W/2-.06,bt+.27,zb,.12,.54,lb);a('p',-W/2+.06,bt+.27,zb,.12,.54,lb);a('p',0,bt+.27,z0+.06,W,.54,.12);a('p',0,bt+.27,z1-.04,W*.9,.54,.1)}
@@ -4923,7 +4923,7 @@ try{const st=document.createElement('style');st.textContent='@keyframes bcIn{fro
   const out={};for(const r in B){const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(B[r].p,3));geo.setAttribute('normal',new T.Float32BufferAttribute(B[r].n,3));geo.setIndex(B[r].i);out[r]=geo}
   return GC[key]=out};
  veh=function(o,c){const g=new T.Group(),add=adder(g),p=M(c);let lr,lb;
-  try{const G=geoFor(o),MM={p,d:dkM,c:chM,g:glassM};for(const r in G){const m=new T.Mesh(G[r],MM[r]);m.castShadow=true;g.add(m)}}catch(e){add(box,p,0,o.by+o.bh/2,0,o.w,o.bh,o.l);add(box,glassM,0,o.by+o.bh+o.ch/2,o.cz,o.w*.9,o.ch,o.cl);add(box,p,0,o.by+o.bh+o.ch+.05,o.cz,o.w*.95,.1,o.cl+.1)}
+  try{const G=geoFor(o),MM={p,d:dkM,c:chM,g:gl2};for(const r in G){const m=new T.Mesh(G[r],MM[r]);m.castShadow=true;g.add(m)}}catch(e){add(box,p,0,o.by+o.bh/2,0,o.w,o.bh,o.l);add(box,glassM,0,o.by+o.bh+o.ch/2,o.cz,o.w*.9,o.ch,o.cl);add(box,p,0,o.by+o.bh+o.ch+.05,o.cz,o.w*.95,.1,o.cl+.1)}
   if(o.sign)add(box,Mf(0xffffff,0xffffaa),0,o.by+o.bh+o.ch+.4,o.cz,.9,.3,.4);
   if(o.bar){lr=Mf(0xff0000,0xff0000);lb=Mf(0x0044ff,0x0044ff);add(box,lr,-.45,o.by+o.bh+o.ch+.25,o.cz,.8,.25,.4);add(box,lb,.45,o.by+o.bh+o.ch+.25,o.cz,.8,.25,.4);const wh=M(0xf5f5f5);add(box,wh,o.w/2+.012,o.by+o.bh*.5,0,.03,o.bh*.6,o.l*.4);add(box,wh,-o.w/2-.012,o.by+o.bh*.5,0,.03,o.bh*.6,o.l*.4)}
   [-1,1].forEach(s=>{add(box,hlM,s*o.w*.3,o.by+o.bh*.6,o.l/2+.04,.5,.2,.1);add(box,tlM,s*o.w*.3,o.by+o.bh*.6,-o.l/2-.04,.5,.18,.1)});
