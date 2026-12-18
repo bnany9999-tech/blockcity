@@ -189,10 +189,10 @@ function roadDist(x,z){if(cityAt(x,z))return Math.min(lineD(x,BLK),lineD(z,BLK))
  if(x*x+z*z>=62*62){const i=Math.floor(x/CELL),j=Math.floor(z/CELL),L=links(i,j);if(L.ew)d=Math.min(d,Math.abs(z-(j*CELL+192)));if(L.ns)d=Math.min(d,Math.abs(x-(i*CELL+192)))}
  return d}
 function cityFlat(x,z){const i=Math.floor(x/CELL),j=Math.floor(z/CELL);if(isCity(i,j))return 1;let d=1e9;for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){if(!di&&!dj)continue;if(isCity(i+di,j+dj)){const x0=(i+di)*CELL,z0=(j+dj)*CELL,dx=Math.max(x0-x,0,x-x0-CELL),dz=Math.max(z0-z,0,z-z0-CELL);d=Math.min(d,Math.hypot(dx,dz))}}const u=Math.max(0,1-d/320);return u*u*u*(u*(6*u-15)+10)}
-const mtn=(x,z)=>Math.max(0,fbm(x/900+90,z/900+55,2)-.2)*Math.max(0,1-spawnW(x,z)*1.4);
+const mtn=(x,z)=>Math.max(0,fbm(x/900+90,z/900+55,2)-.1)*Math.max(0,1-spawnW(x,z)*1.4);
 const riverF=(x,z)=>{const r=Math.max(0,1-Math.abs(fbm(x/800+200,z/800-120,2))/.03);return r*r*(3-2*r)*Math.max(0,1-spawnW(x,z)*1.6)};
 function flatArea(cx,cz,r,mh){let mx=-1e9,mn=1e9;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const x=cx+a*r,z=cz+b*r,h=baseH(x,z,cont(x,z));mx=Math.max(mx,h);mn=Math.min(mn,h)}return mx-mn<(mh||22)&&mx<24}
-const baseH=(x,z,c)=>{if(c<.03)return(c-.03)*80;const l=Math.min(1,(c-.03)*4);let h=l*(5+16*fbm(x/230,z/230,3)+mtn(x,z)*200);const fv=Math.abs(fbm(x/800+200,z/800-120,2)),sw=Math.max(0,1-spawnW(x,z)*1.6),hf=Math.max(0,Math.min(1,(26-h)/14)),r1=Math.max(0,1-fv/.03),rf=r1*r1*(3-2*r1)*sw*hf;if(rf>0)h-=Math.min(rf*2,1)*(Math.max(h,0)+9)*Math.min(1,l*3);const b1=Math.max(0,1-fv/.1),bk=b1*b1*(3-2*b1)*sw*hf*Math.min(1,l*3);if(bk>0)h-=bk*h*.3;return h};
+const baseH=(x,z,c)=>{if(c<.03)return(c-.03)*80;const l=Math.min(1,(c-.03)*4);let h=l*(5+16*fbm(x/230,z/230,3)+mtn(x,z)*200);const fv=Math.abs(fbm(x/800+200,z/800-120,2)),sw=Math.max(0,1-spawnW(x,z)*1.6),hf=Math.max(0,Math.min(1,(70-h)/30)),r1=Math.max(0,1-fv/.03),rf=r1*r1*(3-2*r1)*sw*hf;if(rf>0){const t=Math.max(0,Math.min(1,(h-2)/6));h-=Math.min(rf*2,1)*((Math.max(h,0)+9)*(1-t)+3.5*t)*Math.min(1,l*3)}const b1=Math.max(0,1-fv/.1),bk=b1*b1*(3-2*b1)*sw*hf*Math.min(1,l*3);if(bk>0)h-=bk*h*.3;return h};
 const TUNH=28,MTc=(x,z,c)=>c<.03?0:Math.min(1,(c-.03)*4)*mtn(x,z)*200;
 const smoothH=(x,z,c)=>{if(c<.03)return 1.2;const l=Math.min(1,(c-.03)*4);return Math.max(1.2,l*(5+14*fbm(x/420,z/420,2))+.3*Math.min(MTc(x,z,c),TUNH))};
 const tunV=(x,z)=>{const e=.01,ex=Math.round((x-192)/CELL)*CELL+192,ez=Math.round((z-192)/CELL)*CELL+192;if(Math.abs(x-ex)<=Math.abs(z-ez))return tunT(ex,z-e)||tunT(ex,z+e);return tunT(x-e,ez)||tunT(x+e,ez)};
@@ -4929,6 +4929,14 @@ try{const st=document.createElement('style');st.textContent='@keyframes bcIn{fro
 // ===== V289: Schüsse immer sichtbar (nebelfrei, mit Entfernung dicker, hell) =====
 try{pbM.fog=false;ebM.fog=false;pbM.needsUpdate=true;ebM.needsUpdate=true}catch(e){}
 {const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);try{const cp=cam.position;for(const L of[bul,ebul])for(let i=0;i<L.length;i++){const b=L[i];if(!b||!b.m||!b.m.scale)continue;if(!b.__s){b.__s=[b.m.scale.x,b.m.scale.y,b.m.scale.z];try{if(b.m.material&&b.m.material.fog!==false){b.m.material.fog=false;b.m.material.needsUpdate=true}}catch(e){}}const d=Math.hypot(b.m.position.x-cp.x,b.m.position.y-cp.y,b.m.position.z-cp.z),f=Math.max(1,Math.min(6,d/22));b.m.scale.set(b.__s[0]*f,b.__s[1]*f,b.__s[2]*(1+(f-1)*.7));b.m.frustumCulled=false}}catch(e){}return r}}
+// ===== V290: Flüsse auch im Hügelland (Wasserband folgt dem Gelände bergab) =====
+{const rM=M(0x2f86d8);
+ const _wl=wildlife;wildlife=function(ck,x0,z0,bm){const r=_wl.apply(this,arguments);try{if(bm==='ocean')return r;let n=0;
+  for(let a=0;a<16&&n<70;a++)for(let b=0;b<16&&n<70;b++){const px=x0+a*8+4,pz=z0+b*8+4;if(riverF(px,pz)<.5)continue;const h=H(px,pz);if(h<WL+1.2)continue;
+   let ok=true;for(let k=0;k<4&&ok;k++){const an=k*1.5708+.4;if(H(px+Math.cos(an)*13,pz+Math.sin(an)*13)<h+1.2)ok=false}
+   if(!ok||cityFlat(px,pz)>0)continue;let rd=99;try{rd=roadDist(px,pz)}catch(e){}if(rd<9)continue;
+   const m=new T.Mesh(box,rM);m.scale.set(8.6,.5,8.6);m.position.set(px,h+1.1,pz);PG.add(m);n++}
+  }catch(e){}return r}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
