@@ -4744,7 +4744,8 @@ try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv){
  if(sv.el&&typeof sv.el==='object')for(const id in sv.el){const q=sv.el[id],w=WIX[id];if(w&&w.lbv===7&&w.dly&&own[id]!==undefined&&q&&ELEM[q.e]){const l=Math.floor(q.l);if(l>=1&&l<=ELMAX){ELM[id]={e:q.e,l};try{elmApply(w)}catch(x){}}}}
  if(sv.wx&&typeof sv.wx==='object')for(const id in sv.wx){const w=WIX[id],n=Math.floor(sv.wx[id]);if(w&&w.lbv>=5&&w.dly&&own[id]!==undefined&&Number.isFinite(n)&&n>0&&n<1e7&&n>(bcWXP[id]||0))bcWXP[id]=n}
  if(Array.isArray(sv.hb))hbLoad(sv.hb)}}catch(e){}
-function spinDone(){try{if(!localStorage.getItem('bc6gift1'))return false;return localStorage.getItem('bc6spin')===dlyDay()}catch(e){return false}}
+function giftKey(){for(const k of['bc6gift1','bc6gift2'])if(!localStorage.getItem(k))return k;return null}
+function spinDone(){try{if(giftKey())return false;return localStorage.getItem('bc6spin')===dlyDay()}catch(e){return false}}
 function spinBtn(redraw){const b=document.createElement('button'),d=spinDone();b.textContent=d?'🎰 Spin heute benutzt':'🎰 GRATIS-SPIN';b.style.cssText='font:bold 13px Arial,sans-serif;padding:7px 12px;border:0;border-radius:4px;color:'+(d?'#aaa':'#04210b')+';cursor:pointer;background:'+(d?'#333':'linear-gradient(90deg,#2aff5a,#ffe14a)');b.onclick=()=>{if(spinDone()){story('Dein Gratis-Spin für heute ist schon benutzt – morgen wieder!',3);return}spinRun(redraw)};return b}
 function spinRun(redraw){
  const pool=WP.filter(w=>w.dly&&!w.lbv&&w.id!=='fist');if(!pool.length)return;
@@ -4754,7 +4755,7 @@ function spinRun(redraw){
  const sub=pool.filter(w=>rr(w)===rar),win=sub[(Math.random()*sub.length)|0]||pool[0];
  let final=win,mut=0,roll=Math.random();
  if(rr(win)===4){if(roll<.01&&WIX[win.id+'c'])mut=7;else if(roll<.05&&WIX[win.id+'x'])mut=6;else if(roll<.20&&WIX[win.id+'m'])mut=5;if(mut)final=WIX[win.id+(mut===5?'m':mut===6?'x':'c')]}
- try{if(!localStorage.getItem('bc6gift1'))localStorage.setItem('bc6gift1','1');else localStorage.setItem('bc6spin',dlyDay())}catch(e){}
+ try{const gk=giftKey();if(gk)localStorage.setItem(gk,'1');else localStorage.setItem('bc6spin',dlyDay())}catch(e){}
  const ov=document.createElement('div');ov.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99995;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:Impact,"Arial Black",sans-serif;padding:10px;box-sizing:border-box;text-align:center';
  const C={2:'#2e9bff',3:'#b25cff',4:'#ffb52e',8:'#2aff5a',5:'#ff4d78',6:'#3dffe0',7:'#ff8a1f'};
  const card=document.createElement('div');card.style.cssText='width:min(340px,86vw);height:min(260px,40vh);border-radius:10px;border:4px solid #fff;position:relative;background:#0b1330;overflow:hidden';
@@ -4811,7 +4812,7 @@ spinRun=function(redraw){
  const randW=()=>{let x=Math.random()*tot,r=ks[0];for(const k of ks){x-=wt[k];if(x<=0){r=k;break}}return pick(r)};
  const win=pick(rar);let final=win,mut=0;
  if(rr(win)===4){const q=Math.random();if(q<.01&&WIX[win.id+'c'])mut=7;else if(q<.05&&WIX[win.id+'x'])mut=6;else if(q<.20&&WIX[win.id+'m'])mut=5;if(mut)final=WIX[win.id+(mut===5?'m':mut===6?'x':'c')]}
- try{if(!localStorage.getItem('bc6gift1'))localStorage.setItem('bc6gift1','1');else localStorage.setItem('bc6spin',dlyDay())}catch(e){}
+ try{const gk=giftKey();if(gk)localStorage.setItem(gk,'1');else localStorage.setItem('bc6spin',dlyDay())}catch(e){}
  const ov=document.createElement('div');ov.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99995;background:radial-gradient(circle at 50% 30%,#2a1458,#0a0820 80%);display:flex;flex-direction:column;align-items:center;color:#fff;font-family:sans-serif;overflow:auto;padding:10px;box-sizing:border-box';document.body.appendChild(ov);
  const card=(w,big)=>{const g=GRR[Math.max(0,Math.min(4,rr(w)))].split(',');const c=document.createElement('div');c.style.cssText='flex:0 0 110px;width:110px;height:'+(big?130:100)+'px;margin-right:6px;border-radius:6px;position:relative;overflow:hidden;box-sizing:border-box;background:linear-gradient(160deg,'+g[0]+','+g[1]+');border-bottom:4px solid '+RAR[rr(w)].c;c.innerHTML='<img src="'+(HBI[w.id]||'')+'" style="position:absolute;left:6%;top:6%;width:88%;height:62%;object-fit:contain;image-rendering:pixelated"><div style="position:absolute;left:0;right:0;bottom:0;background:#000a;font:bold 10px sans-serif;text-align:center;padding:3px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+w.n+'</div>';return c};
  const t=document.createElement('b');t.style.cssText='font-size:20px;margin:6px';t.textContent='🎁 Gratis-Kiste wird geöffnet …';ov.appendChild(t);
