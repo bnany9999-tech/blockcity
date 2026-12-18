@@ -4904,16 +4904,18 @@ try{const st=document.createElement('style');st.textContent='@keyframes bcIn{fro
   const a=(r,x,y,z,sx,sy,sz,rx)=>P.push([r,x,y,z,sx,sy,sz,rx||0]);
   a('p',0,yb+bh*.32,0,W,bh*.64,L);a('d',0,yb+bh*.08,0,W*.9,bh*.16,L*.96);
   const zf=cz+cl/2,hl=L/2-zf;if(hl>.2)a('p',0,yb+bh*.64+bh*.17,zf+hl/2,W*.98,bh*.34,hl);
-  const zr=cz-cl/2,tl=zr+L/2;if(tl>.2)a('p',0,yb+bh*.64+bh*.19,-L/2+tl/2,W*.98,bh*.38,tl);
+  const zr=cz-cl/2,tl=zr+L/2;if(tl>.2&&!o.bed)a('p',0,yb+bh*.64+bh*.19,-L/2+tl/2,W*.98,bh*.38,tl);
   a('p',0,yb+bh*.82,cz,W,bh*.36,cl);
-  a('p',0,roof-.04,cz,W*.9,.1,cl*.74);
-  a('g',0,top+ch*.5,cz+cl*.5-ch*.2,W*.84,ch*1.02,.05,-.55);a('g',0,top+ch*.5,cz-cl*.5+ch*.2,W*.84,ch*1.02,.05,.55);
-  for(const s of[-1,1]){a('g',s*W*.49,top+ch*.5,cz,.04,ch*.62,cl*.58);a('p',s*W*.49,top+ch*.5,cz,.07,ch*.8,.12);a('p',s*W*.47,top+ch*.5,cz-cl*.4,.1,ch*.85,cl*.16);
+  const run=ch*.6,gl=Math.max(.5,cl-2*run),sl=ch*1.17;
+  a('g',0,top+ch*.5,cz,W*.88,ch,gl);
+  a('p',0,roof-.05,cz,W*.92,.12,gl+.12);
+  a('g',0,top+ch*.5,cz+gl/2+run/2,W*.84,sl,.05,-.55);a('g',0,top+ch*.5,cz-gl/2-run/2,W*.84,sl,.05,.55);
+  for(const s of[-1,1]){a('p',s*W*.45,top+ch*.5,cz+gl/2,.12,ch,.14);a('p',s*W*.45,top+ch*.5,cz-gl/2,.12,ch,.14);a('p',s*W*.45,top+ch*.5,cz,.1,ch,.1);
    a('p',s*(W/2+.1),top+ch*.18,cz+cl*.38,.16,.12,.2);a('d',s*(W/2+.01),yb+bh*.14,0,.06,.12,L*.55);
    for(const z of[-o.wz,o.wz])a('d',s*(W/2+.012),wr,z,.1,wr*2.1,wr*2.3)}
   a('d',0,yb+bh*.28,L/2+.04,W*1.02,bh*.3,.22);a('d',0,yb+bh*.28,-L/2-.04,W*1.02,bh*.3,.22);
   a('d',0,yb+bh*.55,L/2+.02,W*.5,bh*.22,.06);a('c',0,yb+bh*.43,L/2+.03,W*.52,.04,.05);
-  if(o.bed)a('p',0,top+.4,-L*.28,W,.8,L*.4);
+  if(o.bed){const z1=cz-cl/2-.05,z0=-L/2,lb=z1-z0,zb=(z0+z1)/2;const bt=yb+bh*.8;a('p',0,yb+bh*.72,zb,W,bh*.16,lb);a('d',0,bt+.02,zb,W*.9,.06,lb);a('p',W/2-.06,bt+.27,zb,.12,.54,lb);a('p',-W/2+.06,bt+.27,zb,.12,.54,lb);a('p',0,bt+.27,z0+.06,W,.54,.12);a('p',0,bt+.27,z1-.04,W*.9,.54,.1)}
   return P};
  const geoFor=o=>{const key=[o.w,o.l,o.by,o.bh,o.ch,o.cl,o.cz,o.wz,o.wr,o.bed?1:0].join();if(GC[key])return GC[key];const B={};
   for(const [r,x,y,z,sx,sy,sz,rx] of pieces(o)){const b=B[r]||(B[r]={p:[],n:[],i:[]}),cs=Math.cos(rx),sn=Math.sin(rx);
