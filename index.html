@@ -153,7 +153,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <div class="ov" id="bm"><div><h2>🗺 Karte</h2><canvas id="bmc" width="560" height="560" style="width:100%;max-width:560px;border:2px solid #fff;cursor:crosshair"></canvas><p style="font-size:13px">Klick auf die Karte = Navi-Ziel (blaue Linie auf der Minimap). 🚓 Polizei · 🚗 Garage · 🔫 Waffen · 🏦 Bank · 🛒 Laden · ⛽ Tankstelle · 🏰 Mafia-Basis · BASIS = Militär</p><button id="bmP">＋ Zoom</button> <button id="bmM">－ Zoom</button> <button id="bmClose">Schließen</button></div></div>
 <div id="rot"><i>📱</i>Bitte das Handy quer halten<br><small style="font-size:14px;opacity:.8">Blockcity VI läuft nur im Querformat</small></div><div id="jz"></div><div id="jb"><div id="jk"></div></div><div id="pad"><div><b id="bg">▲</b><b id="bb">▼</b><b id="bj">⬆</b><b id="bl">◀</b><b id="br">▶</b><b id="bsp">🏃</b></div><div><b id="bs">🔫</b><b id="bf">💣</b><b id="be">🚪</b><b id="bq">🔄</b><b id="bn">🚀</b><b id="bd">🌀</b><b id="bk">🎯</b></div></div>
 <div id="title"><button id="pnBtn" onclick="globalThis.__pnOpen&&globalThis.__pnOpen()" style="position:fixed;right:10px;bottom:28px;z-index:7;padding:5px 12px;border:0;border-radius:14px;background:#2a5bd7;color:#fff;font:bold 12px sans-serif;cursor:pointer">📝 Patchnotes</button>
-<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V310</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
+<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V311</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
@@ -5097,9 +5097,8 @@ try{const gx=-26,gz=-22,sh=[['sports',-9],['sedan',0],['pickup',9]];
  try{if(skin)setSkin(mkKind(curId,curCol))}catch(e){}
 }catch(e){}
 // ===== Patchnotes (Katalog-Stil). Inhalt zwischen den PN-Markierungen wird bei jedem Update ersetzt =====
-{/*PN*/const PN={v:'V310',items:[
- {t:'add',n:'Passanten helfen gegen die Polizei',d:'Kommt Polizei oder Militär in deine Nähe, ziehen bis zu 6 Passanten in 30 m eine Waffe und kämpfen für dich. Sie nutzen echte Waffen des Spiels, auch die neuen.'},
- {t:'chg',n:'Helfer sind erschießbar',d:'Die Helfer haben Leben, können von dir und der Polizei getötet werden und gehen nach dem Kampf wieder normal weiter.'}
+{/*PN*/const PN={v:'V311',items:[
+ {t:'rem',n:'Hilfs-Passanten entfernt',d:'Die Passanten, die bei Polizei-Einsätzen automatisch mitgekämpft haben (V310), sind wieder weg.'}
 ]};/*/PN*/
  const TY={add:['➕','Hinzugefügt',['#0a7a2a','#06301a','#7dff9a']],chg:['🔧','Geändert',['#a8780a','#3a2a06','#ffd23a']],rem:['➖','Entfernt',['#a82a2a','#3a0a0a','#ff7a7a']]};
  const open=()=>{try{if(document.getElementById('pnOv'))return;
@@ -5122,35 +5121,6 @@ try{const gx=-26,gz=-22,sh=[['sports',-9],['sedan',0],['pickup',9]];
      const b=document.createElement('div');b.style.cssText='font-size:13px;color:#cde;line-height:1.4;margin-top:3px';b.textContent=it.d||'';m.appendChild(b);row.appendChild(m);lst.appendChild(row)}}};
   rend();dv.appendChild(bx);dv.onclick=e=>{if(e.target===dv)dv.remove()};document.body.appendChild(dv)}catch(e){}};
  globalThis.__pnOpen=open}
-// ===== V310: Passanten helfen dir gegen die Polizei (bewaffnet mit echten Waffen, erschießbar) =====
-{const HL=[];let gt=0,calm=0;
- const pool=()=>WP.filter(w=>!w.melee&&!w.thrown&&!w.rpg&&w.dmg>0&&w.id!=='fist');
- const cops=()=>foes.filter(c=>{const u=c.userData;return u&&!u.dead&&(u.team==='pol'||u.team==='mil')});
- const free=p=>{const u=p.userData;if(!u||!u.helper)return;u.helper=0;u.v=u.v0;try{if(u.gun&&u.gun.parent)u.gun.parent.remove(u.gun)}catch(e){}u.gun=null};
- const join=p=>{const u=p.userData,pl=pool();if(!pl.length)return;u.helper=1;u.v0=u.v;u.v=0;u.w=pl[(Math.random()*pl.length)|0];u.cd=.4+Math.random()*.6;u.hp=Math.max(u.hp,60);
-  try{const g=new T.Mesh(box,M(0x222222));g.scale.set(.12,.14,.55);g.position.set(.3,1.15,.45);p.add(g);u.gun=g}catch(e){}HL.push(p)};
- const shoot=(p,tx,ty,tz)=>{const u=p.userData,w=u.w,o=p.position,ox=o.x,oy=o.y+1.4,oz=o.z;let dx=tx-ox,dy=ty-oy,dz=tz-oz;const d=Math.hypot(dx,dy,dz)||1;dx/=d;dy/=d;dz/=d;
-  const n=Math.max(1,Math.min(6,w.pel||1)),sp=w.spr||.03;
-  for(let i=0;i<n;i++){const ax=dx+(Math.random()-.5)*sp*2,ay=dy+(Math.random()-.5)*sp,az=dz+(Math.random()-.5)*sp*2,l=Math.hypot(ax,ay,az)||1;const n0=bul.length;
-   pshot(ox+ax/l*1.5,oy,oz+az/l*1.5,ax/l,ay/l,az/l,95,Math.max(4,(w.dmg||10)*.7));const b=bul[bul.length-1];if(bul.length>n0&&b){b.g=1;try{const c=w.ec!==undefined?w.ec:(typeof w.col==='number'?w.col:undefined);if(c!==undefined)b.m.material=colMat(c)}catch(e){}}}
-  try{spawn(ox+dx*1.4,oy,oz+dz*1.4,0,1,0,0xffcc33,.3,.08)}catch(e){}};
- const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);
-  try{if(!running||paused)return r;const P=pp().position,px=P.x,pz=P.z;
-   gt-=dt;const doAI=gt<=0;if(doAI)gt=.2;
-   if(doAI){const C=cops();let near=false;for(const c of C)if((c.position.x-px)**2+(c.position.z-pz)**2<3600){near=true;break}
-    if(near){calm=0;if(HL.length<6&&pdead<=0){for(const p of peds){if(HL.length>=6)break;const u=p.userData;if(!u||u.helper||u.dead||u.lie||u.fly||u.farmer||u.guard||u.hp<=0)continue;if((p.position.x-px)**2+(p.position.z-pz)**2<900)join(p)}}}
-    else{calm+=.2;if(calm>6&&HL.length){for(const p of HL)free(p);HL.length=0}}}
-   for(let i=HL.length-1;i>=0;i--){const p=HL[i],u=p.userData;
-    if(!u||!p.parent||u.dead||u.lie||u.fly||u.hp<=0||peds.indexOf(p)<0){free(p);HL.splice(i,1);continue}
-    let bt=null,bd=1e9;for(const c of foes){const cu=c.userData;if(!cu||cu.dead||(cu.team!=='pol'&&cu.team!=='mil'))continue;const q=(c.position.x-p.position.x)**2+(c.position.z-p.position.z)**2;if(q<bd){bd=q;bt=c}}
-    const d=Math.sqrt(bd);let mv=0;
-    if(bt&&d<70){const dx=bt.position.x-p.position.x,dz=bt.position.z-p.position.z;p.rotation.y=Math.atan2(dx,dz);
-     if(d>16){const sp=6,nx=p.position.x+dx/d*sp*dt,nz=p.position.z+dz/d*sp*dt,h=H(nx,nz);if(h>WL+.2&&!colAt(nx,nz,.6,p.position.y+.5)){p.position.set(nx,h,nz);mv=1}}
-     else if(d<9){const sp=4,nx=p.position.x-dx/d*sp*dt,nz=p.position.z-dz/d*sp*dt,h=H(nx,nz);if(h>WL+.2&&!colAt(nx,nz,.6,p.position.y+.5)){p.position.set(nx,h,nz);mv=1}}
-     u.cd-=dt;if(u.cd<=0&&d<50){shoot(p,bt.position.x,bt.position.y+1.2,bt.position.z);u.cd=Math.max(.2,(u.w.cd||.3)*1.5)}
-     if(doAI&&d<30&&Math.random()<.3){u.hp-=((bt.userData&&bt.userData.dm)||4)*.5;try{spawn(p.position.x,p.position.y+1.2,p.position.z,0,1,0,0xff5533,.3,.1)}catch(e){}if(u.hp<=0)launch(p,0,0,5)}}
-    if(u.legs&&u.legs.length){const s=mv?Math.sin(tm*10+i)*.7:0;u.legs[0].rotation.x=s;u.legs[1]&&(u.legs[1].rotation.x=-s)}}
-  }catch(e){}return r}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
