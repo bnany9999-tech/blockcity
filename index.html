@@ -153,7 +153,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <div class="ov" id="bm"><div><h2>🗺 Karte</h2><canvas id="bmc" width="560" height="560" style="width:100%;max-width:560px;border:2px solid #fff;cursor:crosshair"></canvas><p style="font-size:13px">Klick auf die Karte = Navi-Ziel (blaue Linie auf der Minimap). 🚓 Polizei · 🚗 Garage · 🔫 Waffen · 🏦 Bank · 🛒 Laden · ⛽ Tankstelle · 🏰 Mafia-Basis · BASIS = Militär</p><button id="bmP">＋ Zoom</button> <button id="bmM">－ Zoom</button> <button id="bmClose">Schließen</button></div></div>
 <div id="rot"><i>📱</i>Bitte das Handy quer halten<br><small style="font-size:14px;opacity:.8">Blockcity VI läuft nur im Querformat</small></div><div id="jz"></div><div id="jb"><div id="jk"></div></div><div id="pad"><div><b id="bg">▲</b><b id="bb">▼</b><b id="bj">⬆</b><b id="bl">◀</b><b id="br">▶</b><b id="bsp">🏃</b></div><div><b id="bs">🔫</b><b id="bf">💣</b><b id="be">🚪</b><b id="bq">🔄</b><b id="bn">🚀</b><b id="bd">🌀</b><b id="bk">🎯</b></div></div>
 <div id="title"><button id="pnBtn" onclick="globalThis.__pnOpen&&globalThis.__pnOpen()" style="position:fixed;right:10px;bottom:28px;z-index:7;padding:5px 12px;border:0;border-radius:14px;background:#2a5bd7;color:#fff;font:bold 12px sans-serif;cursor:pointer">📝 Patchnotes</button>
-<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V305</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
+<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V306</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
@@ -5134,9 +5134,8 @@ try{const gx=-26,gz=-22,sh=[['sports',-9],['sedan',0],['pickup',9]];
  try{if(skin)setSkin(mkKind(curId,curCol))}catch(e){}
 }catch(e){}
 // ===== Patchnotes (Katalog-Stil). Inhalt zwischen den PN-Markierungen wird bei jedem Update ersetzt =====
-{/*PN*/const PN={v:'V305',items:[
- {t:'chg',n:'Schüsse deutlich sichtbarer',d:'Kugeln sind jetzt dicker und länger, haben einen hellen weißen Kern und eine kräftigere Farbe (deine orange, die der Gegner rot-rosa).'},
- {t:'rem',n:'Hinweis „warum schießt die Waffe nicht"',d:'Der Hinweis aus V304 ist wieder entfernt.'}
+{/*PN*/const PN={v:'V306',items:[
+ {t:'rem',n:'Filterknöpfe in den Patchnotes',d:'Die Knöpfe „Alle / Hinzugefügt / Geändert / Entfernt" oben im Fenster sind weg. Alle Änderungen stehen direkt untereinander.'}
 ]};/*/PN*/
  const TY={add:['➕','Hinzugefügt',['#0a7a2a','#06301a','#7dff9a']],chg:['🔧','Geändert',['#a8780a','#3a2a06','#ffd23a']],rem:['➖','Entfernt',['#a82a2a','#3a0a0a','#ff7a7a']]};
  const open=()=>{try{if(document.getElementById('pnOv'))return;
@@ -5146,10 +5145,8 @@ try{const gx=-26,gz=-22,sh=[['sports',-9],['sedan',0],['pickup',9]];
   const ti=document.createElement('div');ti.style.cssText='flex:1;font:italic 28px Impact,Arial Black,sans-serif;text-transform:uppercase;text-shadow:2px 2px 0 #7a2cff';ti.textContent='📝 Patchnotes '+PN.v;hh.appendChild(ti);
   const cx=document.createElement('button');cx.textContent='✕';cx.style.cssText='font-size:18px;padding:4px 12px;border:0;border-radius:4px;background:#d02a2a;color:#fff;cursor:pointer';cx.onclick=()=>dv.remove();hh.appendChild(cx);bx.appendChild(hh);
   const inf=document.createElement('div');inf.style.cssText='font-size:12px;color:#9ab;margin-bottom:10px';inf.textContent='Das ist alles, was im letzten Update neu, anders oder weg ist.';bx.appendChild(inf);
-  const chips=document.createElement('div');chips.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px';bx.appendChild(chips);
   const lst=document.createElement('div');bx.appendChild(lst);let FR=null;
-  const rend=()=>{lst.innerHTML='';chips.innerHTML='';
-   for(const [lb,v] of [['Alle',null],['Hinzugefügt','add'],['Geändert','chg'],['Entfernt','rem']]){const cn=PN.items.filter(i=>v===null||i.t===v).length,b=document.createElement('button');b.textContent=lb+' ('+cn+')';b.style.cssText='padding:5px 10px;border:0;border-radius:14px;font:bold 12px Arial;cursor:pointer;color:#fff;background:'+(FR===v?'#7a2cff':'#ffffff22');b.onclick=()=>{FR=v;rend()};chips.appendChild(b)}
+  const rend=()=>{lst.innerHTML='';
    for(const k of['add','chg','rem']){if(FR&&FR!==k)continue;const its=PN.items.filter(i=>i.t===k),c=TY[k][2];
     const h=document.createElement('div');h.style.cssText='margin:12px 0 6px;font:italic 18px Impact,Arial Black,sans-serif;text-transform:uppercase;color:'+c[2];h.textContent=TY[k][0]+' '+TY[k][1];lst.appendChild(h);
     if(!its.length){const e=document.createElement('div');e.style.cssText='font-size:13px;color:#9ab;margin:0 0 6px 4px';e.textContent='Nichts';lst.appendChild(e);continue}
