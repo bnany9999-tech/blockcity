@@ -4875,6 +4875,17 @@ spinRun=function(redraw){
 // ===== V282: weiche Menü-Animationen (CSS, kostet keine Leistung) + sanfte Wellen =====
 try{const st=document.createElement('style');st.textContent='@keyframes bcIn{from{opacity:0}to{opacity:1}}@keyframes bcPop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}#shop,.lbov,#dlyOv{animation:bcIn .2s ease-out}#shop button,.lbov button,#dlyOv button,#shop .dsc,#dlyOv .dsc{transition:transform .1s ease,filter .15s ease,box-shadow .15s ease}#shop button:hover,.lbov button:hover,#dlyOv button:hover,#dlyOv .dsc:hover{filter:brightness(1.12)}#shop button:active,.lbov button:active,#dlyOv button:active,#dlyOv .dsc:active{transform:scale(.96)}';(document.head||document.documentElement||document.body).appendChild(st)}catch(e){}
 {let wt=0;const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);try{if(!globalThis.__LV||globalThis.__LV.lv===0){wt+=dt;sea.position.y=WL+Math.sin(wt*.9)*.05;seaM.opacity=.85+Math.sin(wt*.6)*.03}}catch(e){}return r}}
+// ===== V283: Fahrzeug-Dynamik (Nicken, Neigen, Leerlauf-Zittern) und Waffen-Rückstoß =====
+{const D={sp:0,ang:0,p:0,r:0,t:0};
+ const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);try{if(!running||paused||!skin||dt<=0||dt>.2)return r;
+  if(onFoot||cdead||!vk||vk.t==='s'||vk.t==='a'||vk.pl||vk.n==='Panzer'||cAir||(typeof FPV==='function'&&0)){skin.rotation.x*=.8;skin.rotation.z*=.8;D.sp=spd;D.ang=ang;return r}
+  D.t+=dt;const acc=(spd-D.sp)/dt,yaw=((ang-D.ang+9.42)%6.2832-3.1416)/dt;D.sp=spd;D.ang=ang;
+  const tp=Math.max(-.045,Math.min(.045,-acc*.0011)),tr=Math.max(-.06,Math.min(.06,-yaw*spd*.0009));
+  const k=Math.min(1,dt*7);D.p+=(tp-D.p)*k;D.r+=(tr-D.r)*k;
+  const idle=Math.abs(spd)<1.2?Math.sin(D.t*47)*.0022:0;
+  if(skin.rotation.order!=='YXZ'&&skin.rotation.order!=='XYZ')skin.rotation.order='XYZ';
+  skin.rotation.x=D.p+idle;skin.rotation.z=D.r}catch(e){}return r}}
+{const _f=fire;fire=function(){const w=curW(),n0=bul.length;const r=_f.apply(this,arguments);try{if(w&&onFoot&&!w.melee&&bul.length>n0)shake=Math.max(shake,w.rpg?.3:.07)}catch(e){}return r}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
