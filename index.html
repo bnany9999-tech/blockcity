@@ -153,7 +153,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <div class="ov" id="bm"><div><h2>🗺 Karte</h2><canvas id="bmc" width="560" height="560" style="width:100%;max-width:560px;border:2px solid #fff;cursor:crosshair"></canvas><p style="font-size:13px">Klick auf die Karte = Navi-Ziel (blaue Linie auf der Minimap). 🚓 Polizei · 🚗 Garage · 🔫 Waffen · 🏦 Bank · 🛒 Laden · ⛽ Tankstelle · 🏰 Mafia-Basis · BASIS = Militär</p><button id="bmP">＋ Zoom</button> <button id="bmM">－ Zoom</button> <button id="bmClose">Schließen</button></div></div>
 <div id="rot"><i>📱</i>Bitte das Handy quer halten<br><small style="font-size:14px;opacity:.8">Blockcity VI läuft nur im Querformat</small></div><div id="jz"></div><div id="jb"><div id="jk"></div></div><div id="pad"><div><b id="bg">▲</b><b id="bb">▼</b><b id="bj">⬆</b><b id="bl">◀</b><b id="br">▶</b><b id="bsp">🏃</b></div><div><b id="bs">🔫</b><b id="bf">💣</b><b id="be">🚪</b><b id="bq">🔄</b><b id="bn">🚀</b><b id="bd">🌀</b><b id="bk">🎯</b></div></div>
 <div id="title"><button id="pnBtn" onclick="globalThis.__pnOpen&&globalThis.__pnOpen()" style="position:fixed;right:10px;bottom:28px;z-index:7;padding:5px 12px;border:0;border-radius:14px;background:#2a5bd7;color:#fff;font:bold 12px sans-serif;cursor:pointer">📝 Patchnotes</button>
-<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V307</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
+<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V308</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
@@ -5029,7 +5029,7 @@ const __coreM=new T.MeshBasicMaterial({color:0xffffff,fog:false});
   tipp:{c:0xffd23a,t:['Psst … ich weiß, wo jemand eine Tasche voll Bargeld versteckt hat. Für $50 sag ich es dir.','Ich hab was gesehen … eine Tasche mit Geld. Interesse? $50.']},
   wache:{c:0x3a9bff,t:['Brauchst du Schutz? Ich bin bewaffnet und kämpfe gegen die Polizei für dich – gratis!','Leibwächter gesucht? Ich komme mit und halte dir die Cops vom Leib. Kostenlos.']},
   cop:{c:0xa24bff,t:['Mein Cousin ist bei der Polizei. Für $400 kann er die Fahndung senken.','Ärger mit dem Gesetz? Ich kenne jemanden. $400.']}};
- const keys=['wache','wache','wache','bote','snack','tipp','cop'];
+ const keys=['wache','wache','wache','wache','wache','bote','snack','tipp','cop'];
  const mkMat={};const mat=c=>mkMat[c]||(mkMat[c]=new T.MeshBasicMaterial({color:c,fog:false}));
  let panel=null,hud=null,JB=null,ST=null,tk=0,cur=null,shown=0;
  const el=(t,css,txt)=>{const e=document.createElement(t);if(css)e.style.cssText=css;if(txt!==undefined)e.textContent=txt;return e};
@@ -5061,7 +5061,7 @@ const __coreM=new T.MeshBasicMaterial({color:0xffffff,fog:false});
    let best=null,bd=1e9;
    for(let i=0;i<peds.length;i++){const p=peds[i];if(!p||!p.position)continue;const u=p.userData;if(!u||u.dead||u.lie||u.fly||u.farmer||u.hp<=0)continue;
     const dx=p.position.x-px,dz=p.position.z-pz,d=dx*dx+dz*dz;if(d>3600)continue;
-    if(u.role===undefined){u.role=Math.random()<.14?keys[(Math.random()*keys.length)|0]:null;if(u.role){const mk=new T.Mesh(box,mat(RL[u.role].c));mk.scale.set(.32,.32,.32);mk.position.set(0,2.5,0);mk.rotation.set(.6,.8,.5);p.add(mk);u.rmk=mk}}
+    if(u.role===undefined){u.role=Math.random()<.3?keys[(Math.random()*keys.length)|0]:null;if(u.role){const mk=new T.Mesh(box,mat(RL[u.role].c));mk.scale.set(.32,.32,.32);mk.position.set(0,2.5,0);mk.rotation.set(.6,.8,.5);p.add(mk);u.rmk=mk}}
     if(u.role&&d<bd&&(u.rolCd=(u.rolCd||0)-.25)<=0){bd=d;best=p}}
    if(best&&!panel&&!paused&&onFoot&&bd<6.8&&!(document.getElementById('shop')&&document.getElementById('shop').style.display==='flex'))open(best)
   }catch(e){}return r}}
@@ -5134,8 +5134,9 @@ try{const gx=-26,gz=-22,sh=[['sports',-9],['sedan',0],['pickup',9]];
  try{if(skin)setSkin(mkKind(curId,curCol))}catch(e){}
 }catch(e){}
 // ===== Patchnotes (Katalog-Stil). Inhalt zwischen den PN-Markierungen wird bei jedem Update ersetzt =====
-{/*PN*/const PN={v:'V307',items:[
- {t:'chg',n:'Schüsse zielen nicht mehr in den Boden',d:'Zeigt das Fadenkreuz auf den Boden, fliegen die Schüsse jetzt in Brusthöhe geradeaus statt in den Boden. Das gilt auch beim Laufen.'}
+{/*PN*/const PN={v:'V308',items:[
+ {t:'add',n:'Drei Wachen am Start',d:'Direkt vor deiner Festung stehen jetzt drei Wachen (blauer Würfel über dem Kopf). Geh zu Fuß hin und nimm sie gratis als Leibwächter mit.'},
+ {t:'chg',n:'Wachen sind viel häufiger',d:'In der ganzen Welt ist jetzt rund jeder dritte Passant mit Rolle eine Wache, statt vorher nur selten.'}
 ]};/*/PN*/
  const TY={add:['➕','Hinzugefügt',['#0a7a2a','#06301a','#7dff9a']],chg:['🔧','Geändert',['#a8780a','#3a2a06','#ffd23a']],rem:['➖','Entfernt',['#a82a2a','#3a0a0a','#ff7a7a']]};
  const open=()=>{try{if(document.getElementById('pnOv'))return;
@@ -5158,6 +5159,11 @@ try{const gx=-26,gz=-22,sh=[['sports',-9],['sedan',0],['pickup',9]];
      const b=document.createElement('div');b.style.cssText='font-size:13px;color:#cde;line-height:1.4;margin-top:3px';b.textContent=it.d||'';m.appendChild(b);row.appendChild(m);lst.appendChild(row)}}};
   rend();dv.appendChild(bx);dv.onclick=e=>{if(e.target===dv)dv.remove()};document.body.appendChild(dv)}catch(e){}};
  globalThis.__pnOpen=open}
+// ===== V308: Start-Wachen direkt am Spawn =====
+try{const mk=new T.MeshBasicMaterial({color:0x3a9bff,fog:false});
+ for(const [x,z] of[[-8,38],[8,38],[0,44]]){const p=mkPed(0x1f6f5c,0x1d1f24,true,false);setupPed(p);const u=p.userData;u.v=0;u.role='wache';u.rolCd=0;
+  const m=new T.Mesh(box,mk);m.scale.set(.4,.4,.4);m.position.set(0,2.6,0);m.rotation.set(.6,.8,.5);p.add(m);u.rmk=m;
+  p.position.set(x,H(x,z),z);p.rotation.y=Math.PI;scene.add(p);peds.push(p)}}catch(e){}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
