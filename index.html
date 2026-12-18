@@ -152,7 +152,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <div id="xh" style="display:none;position:fixed;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;z-index:2;mix-blend-mode:difference"><i style="position:absolute;left:10px;top:0;width:2px;height:22px;background:#fff"></i><i style="position:absolute;top:10px;left:0;height:2px;width:22px;background:#fff"></i></div>
 <div class="ov" id="bm"><div><h2>🗺 Karte</h2><canvas id="bmc" width="560" height="560" style="width:100%;max-width:560px;border:2px solid #fff;cursor:crosshair"></canvas><p style="font-size:13px">Klick auf die Karte = Navi-Ziel (blaue Linie auf der Minimap). 🚓 Polizei · 🚗 Garage · 🔫 Waffen · 🏦 Bank · 🛒 Laden · ⛽ Tankstelle · 🏰 Mafia-Basis · BASIS = Militär</p><button id="bmP">＋ Zoom</button> <button id="bmM">－ Zoom</button> <button id="bmClose">Schließen</button></div></div>
 <div id="rot"><i>📱</i>Bitte das Handy quer halten<br><small style="font-size:14px;opacity:.8">Blockcity VI läuft nur im Querformat</small></div><div id="jz"></div><div id="jb"><div id="jk"></div></div><div id="pad"><div><b id="bg">▲</b><b id="bb">▼</b><b id="bj">⬆</b><b id="bl">◀</b><b id="br">▶</b><b id="bsp">🏃</b></div><div><b id="bs">🔫</b><b id="bf">💣</b><b id="be">🚪</b><b id="bq">🔄</b><b id="bn">🚀</b><b id="bd">🌀</b><b id="bk">🎯</b></div></div>
-<div id="title"><div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V296</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
+<div id="title"><div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V297</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
@@ -4917,6 +4917,7 @@ try{const st=document.createElement('style');st.textContent='@keyframes bcIn{fro
   a('d',0,yb+bh*.55,L/2+.02,W*.5,bh*.22,.06);a('c',0,yb+bh*.43,L/2+.03,W*.52,.04,.05);
   if(o.bed){const z1=cz-cl/2-.05,z0=-L/2,lb=z1-z0,zb=(z0+z1)/2;const bt=yb+bh*.8;a('p',0,yb+bh*.72,zb,W,bh*.16,lb);a('d',0,bt+.02,zb,W*.9,.06,lb);a('p',W/2-.06,bt+.27,zb,.12,.54,lb);a('p',-W/2+.06,bt+.27,zb,.12,.54,lb);a('p',0,bt+.27,z0+.06,W,.54,.12);a('p',0,bt+.27,z1-.04,W*.9,.54,.1)}
   return P};
+ globalThis.__carP=pieces;
  const geoFor=o=>{const key=[o.w,o.l,o.by,o.bh,o.ch,o.cl,o.cz,o.wz,o.wr,o.bed?1:0].join();if(GC[key])return GC[key];const B={};
   for(const [r,x,y,z,sx,sy,sz,rx] of pieces(o)){const b=B[r]||(B[r]={p:[],n:[],i:[]}),cs=Math.cos(rx),sn=Math.sin(rx);
    for(const f of FACES){const n0=b.p.length/3;for(let k=0;k<4;k++){const v=f[k],lx=v[0]*.5*sx,ly=v[1]*.5*sy,lz=v[2]*.5*sz;b.p.push(x+lx,y+ly*cs-lz*sn,z+ly*sn+lz*cs);const ny=f[5]*cs-f[6]*sn,nz=f[5]*sn+f[6]*cs;b.n.push(f[4],ny,nz)}b.i.push(n0,n0+1,n0+2,n0,n0+2,n0+3)}}
@@ -4949,7 +4950,7 @@ try{pbM.fog=false;ebM.fog=false;pbM.needsUpdate=true;ebM.needsUpdate=true}catch(
   const out={};for(const r in B){const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(B[r].p,3));geo.setAttribute('normal',new T.Float32BufferAttribute(B[r].n,3));geo.setIndex(B[r].i);out[r]=geo}
   return GC2[key]=out};
  const dkM=M(0x1c1f26),dk2=M(0x2a2e36),chM=M(0xc9ced6),wM=M(0xf4f4f4),glM=new T.MeshLambertMaterial({color:0x23364d,side:T.DoubleSide});
- const fill=(g,key,P,mats)=>{try{const G=geoM(key,P);for(const r in G){const m=new T.Mesh(G[r],mats[r]||dkM);m.castShadow=true;g.add(m)}}catch(e){return false}return true};
+ const fill=(g,key,P,mats)=>{try{(globalThis.__PP=globalThis.__PP||{})[key]=P;const G=geoM(key,P);for(const r in G){const m=new T.Mesh(G[r],mats[r]||dkM);m.castShadow=true;g.add(m)}}catch(e){return false}return true};
  // ---- Motorrad (alle Klassen) ----
  const bikeP=v=>{const P=[],a=(...q)=>P.push(q);
   a('d',0,.75,.1,.34,.5,.7);a('d',-.12,.55,-.45,.06,.1,.95);a('d',.12,.55,-.45,.06,.1,.95);
@@ -4981,9 +4982,9 @@ try{pbM.fog=false;ebM.fog=false;pbM.needsUpdate=true;ebM.needsUpdate=true}catch(
   a('m',0,1.4,-1.2,1.5,1.25,7.2);a('m',0,1.4,3.0,1.2,1.0,2.2);a('m',0,1.36,4.6,.8,.75,1.6);a('m',0,1.34,5.6,.4,.4,.8);a('d',0,1.34,6.1,.12,.12,.5);
   a('g',0,2.15,1.9,.85,.6,2.6);a('m2',0,1.95,1.9,.95,.18,2.8);a('d',0,2.5,-.5,.3,.2,1.5);
   for(const s of[-1,1]){a('d',s*.95,1.1,1.1,.5,.8,2.0);
-   a('m',s*1.8,1.25,-.1,3.0,.16,3.6,0,-s*.35);a('m',s*4.0,1.25,-1.0,2.6,.14,2.0,0,-s*.6);
+   a('m',s*1.8,1.25,-.1,3.0,.16,3.6,0,s*.35);a('m',s*4.0,1.25,-1.0,2.6,.14,2.0,0,s*.6);
    a('d',s*3.0,.95,-.4,.2,.2,1.8);a('m2',s*3.0,.95,.5,.16,.16,.5);
-   a('m2',s*.9,2.7,-4.3,.14,1.9,1.7,0,0,-s*.22);a('m',s*1.9,1.4,-4.6,2.4,.12,1.2,0,-s*.4);
+   a('m2',s*.9,2.7,-4.3,.14,1.9,1.7,0,0,-s*.22);a('m',s*1.9,1.4,-4.6,2.4,.12,1.2,0,s*.4);
    a('d',s*.9,.35,1.5,.3,.6,.6)}
   a('d',0,1.4,-5.0,1.0,.9,.8);a('d',0,1.4,-5.5,.8,.7,.4);a('d',0,.35,3.6,.3,.6,.6);
   if(!fill(g,'jet',P,{m,m2,d:dk2,g:glM})){const add=adder(g);add(box,m,0,1.4,0,1.5,1.3,10)}
@@ -4999,7 +5000,7 @@ try{pbM.fog=false;ebM.fog=false;pbM.needsUpdate=true;ebM.needsUpdate=true}catch(
   const rot=new T.Group();rot.position.y=1.5;const a1=new T.Mesh(box,dkM);a1.scale.set(10,.08,.4);const b1=a1.clone();b1.rotation.y=PI/2;rot.add(a1,b1);g.add(rot);g.userData={rot};return g};
  // ---- Boote (Schnellboot/Yacht/Küstenwache) ----
  buildBoat=function(w,l,c,bar){const g=new T.Group(),hm=M(c),P=[],a=(...q)=>P.push(q),W=w*2,h=.9;
-  a('h',0,.35,-l*.08,W,h,l*.7);a('h',0,.35,l*.3,W*.78,h,l*.16);a('h',0,.35,l*.4,W*.5,h,l*.1);a('h',0,.35,l*.47,W*.22,h,l*.07);a('h',0,.9,l*.36,W*.7,.12,l*.26,-.2);
+  a('h',0,.35,-l*.08,W,h,l*.7);a('h',0,.35,l*.3,W*.78,h,l*.16);a('h',0,.35,l*.4,W*.5,h,l*.1);a('h',0,.35,l*.47,W*.22,h,l*.07);
   a('d',0,.84,-l*.08,W*1.02,.1,l*.7);a('w',0,.92,-l*.1,W*.9,.1,l*.55);
   a('w',0,1.4,-l*.15,w*1.5,.8,l*.3);a('g',0,1.45,l*.0,w*1.4,.5,.08,-.4);a('g',-w*.77,1.45,-l*.15,.05,.45,l*.22);a('g',w*.77,1.45,-l*.15,.05,.45,l*.22);a('w',0,1.85,-l*.15,w*1.6,.1,l*.32);
   a('d',0,.6,-l*.47,.5,.9,.5);a('d',0,.2,-l*.5,.3,.4,.3);
@@ -5013,8 +5014,8 @@ try{pbM.fog=false;ebM.fog=false;pbM.needsUpdate=true;ebM.needsUpdate=true}catch(
   a('w',0,3,-2,4.2,4.2,26);a('w',0,3,13.5,3.6,3.7,5);a('w',0,3,17.5,2.6,2.8,3.5);a('w',0,3.1,19.8,1.2,1.6,1.8);a('w',0,3.1,-17,3.2,3.0,4.5);a('w',0,3.4,-19.5,1.6,2.2,2);
   a('b',0,3.9,-2,4.3,.5,26);a('g',0,3.9,16.4,3.2,1.0,2.4,.15);
   for(let i=0;i<14;i++)for(const s of[-1,1])a('g',s*2.12,3.9,-12+i*1.9,.06,.7,.9);
-  for(const s of[-1,1]){a('w',s*8.5,2.2,-1,10.5,.5,6,0,-s*.3);a('w',s*17.5,2.5,-3.5,8,.4,3.8,0,-s*.5);a('b',s*24,3.2,-5.4,.4,1.4,1.4);
-   a('d',s*7,1.2,1.8,2.2,2.2,4.2);a('c',s*7,1.2,4.0,1.6,1.6,.2);a('w',s*3.8,4.6,-17.5,6,.4,3,0,-s*.3)}
+  for(const s of[-1,1]){a('w',s*8.2,2.2,-1,9.6,.5,6.5,0,s*.3);a('w',s*16.2,2.4,-3.6,7.2,.4,4,0,s*.5);a('b',s*20.2,3.1,-5.2,.4,1.4,1.4);
+   a('d',s*7,1.2,.8,2.2,2.2,4.2);a('c',s*7,1.2,3.0,1.6,1.6,.2);a('w',s*3.8,4.6,-17.5,6,.4,3,0,s*.3)}
   a('w',0,7.6,-16.5,.6,6.5,5,-.2);a('b',0,9.4,-17.4,.7,2,2.4);
   for(const x of[-1.5,1.5])a('d',x,.5,6,.7,1,1.6);a('d',0,.5,14,.7,1,1.6);a('d',-2.7,.5,-4,.7,1,1.6);a('d',2.7,.5,-4,.7,1,1.6);
   if(!fill(g,'airliner',P,{w:wM,b:bl,g:glM,d:dk2,c:chM})){const add=adder(g);add(box,wM,0,3,0,4.2,4.2,32)}
@@ -5060,6 +5061,28 @@ try{pbM.fog=false;ebM.fog=false;pbM.needsUpdate=true;ebM.needsUpdate=true}catch(
     if(u.role&&d<bd&&(u.rolCd=(u.rolCd||0)-.25)<=0){bd=d;best=p}}
    if(best&&!panel&&!paused&&onFoot&&bd<6.8&&!(document.getElementById('shop')&&document.getElementById('shop').style.display==='flex'))open(best)
   }catch(e){}return r}}
+// ===== V297: Autoladen-Bilder aus den echten Modellen (Seitenansicht / Draufsicht bei Flugzeugen) =====
+{const COL={d:'#2a2e36',c:'#c9ced6',g:'#35516e',w:'#f4f4f4',b:'#2a5bd7',o:'#4b5d2a',o2:'#3d4c22',k:'#1c1c1c',m:'#6b7a68',m2:'#56624f'};
+ const hull=pts=>{pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[];for(const p of pts){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}const up=[];for(let i=pts.length-1;i>=0;i--){const p=pts[i];while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}lo.pop();up.pop();return lo.concat(up)};
+ const corners=q=>{const sx=q[4],sy=q[5],sz=q[6],rx=q[7]||0,ry=q[8]||0,rz=q[9]||0,cx=Math.cos(rx),sx_=Math.sin(rx),cy=Math.cos(ry),sy_=Math.sin(ry),cz=Math.cos(rz),sz_=Math.sin(rz),o=[];
+  for(const a of[-1,1])for(const b of[-1,1])for(const c of[-1,1]){let X=a*.5*sx*cz-b*.5*sy*sz_,Y=a*.5*sx*sz_+b*.5*sy*cz,Z=c*.5*sz;const Y2=Y*cx-Z*sx_,Z2=Y*sx_+Z*cx;o.push([q[1]+X*cy+Z2*sy_,q[2]+Y2,q[3]-X*sy_+Z2*cy])}return o};
+ const draw=(P,col,top,wheels)=>{const cv=document.createElement('canvas');cv.width=120;cv.height=64;const x=cv.getContext('2d');if(!x)return '';
+  const pts=P.map(q=>({r:q[0],c:corners(q)})),U=[],V=[];
+  const prj=top?(p=>[p[0],-p[2]]):(p=>[p[2],-p[1]]);
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const o of pts)for(const p of o.c){const a=prj(p);x0=Math.min(x0,a[0]);x1=Math.max(x1,a[0]);y0=Math.min(y0,a[1]);y1=Math.max(y1,a[1])}
+  if(wheels&&!top){for(const w of wheels){x0=Math.min(x0,w[0]-w[1]);x1=Math.max(x1,w[0]+w[1]);y1=Math.max(y1,0)}}
+  const s=Math.min(108/Math.max(.1,x1-x0),54/Math.max(.1,y1-y0)),ox=(120-(x1-x0)*s)/2-x0*s,oy=(64-(y1-y0)*s)/2-y0*s;
+  const ord=pts.map((o,i)=>[top?o.c.reduce((a,p)=>a+p[1],0):o.c.reduce((a,p)=>a+p[0],0),i]).sort((a,b)=>a[0]-b[0]);
+  const drawWheels=()=>{if(!wheels||top)return;for(const w of wheels){const cx=ox+w[0]*s,cy=oy+(-w[1])*s,r=w[1]*s;x.fillStyle='#161616';x.beginPath();x.arc(cx,cy,r,0,6.3);x.fill();x.fillStyle='#b8bcc2';x.beginPath();x.arc(cx,cy,r*.5,0,6.3);x.fill()}};
+  drawWheels();
+  for(const [,i] of ord){const o=pts[i],h=hull(o.c.map(p=>prj(p).slice()));x.fillStyle=(o.r==='p'||o.r==='h'||o.r==='b'&&!COL.b_)?(o.r==='b'&&top!==undefined&&COL._b?COL._b:col):COL[o.r]||col;if(o.r==='b')x.fillStyle=COL.b;if(o.r==='p'||o.r==='h')x.fillStyle=col;x.beginPath();h.forEach((p,k)=>k?x.lineTo(ox+p[0]*s,oy+p[1]*s):x.moveTo(ox+p[0]*s,oy+p[1]*s));x.closePath();x.fill()}
+  return cv.toDataURL()};
+ const _vi=vIcon;vIcon=function(id,col){try{const k=KD[id];if(!k||k.pl||k.cart||k.bb||id==='escooter'||id==='heli')return _vi.apply(this,arguments);
+   const c=(typeof hexc==='function')?hexc(col!==undefined?col:(k.c||PAL[0])):'#d01c2a';
+   if(k.o&&k.t==='g'&&globalThis.__carP){const o=k.o;return draw(globalThis.__carP(o),c,false,[[-o.wz,o.wr],[o.wz,o.wr]])}
+   const key={tank:'tank',jet:'jet',airliner:'airliner',boat:'boat1.2_6',yacht:'boat1.8_10',cg:'boat1.4_7'}[id]||(k.bike?'bike'+id:null);
+   if(key){mkKind(id,col!==undefined?col:(k.c||PAL[0]));const P=globalThis.__PP&&globalThis.__PP[key];if(P){const top=id==='jet'||id==='airliner';return draw(P,c,top,k.bike?[[-.85,.45],[.95,.45]]:null)}}
+  }catch(e){}return _vi.apply(this,arguments)}}
 // ===== V196: Story-Ziel automatisch im Navi =====
 {let _gk='',_ga=null,_gt=0;const _wu=weatherUpdate;weatherUpdate=function(dt){_wu.apply(this,arguments);
  try{_gt-=DTR||dt||0;if(_gt>0||!running)return;_gt=.5;
