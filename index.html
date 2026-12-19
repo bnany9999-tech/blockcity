@@ -154,7 +154,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <div class="ov" id="bm"><div><h2>🗺 Karte</h2><canvas id="bmc" width="560" height="560" style="width:100%;max-width:560px;border:2px solid #fff;cursor:crosshair"></canvas><p style="font-size:13px">Klick auf die Karte = Navi-Ziel (blaue Linie auf der Minimap). 🚓 Polizei · 🚗 Garage · 🔫 Waffen · 🏦 Bank · 🛒 Laden · ⛽ Tankstelle · 🏰 Mafia-Basis · BASIS = Militär</p><button id="bmP">＋ Zoom</button> <button id="bmM">－ Zoom</button> <button id="bmClose">Schließen</button></div></div>
 <div id="rot"><i>📱</i>Bitte das Handy quer halten<br><small style="font-size:14px;opacity:.8">Blockcity VI läuft nur im Querformat</small></div><div id="jz"></div><div id="jb"><div id="jk"></div></div><div id="pad"><div><b id="bg">▲</b><b id="bb">▼</b><b id="bj">⬆</b><b id="bl">◀</b><b id="br">▶</b><b id="bsp">🏃</b></div><div><b id="bs">🔫</b><b id="bf">💣</b><b id="be">🚪</b><b id="bq">🔄</b><b id="bn">🚀</b><b id="bd">🌀</b><b id="bk">🎯</b></div></div>
 <div id="title"><button id="pnBtn" onclick="globalThis.__pnOpen&&globalThis.__pnOpen()" style="position:fixed;right:10px;bottom:28px;z-index:7;padding:5px 12px;border:0;border-radius:14px;background:#2a5bd7;color:#fff;font:bold 12px sans-serif;cursor:pointer">📝 Patchnotes</button>
-<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V378</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
+<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V379</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
@@ -5165,8 +5165,8 @@ try{const gx=-26,gz=-22,sh=[['sports',-9],['sedan',0],['pickup',9]];
  try{if(skin)setSkin(mkKind(curId,curCol))}catch(e){}
 }catch(e){}
 // ===== Patchnotes (Katalog-Stil). Inhalt zwischen den PN-Markierungen wird bei jedem Update ersetzt =====
-{/*PN*/const PN={v:'V378',items:[
-  {t:'rem',n:'Bänke aus der Mafia-Festung entfernt',d:'Die zwei Bänke im Hof sind weg, samt ihrer Kollision. Platz, Teppich, Laternen und Palmen bleiben.'}
+{/*PN*/const PN={v:'V379',items:[
+  {t:'chg',n:'Häfen: neue Optik',d:'Leuchtturm am Stegende, Portalkran über dem Steg, Containerlager, Fischmarkt mit Markise, Kisten und Fässer, Stegplanken mit Gelbleisten und Laternen, Bojen im Becken. Die Küstenwache hat Fenster, Tür, Antenne mit Radar, Blaulicht und Fahne, das Bootshaus Dachaufbau, Schild und Lampen.',img:'data:image/png;base64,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'}
  ]};/*/PN*/
  const TY={add:['➕','Hinzugefügt',['#0a7a2a','#06301a','#7dff9a']],chg:['🔧','Geändert',['#a8780a','#3a2a06','#ffd23a']],rem:['➖','Entfernt',['#a82a2a','#3a0a0a','#ff7a7a']]};
  const open=()=>{try{if(document.getElementById('pnOv'))return;
@@ -5651,6 +5651,55 @@ try{
  PG=scene;curCols=null;
  try{batchStatic({g:FG,cols:fixed,bat:0,geo:[]})}catch(e){globalThis.FGERR=e.stack}
 }catch(e){globalThis.FGERR=e.stack;try{PG=scene;curCols=null}catch(e2){}}
+}
+// ===== V379: Hafen neue Optik =====
+{
+const MC2={},Mq2=c=>MC2[c]||(MC2[c]=M(c));
+function harborPlus(ck,sx,sz,dx,dz){
+ const W=(f,sd)=>({x:sx+dx*f-dz*sd,z:sz+dz*f+dx*sd});
+ const B=(c,f,sd,y,sf,ss,sy,sh)=>{const p=W(f,sd);return bx(Mq2(c),p.x,y,p.z,dx?sf:ss,sy,dx?ss:sf,!!sh)};
+ const N=(c,e,f,sd,y,sf,ss,sy)=>{const p=W(f,sd);return bx(Mf(c,e),p.x,y,p.z,dx?sf:ss,sy,dx?ss:sf,false)};
+ const C=(f,sd,sf,ss,top)=>{const p=W(f,sd);return addCol(p.x,p.z,dx?sf:ss,dx?ss:sf,top,null,1e9)};
+ const dY=Math.max(.5,H(sx,sz)+.1),h0=H(sx-dx*6,sz-dz*6),SO=roadDist(sx,sz)<30?-21:-11;
+ const wh=0xf2f2f2,bl=0x1b4a9a,yel=0xe8c030,dk=0x2a2e32,red=0xc82a2a,glass=0x9fd0ff,cr=0xe8a020;
+ // Steg: Planken, Gelbleisten, Laternen
+ for(let f=1;f<=39;f+=3)B(0x6a4a2a,f,0,dY+.03,.3,9.6,.05);
+ for(const sd of[-4.6,4.6])B(yel,19,sd,dY+.04,42,.4,.05);
+ for(let f=4;f<=40;f+=12)for(const sd of[-4.7,4.7]){B(0x3a3a3a,f,sd,dY+2.2,.2,.2,4.4);N(0xffffcc,0xffee88,f,sd,dY+4.6,.7,.7,.5)}
+ // Leuchtturm am Stegende
+ {let y0=dY;[[3.2,4,wh],[2.8,4,red],[2.4,4,wh],[2,2,red]].forEach(([w,h,c])=>{B(c,37.5,2.5,y0+h/2,w,w,h,true);y0+=h});
+  B(dk,37.5,2.5,y0+.2,3.6,3.6,.4);N(0xffffaa,0xffee88,37.5,2.5,y0+1.3,1.6,1.6,1.8);B(red,37.5,2.5,y0+2.5,2.6,2.6,.5);B(dk,37.5,2.5,y0+3.2,.3,.3,1);C(37.5,2.5,3.2,3.2,dY+14)}
+ // Portalkran ueber dem Steg
+ for(const f of[3,8])for(const sd of[-5.8,5.8]){B(cr,f,sd,dY+5,.9,.9,10);C(f,sd,.9,.9,dY+10)}
+ for(const sd of[-5.8,5.8])B(cr,5.5,sd,dY+10.2,6.4,.8,.8);
+ for(const f of[3,8])B(cr,f,0,dY+10.2,.8,12.6,.8);
+ B(cr,14,-5.8,dY+11.2,22,.8,.8);B(dk,5.5,5.8,dY+11.4,3,2.2,2.2);B(glass,7.05,5.8,dY+11.6,.1,1.8,1.2);
+ B(0x333333,24,-5.8,dY+8.6,.12,.12,5.6);B(0x333333,24,-5.8,dY+5.8,.7,.7,.8);
+ // Containerlager an Land
+ [[-13,9.5,0x3a5a7a,0],[-13,13,0x7a3a2a,0],[-20,9.5,0x5a6a3a,0],[-20,13,0xc88a18,0],[-13,9.5,0x8a3a3a,2.7],[-20,13,0x3a5a7a,2.7]].forEach(([f,sd,c,up])=>{B(c,f,sd,h0+1.4+up,6,2.6,2.6,true);C(f,sd,6,2.6,h0+(up?5.5:2.8))});
+ // Fischmarkt
+ {for(const f of[-7.3,-2.7])for(const sd of[6.2,9.8])B(0x6a4a2a,f,sd,h0+1.5,.2,.2,3);
+  B(red,-5,8,h0+3.1,5,4,.25);for(const k of[-2,0,2])B(wh,-5+k*.9,8,h0+3.15,.5,4.05,.27);
+  B(0x7a4a2a,-5,8,h0+.55,3.6,1.4,1.1);B(0x9fb4c4,-5.6,8,h0+1.2,1,.8,.3);B(0xe08a5a,-4.2,8.3,h0+1.2,1,.8,.3);B(0xe0e8ef,-5,7.4,h0+1.2,.8,.8,.3);C(-5,8,3.6,1.4,h0+1.1);
+  const p=W(-2.4,8);bx(signM('FISCHMARKT','#1b4a9a',dx?'x':'z'),p.x,h0+3.9,p.z,dx?.3:4.5,1,dx?4.5:.3)}
+ // Kisten, Faesser, Netze am Stegansatz
+ B(0x9a6a3a,1.5,6.2,dY+.7,1.4,1.4,1.4);B(0x9a6a3a,3.1,6.2,dY+.7,1.4,1.4,1.4);B(0xa87a44,2.3,6.2,dY+2.1,1.2,1.2,1.2);C(2.3,6.2,3,1.4,dY+2.7);
+ B(0x6a3a22,6,-6.2,dY+.65,1,1,1.3);B(0x6a3a22,7.2,-6.2,dY+.65,1,1,1.3);C(6.6,-6.2,2.2,1,dY+1.3);
+ // Kuestenwache: Sockel, Dachaufbau, Antenne, Fenster, Tuer, Fahne
+ {const f0=-4;B(bl,f0,SO,h0+.4,12.3,9.3,.8);B(0xdde3ea,f0,SO,h0+7.85,10,7,.7,true);B(bl,f0,SO,h0+8.4,6,4,.5);
+  B(0x777777,f0-3.5,SO-1.5,h0+10.9,.25,.25,5);B(0xcccccc,f0-3.5,SO-1.5,h0+13.6,2.4,.3,2.4);
+  N(0x3080ff,0x2060ff,f0+3,SO,h0+9,.8,.8,.6);N(0xff3030,0xff2020,f0-3,SO,h0+9,.8,.8,.6);
+  for(const f of[-8.2,-6.4,-1.6,.2])B(glass,f,SO+4.55,h0+2.3,1.6,.2,1.4);
+  B(dk,f0,SO+4.55,h0+1.7,1.8,.2,3.4);B(0x9a9a9a,f0,SO+5.2,h0+.2,3,1.2,.4);
+  B(0xbbbbbb,1.8,SO-4.9,h0+3.5,.2,.2,7);B(bl,3,SO-4.9,h0+6.3,2.2,.1,1.3)}
+ // Bootshaus: Dachaufbau, Schild, Lampen
+ B(0xdde3ea,15,13,6.9,13,11,.7,true);B(bl,15,13,7.5,9,7,.6);B(0xdde3ea,15,13,8.1,5,3,.6);
+ {const p=W(22.2,13);bx(signM('BOOTSHAUS','#1b4a9a',dx?'x':'z'),p.x,5.2,p.z,dx?.3:11,1.4,dx?11:.3)}
+ for(const sd of[7.2,18.8])N(0xffffcc,0xffee88,22,sd,4.6,.6,.6,.6);
+ // Bojen im Hafenbecken
+ for(const [f,sd,c] of[[46,5,red],[46,-5,0x2a9a3a],[54,0,red]]){B(c,f,sd,WL+.3,1,1,1.4);N(0xffffaa,0xffee88,f,sd,WL+1.2,.5,.5,.5)}
+}
+{const _bh=buildHarbor;buildHarbor=function(ck,sx,sz,dx,dz){const r=_bh.apply(this,arguments);try{harborPlus(ck,sx,sz,dx,dz)}catch(e){globalThis.HPERR=e.stack}return r}}
 }
 // ===== V340: Bodenhöhe exakt wie das sichtbare Gelände-Gitter =====
 const __mHc=new Map();let __cq,__ce;try{__cq=new T.Quaternion();__ce=new T.Euler()}catch(e){}
