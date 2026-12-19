@@ -154,7 +154,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <div class="ov" id="bm"><div><h2>🗺 Karte</h2><canvas id="bmc" width="560" height="560" style="width:100%;max-width:560px;border:2px solid #fff;cursor:crosshair"></canvas><p style="font-size:13px">Klick auf die Karte = Navi-Ziel (blaue Linie auf der Minimap). 🚓 Polizei · 🚗 Garage · 🔫 Waffen · 🏦 Bank · 🛒 Laden · ⛽ Tankstelle · 🏰 Mafia-Basis · BASIS = Militär</p><button id="bmP">＋ Zoom</button> <button id="bmM">－ Zoom</button> <button id="bmClose">Schließen</button></div></div>
 <div id="rot"><i>📱</i>Bitte das Handy quer halten<br><small style="font-size:14px;opacity:.8">Blockcity VI läuft nur im Querformat</small></div><div id="jz"></div><div id="jb"><div id="jk"></div></div><div id="pad"><div><b id="bg">▲</b><b id="bb">▼</b><b id="bj">⬆</b><b id="bl">◀</b><b id="br">▶</b><b id="bsp">🏃</b></div><div><b id="bs">🔫</b><b id="bf">💣</b><b id="be">🚪</b><b id="bq">🔄</b><b id="bn">🚀</b><b id="bd">🌀</b><b id="bk">🎯</b></div></div>
 <div id="title"><button id="pnBtn" onclick="globalThis.__pnOpen&&globalThis.__pnOpen()" style="position:fixed;right:10px;bottom:28px;z-index:7;padding:5px 12px;border:0;border-radius:14px;background:#2a5bd7;color:#fff;font:bold 12px sans-serif;cursor:pointer">📝 Patchnotes</button>
-<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V381</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
+<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V382</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
@@ -1218,7 +1218,7 @@ function buildHarbor(ck,sx,sz,dx,dz){const W=(f,sd)=>({x:sx+dx*f-dz*sd,z:sz+dz*f
  for(let f=-2;f<=40;f+=6)for(const sd of[-4.7,4.7])B(M(0x3a2a1a),f,sd,dY+.5,.3,1,.3);
  for(const sd of[-4.7,4.7])B(M(0x3a2a1a),19,sd,dY+1,42,.15,.15);
  // Kuestenwache-Gebaeude neben dem Steg
- {const SO=roadDist(sx,sz)<30?-21:-11,m=B(wh,-4,SO,h0+3.5,12,9,7,true);C(-4,SO,12,9,h0+7,m);B(bl,-4,SO,h0+7.1,12.4,9.4,.5);const p=W(-4,SO+4.6);bx(signM('KUESTENWACHE','#1b4a9a',dx?'x':'z'),p.x,h0+5,p.z,dx?.3:10,2.2,dx?10:.3)}
+ {const SO=roadDist(sx,sz)<30?-21:-11,m=B(wh,-4,SO,h0+3.5,12,9,7,true);C(-4,SO,12,9,h0+7,m);B(bl,-4,SO,h0+7.1,12.4,9.4,.5);const p=W(-4,SO+4.6);{const sg=bx(signM('KUESTENWACHE','#1b4a9a',dz?'x':'z'),p.x,h0+5,p.z,dz?.3:10,2.2,dz?10:.3);if(dx<0)sg.rotation.y=PI}}
  // Bootshaus auf der anderen Seite, Boot schwimmt im Wasser
  {const m1=B(wh,15,7,3,14,.8,6,true);C(15,7,14,.8,6,m1);const m2=B(wh,15,19,3,14,.8,6,true);C(15,19,14,.8,6,m2);const m3=B(wh,8,13,3,.8,12,6,true);C(8,13,.8,12,6,m3);B(M(0x555a60),15,13,6.2,15,13,.5)}
  {const cgb=mkKind('cg');const p=W(15,13);cgb.position.set(p.x,WL,p.z);cgb.rotation.y=Math.atan2(dx,dz);PG.add(cgb)}
@@ -5165,8 +5165,8 @@ try{const gx=-26,gz=-22,sh=[['sports',-9],['sedan',0],['pickup',9]];
  try{if(skin)setSkin(mkKind(curId,curCol))}catch(e){}
 }catch(e){}
 // ===== Patchnotes (Katalog-Stil). Inhalt zwischen den PN-Markierungen wird bei jedem Update ersetzt =====
-{/*PN*/const PN={v:'V381',items:[
-  {t:'chg',n:'Bootshaus schwebt nicht mehr',d:'Das Bootshaus im Hafen steht jetzt auf Holzpfählen im Wasser, mit Balken unter den Wänden und Stegen an den Seiten.'}
+{/*PN*/const PN={v:'V382',items:[
+  {t:'chg',n:'Hafen: Schild und schwebende Teile behoben',d:'Das Küstenwache-Schild sitzt jetzt flach an der Wand zum Steg und nicht mehr quer im Gebäude. Kranbeine reichen bis zum Meeresboden, Container und Fischmarkt stehen auf einem Betonsockel und werden nicht mehr ins Wasser gebaut, die Küstenwache hat ein Fundament.'}
  ]};/*/PN*/
  const TY={add:['➕','Hinzugefügt',['#0a7a2a','#06301a','#7dff9a']],chg:['🔧','Geändert',['#a8780a','#3a2a06','#ffd23a']],rem:['➖','Entfernt',['#a82a2a','#3a0a0a','#ff7a7a']]};
  const open=()=>{try{if(document.getElementById('pnOv'))return;
@@ -5662,6 +5662,8 @@ function harborPlus(ck,sx,sz,dx,dz){
  const C=(f,sd,sf,ss,top)=>{const p=W(f,sd);return addCol(p.x,p.z,dx?sf:ss,dx?ss:sf,top,null,1e9)};
  const dY=Math.max(.5,H(sx,sz)+.1),h0=H(sx-dx*6,sz-dz*6),SO=roadDist(sx,sz)<30?-21:-11;
  const wh=0xf2f2f2,bl=0x1b4a9a,yel=0xe8c030,dk=0x2a2e32,red=0xc82a2a,glass=0x9fd0ff,cr=0xe8a020;
+ const GH=(f,sd,sf,ss)=>{let mn=9e9,mx=-9e9;for(const a of[-.5,0,.5])for(const b of[-.5,0,.5]){const p=W(f+a*sf,sd+b*ss),h=H(p.x,p.z);mn=Math.min(mn,h);mx=Math.max(mx,h)}return[mn,mx]};
+ const PL=(f,sd,sf,ss,noPl)=>{const[mn,mx]=GH(f,sd,sf,ss);if(mn<WL+.3)return null;if(!noPl&&mx-mn>.3)B(0x8a8a84,f,sd,(mn-1+mx)/2,sf+.3,ss+.3,mx-mn+1);return mx};
  // Steg: Planken, Gelbleisten, Laternen
  for(let f=1;f<=39;f+=3)B(0x6a4a2a,f,0,dY+.03,.3,9.6,.05);
  for(const sd of[-4.6,4.6])B(yel,19,sd,dY+.04,42,.4,.05);
@@ -5670,18 +5672,18 @@ function harborPlus(ck,sx,sz,dx,dz){
  {let y0=dY;[[3.2,4,wh],[2.8,4,red],[2.4,4,wh],[2,2,red]].forEach(([w,h,c])=>{B(c,37.5,2.5,y0+h/2,w,w,h,true);y0+=h});
   B(dk,37.5,2.5,y0+.2,3.6,3.6,.4);N(0xffffaa,0xffee88,37.5,2.5,y0+1.3,1.6,1.6,1.8);B(red,37.5,2.5,y0+2.5,2.6,2.6,.5);B(dk,37.5,2.5,y0+3.2,.3,.3,1);C(37.5,2.5,3.2,3.2,dY+14)}
  // Portalkran ueber dem Steg
- for(const f of[3,8])for(const sd of[-5.8,5.8]){B(cr,f,sd,dY+5,.9,.9,10);C(f,sd,.9,.9,dY+10)}
+ for(const f of[3,8])for(const sd of[-5.8,5.8]){B(cr,f,sd,dY+1,.9,.9,18);C(f,sd,.9,.9,dY+10)}
  for(const sd of[-5.8,5.8])B(cr,5.5,sd,dY+10.2,6.4,.8,.8);
  for(const f of[3,8])B(cr,f,0,dY+10.2,.8,12.6,.8);
  B(cr,14,-5.8,dY+11.2,22,.8,.8);B(dk,5.5,5.8,dY+11.4,3,2.2,2.2);B(glass,7.05,5.8,dY+11.6,.1,1.8,1.2);
  B(0x333333,24,-5.8,dY+8.6,.12,.12,5.6);B(0x333333,24,-5.8,dY+5.8,.7,.7,.8);
  // Containerlager an Land
- [[-13,9.5,0x3a5a7a,0],[-13,13,0x7a3a2a,0],[-20,9.5,0x5a6a3a,0],[-20,13,0xc88a18,0],[-13,9.5,0x8a3a3a,2.7],[-20,13,0x3a5a7a,2.7]].forEach(([f,sd,c,up])=>{B(c,f,sd,h0+1.4+up,6,2.6,2.6,true);C(f,sd,6,2.6,h0+(up?5.5:2.8))});
+ [[-13,9.5,0x3a5a7a,0],[-13,13,0x7a3a2a,0],[-20,9.5,0x5a6a3a,0],[-20,13,0xc88a18,0],[-13,9.5,0x8a3a3a,2.7],[-20,13,0x3a5a7a,2.7]].forEach(([f,sd,c,up])=>{const g=PL(f,sd,6,2.6,up);if(g===null)return;B(c,f,sd,g+1.4+up,6,2.6,2.6,true);C(f,sd,6,2.6,g+(up?5.5:2.8))});
  // Fischmarkt
- {for(const f of[-7.3,-2.7])for(const sd of[6.2,9.8])B(0x6a4a2a,f,sd,h0+1.5,.2,.2,3);
-  B(red,-5,8,h0+3.1,5,4,.25);for(const k of[-2,0,2])B(wh,-5+k*.9,8,h0+3.15,.5,4.05,.27);
-  B(0x7a4a2a,-5,8,h0+.55,3.6,1.4,1.1);B(0x9fb4c4,-5.6,8,h0+1.2,1,.8,.3);B(0xe08a5a,-4.2,8.3,h0+1.2,1,.8,.3);B(0xe0e8ef,-5,7.4,h0+1.2,.8,.8,.3);C(-5,8,3.6,1.4,h0+1.1);
-  const p=W(-2.4,8);bx(signM('FISCHMARKT','#1b4a9a',dx?'x':'z'),p.x,h0+3.9,p.z,dx?.3:4.5,1,dx?4.5:.3)}
+ {const g=PL(-5,8,5,4.4);if(g!==null){for(const f of[-7.3,-2.7])for(const sd of[6.2,9.8])B(0x6a4a2a,f,sd,g+1.5,.2,.2,3);
+  B(red,-5,8,g+3.1,5,4,.25);for(const k of[-2,0,2])B(wh,-5+k*.9,8,g+3.15,.5,4.05,.27);
+  B(0x7a4a2a,-5,8,g+.55,3.6,1.4,1.1);B(0x9fb4c4,-5.6,8,g+1.2,1,.8,.3);B(0xe08a5a,-4.2,8.3,g+1.2,1,.8,.3);B(0xe0e8ef,-5,7.4,g+1.2,.8,.8,.3);C(-5,8,3.6,1.4,g+1.1);
+  const p=W(-2.4,8);const sg=bx(signM('FISCHMARKT','#1b4a9a',dx?'x':'z'),p.x,g+3.9,p.z,dx?.3:4.5,1,dx?4.5:.3);if(dz<0)sg.rotation.y=PI}}
  // Kisten, Faesser, Netze am Stegansatz
  B(0x9a6a3a,1.5,6.2,dY+.7,1.4,1.4,1.4);B(0x9a6a3a,3.1,6.2,dY+.7,1.4,1.4,1.4);B(0xa87a44,2.3,6.2,dY+2.1,1.2,1.2,1.2);C(2.3,6.2,3,1.4,dY+2.7);
  B(0x6a3a22,6,-6.2,dY+.65,1,1,1.3);B(0x6a3a22,7.2,-6.2,dY+.65,1,1,1.3);C(6.6,-6.2,2.2,1,dY+1.3);
@@ -5690,11 +5692,11 @@ function harborPlus(ck,sx,sz,dx,dz){
   B(0x777777,f0-3.5,SO-1.5,h0+10.9,.25,.25,5);B(0xcccccc,f0-3.5,SO-1.5,h0+13.6,2.4,.3,2.4);
   N(0x3080ff,0x2060ff,f0+3,SO,h0+9,.8,.8,.6);N(0xff3030,0xff2020,f0-3,SO,h0+9,.8,.8,.6);
   for(const f of[-8.2,-6.4,-1.6,.2])B(glass,f,SO+4.55,h0+2.3,1.6,.2,1.4);
-  B(dk,f0,SO+4.55,h0+1.7,1.8,.2,3.4);B(0x9a9a9a,f0,SO+5.2,h0+.2,3,1.2,.4);
+  B(dk,f0,SO+4.55,h0+1.7,1.8,.2,3.4);B(0x9a9a9a,f0,SO+5.2,h0+.2,3,1.2,.4);B(0x8a8a84,f0,SO,h0-1.5,12.6,9.6,3);
   B(0xbbbbbb,1.8,SO-4.9,h0+3.5,.2,.2,7);B(bl,3,SO-4.9,h0+6.3,2.2,.1,1.3)}
  // Bootshaus: Dachaufbau, Schild, Lampen
  B(0xdde3ea,15,13,6.9,13,11,.7,true);B(bl,15,13,7.5,9,7,.6);B(0xdde3ea,15,13,8.1,5,3,.6);
- {const p=W(22.2,13);bx(signM('BOOTSHAUS','#1b4a9a',dx?'x':'z'),p.x,5.2,p.z,dx?.3:11,1.4,dx?11:.3)}
+ {const p=W(22.2,13);const sg=bx(signM('BOOTSHAUS','#1b4a9a',dx?'x':'z'),p.x,5.2,p.z,dx?.3:11,1.4,dx?11:.3);if(dz<0)sg.rotation.y=PI}
  for(const sd of[7.2,18.8])N(0xffffcc,0xffee88,22,sd,4.6,.6,.6,.6);
  // Bootshaus steht auf Pfaehlen im Wasser (V381)
  for(const sd of[7,19])for(const f of[8.4,12,15.5,19,21.6])B(0x4a3a2a,f,sd,-4.2,.8,.8,8.4);
