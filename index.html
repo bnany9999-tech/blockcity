@@ -154,7 +154,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <div class="ov" id="bm"><div><h2>🗺 Karte</h2><canvas id="bmc" width="560" height="560" style="width:100%;max-width:560px;border:2px solid #fff;cursor:crosshair"></canvas><p style="font-size:13px">Klick auf die Karte = Navi-Ziel (blaue Linie auf der Minimap). 🚓 Polizei · 🚗 Garage · 🔫 Waffen · 🏦 Bank · 🛒 Laden · ⛽ Tankstelle · 🏰 Mafia-Basis · BASIS = Militär</p><button id="bmP">＋ Zoom</button> <button id="bmM">－ Zoom</button> <button id="bmClose">Schließen</button></div></div>
 <div id="rot"><i>📱</i>Bitte das Handy quer halten<br><small style="font-size:14px;opacity:.8">Blockcity VI läuft nur im Querformat</small></div><div id="jz"></div><div id="jb"><div id="jk"></div></div><div id="pad"><div><b id="bg">▲</b><b id="bb">▼</b><b id="bj">⬆</b><b id="bl">◀</b><b id="br">▶</b><b id="bsp">🏃</b></div><div><b id="bs">🔫</b><b id="bf">💣</b><b id="be">🚪</b><b id="bq">🔄</b><b id="bn">🚀</b><b id="bd">🌀</b><b id="bk">🎯</b></div></div>
 <div id="title"><button id="pnBtn" onclick="globalThis.__pnOpen&&globalThis.__pnOpen()" style="position:fixed;right:10px;bottom:28px;z-index:7;padding:5px 12px;border:0;border-radius:14px;background:#2a5bd7;color:#fff;font:bold 12px sans-serif;cursor:pointer">📝 Patchnotes</button>
-<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V385</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
+<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V386</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
@@ -5167,8 +5167,8 @@ try{const gx=-26,gz=-22,sh=[['sports',-9],['sedan',0],['pickup',9]];
  try{if(skin)setSkin(mkKind(curId,curCol))}catch(e){}
 }catch(e){}
 // ===== Patchnotes (Katalog-Stil). Inhalt zwischen den PN-Markierungen wird bei jedem Update ersetzt =====
-{/*PN*/const PN={v:'V385',items:[
-  {t:'chg',n:'Hafen-Steg: neues Geländer, Kisten auf dem Steg',d:'Die Kisten und Fässer am Stegansatz stehen jetzt auf den Planken statt daneben in der Luft. Das Geländer ist neu: weiße Pfosten alle 3 m, Handlauf, Mittelstange und eine Fußleiste. Vorher waren die Pfosten falsch herum gebaut und standen als Klötze quer.'}
+{/*PN*/const PN={v:'V386',items:[
+  {t:'chg',n:'Bessere Schuss-Animation auf Booten',d:'Der Schütze taucht jetzt weich hinter der Kabine auf, hebt den Arm mit Waffe, beugt sich leicht vor und zeigt ein Mündungsfeuer. Er bleibt, solange du schießt, und sinkt danach wieder ins Deck, statt nur kurz aufzublitzen.'}
  ]};/*/PN*/
  const TY={add:['➕','Hinzugefügt',['#0a7a2a','#06301a','#7dff9a']],chg:['🔧','Geändert',['#a8780a','#3a2a06','#ffd23a']],rem:['➖','Entfernt',['#a82a2a','#3a0a0a','#ff7a7a']]};
  const open=()=>{try{if(document.getElementById('pnOv'))return;
@@ -5461,12 +5461,12 @@ function dbRigFor(sk){const u=sk.userData;if(u.dbRig!==undefined)return u.dbRig;
  if(vk&&vk.t==='s'){const bl=u.bl||7,G=new T.Group(),P=new T.Group(),col=typeof AP!=='undefined'&&typeof AP.top==='number'?AP.top:0x34495e;
   const tq=new T.Mesh(box,M(col));tq.scale.set(.55,.95,.35);tq.position.y=.55;G.add(tq);const hd=new T.Mesh(box,M(0xe0b48a));hd.scale.set(.3,.3,.3);hd.position.y=1.25;G.add(hd);
   const am=new T.Mesh(box,M(col));am.scale.set(.17,.8,.17);am.position.y=-.4;P.add(am);const hn=new T.Mesh(box,M(0xe0b48a));hn.scale.set(.16,.14,.16);hn.position.y=-.8;P.add(hn);
-  P.position.set(.38,.95,0);P.rotation.order='YXZ';P.rotation.x=-1.52;G.add(P);G.position.set(0,.8,-bl*.275-.5);G.visible=false;sk.add(G);u.dbRig={G,P,gid:null,gm:null};return u.dbRig}
+  P.position.set(.38,.95,0);P.rotation.order='YXZ';P.rotation.x=-1.52;G.add(P);G.position.set(0,.8,-bl*.275-.5);G.visible=false;const fl=new T.Mesh(box,Mf(0xffee88,0xffcc44));fl.scale.set(.35,.35,.35);fl.position.y=-1.9;fl.visible=false;P.add(fl);sk.add(G);u.dbRig={G,P,gid:null,gm:null,boat:1,up:0,fl};return u.dbRig}
  const o=vk&&vk.o;if(!o||vk.bike)return null;
  const G=new T.Group(),P=new T.Group(),am=new T.Mesh(box,M(typeof AP!=='undefined'&&typeof AP.top==='number'?AP.top:0x34495e));am.scale.set(.17,.8,.17);am.position.y=-.4;P.add(am);
  const hd=new T.Mesh(box,M(0xe0b48a));hd.scale.set(.16,.14,.16);hd.position.y=-.8;P.add(hd);
  G.position.set(o.w/2-.35,(o.by||.5)+(o.bh||1)+(o.ch||.7)*.4,(o.cz||0)+.15);G.rotation.y=.25;P.rotation.order='YXZ';P.rotation.x=-1.52;G.add(P);G.visible=false;sk.add(G);u.dbRig={G,P,gid:null,gm:null};return u.dbRig}
-function dbShot(w){DBS.t=.5;DBS.w=w;DBS.k=1}
+function dbShot(w){DBS.t=(vk&&vk.t==='s')?1.2:.5;DBS.w=w;DBS.k=1}
 function dbUpdate(dt){
  if(DBS.t<=0&&!DBS.arm&&!DBS.rg)return;
  const sk=skin;if(!sk||!sk.userData){return}
@@ -5476,11 +5476,11 @@ function dbUpdate(dt){
    if(DBS.gid!==w.id||!DBS.gm){if(DBS.gm&&DBS.gm.parent)DBS.gm.parent.remove(DBS.gm);DBS.gm=fxGun(w);DBS.gm.rotation.order='ZXY';arm.add(DBS.gm);DBS.gid=w.id}
    arm.rotation.order='YXZ';arm.rotation.x=-1.52-.15*DBS.k;arm.rotation.z=-.05;arm.rotation.y=0.12}
   else{const rg=dbRigFor(sk);if(!rg)return;if(rg.gid!==w.id||!rg.gm){if(rg.gm&&rg.gm.parent)rg.gm.parent.remove(rg.gm);rg.gm=fxGun(w);rg.gm.rotation.order='ZXY';rg.P.add(rg.gm);rg.gid=w.id}
-   rg.G.visible=true;rg.P.rotation.x=-1.52-.15*DBS.k;DBS.rg=rg}
+   rg.G.visible=true;if(rg.boat){const hold=DBS.t>.2;rg.up=hold?Math.min(1,rg.up+dt*9):Math.max(0,rg.up-dt*9);rg.G.position.y=.8-(1-rg.up)*1.35;rg.G.rotation.x=-.1*rg.up;rg.P.rotation.x=-.5-1.02*rg.up-.15*DBS.k;rg.fl.visible=DBS.k>.2&&rg.up>.5}else rg.P.rotation.x=-1.52-.15*DBS.k;DBS.rg=rg}
   return}
  dbClear()}
 function dbClear(){if(DBS.arm){try{DBS.arm.rotation.x=DBS.ox;DBS.arm.rotation.z=DBS.oz;DBS.arm.rotation.y=DBS.oy}catch(e){}if(DBS.gm&&DBS.gm.parent)DBS.gm.parent.remove(DBS.gm)}DBS.arm=null;DBS.gm=null;DBS.gid=null;
- if(DBS.rg){DBS.rg.G.visible=false;DBS.rg=null}DBS.t=0}
+ if(DBS.rg){DBS.rg.G.visible=false;if(DBS.rg.boat){DBS.rg.up=0;DBS.rg.fl.visible=false}DBS.rg=null}DBS.t=0}
 {const _f=fire;fire=function(){const w=curW(),f0=fcd,had=w&&own[w.id]!==undefined&&own[w.id]>0;const r=_f.apply(this,arguments);try{if(had&&!onFoot&&!w.melee&&vk&&((vk.t==='g'&&!vk.tank)||vk.t==='s')&&(fcd>f0+.001||(f0<=0&&fcd>0)))dbShot(w)}catch(e){}return r}}
 {const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);
  try{if(running&&!paused){const dd=Math.min(.1,dt||.016);
