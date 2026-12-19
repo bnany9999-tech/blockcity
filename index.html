@@ -154,7 +154,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <div class="ov" id="bm"><div><h2>🗺 Karte</h2><canvas id="bmc" width="560" height="560" style="width:100%;max-width:560px;border:2px solid #fff;cursor:crosshair"></canvas><p style="font-size:13px">Klick auf die Karte = Navi-Ziel (blaue Linie auf der Minimap). 🚓 Polizei · 🚗 Garage · 🔫 Waffen · 🏦 Bank · 🛒 Laden · ⛽ Tankstelle · 🏰 Mafia-Basis · BASIS = Militär</p><button id="bmP">＋ Zoom</button> <button id="bmM">－ Zoom</button> <button id="bmClose">Schließen</button></div></div>
 <div id="rot"><i>📱</i>Bitte das Handy quer halten<br><small style="font-size:14px;opacity:.8">Blockcity VI läuft nur im Querformat</small></div><div id="jz"></div><div id="jb"><div id="jk"></div></div><div id="pad"><div><b id="bg">▲</b><b id="bb">▼</b><b id="bj">⬆</b><b id="bl">◀</b><b id="br">▶</b><b id="bsp">🏃</b></div><div><b id="bs">🔫</b><b id="bf">💣</b><b id="be">🚪</b><b id="bq">🔄</b><b id="bn">🚀</b><b id="bd">🌀</b><b id="bk">🎯</b></div></div>
 <div id="title"><button id="pnBtn" onclick="globalThis.__pnOpen&&globalThis.__pnOpen()" style="position:fixed;right:10px;bottom:28px;z-index:7;padding:5px 12px;border:0;border-radius:14px;background:#2a5bd7;color:#fff;font:bold 12px sans-serif;cursor:pointer">📝 Patchnotes</button>
-<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V377</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
+<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V378</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
@@ -5165,8 +5165,8 @@ try{const gx=-26,gz=-22,sh=[['sports',-9],['sedan',0],['pickup',9]];
  try{if(skin)setSkin(mkKind(curId,curCol))}catch(e){}
 }catch(e){}
 // ===== Patchnotes (Katalog-Stil). Inhalt zwischen den PN-Markierungen wird bei jedem Update ersetzt =====
-{/*PN*/const PN={v:'V377',items:[
-  {t:'chg',n:'Fallschirm mit E auf- und zuklappen',d:'Im Fallschirm klappst du ihn jetzt mit der Taste E zu und wieder auf (C geht weiter). Am Handy geht es auch mit dem E-Knopf.'}
+{/*PN*/const PN={v:'V378',items:[
+  {t:'rem',n:'Bänke aus der Mafia-Festung entfernt',d:'Die zwei Bänke im Hof sind weg, samt ihrer Kollision. Platz, Teppich, Laternen und Palmen bleiben.'}
  ]};/*/PN*/
  const TY={add:['➕','Hinzugefügt',['#0a7a2a','#06301a','#7dff9a']],chg:['🔧','Geändert',['#a8780a','#3a2a06','#ffd23a']],rem:['➖','Entfernt',['#a82a2a','#3a0a0a','#ff7a7a']]};
  const open=()=>{try{if(document.getElementById('pnOv'))return;
@@ -5638,7 +5638,6 @@ try{
  // Platz, Teppich, Brunnen, Baenke, Laternen
  Bq(stn,0,.04,0,26,.06,26);Bq(0xe0c890,0,.07,0,18,.06,18);Bq(rd,0,.07,31,4.2,.06,38);Bq(gold,-2.3,.08,31,.35,.06,38);Bq(gold,2.3,.08,31,.35,.06,38);
 
- for(const z of[-8.5,8.5]){const b=z<0?-1:1;Bq(0x7a4a2a,0,.55,z,4,.35,1.2);Bq(0x7a4a2a,0,1.1,z+.5*b,4,1,.25);Bq(0x3a3a3a,-1.6,.25,z,.4,.5,1);Bq(0x3a3a3a,1.6,.25,z,.4,.5,1)}
  for(const lx of[-12.5,12.5])for(const lz of[-12.5,12.5]){Bq(0x3a3a3a,lx,2.6,lz,.3,5.2,.3);Nq(0xffffcc,0xffee88,lx,5.5,lz,1,.8,1)}
  // Palmen
  for(const [x,z,h] of[[-9,13,8],[9,13,7],[-9,-13,8],[9,-13,7],[-45,-8,8],[-45,12,9],[45,-8,9],[45,12,8],[-45,32,8],[45,32,8],[-20,14,7],[18,14,7]])palm(x,z,h,0);
@@ -5647,7 +5646,6 @@ try{
  // Sandsaecke am Tor, Fackeln + Banner an den Innenwaenden
  for(const m of[-1,1]){Bq(0xb09a6a,m*17,.4,46,5,.8,1.3);Bq(0xa8926a,m*17,1.2,46,4.4,.8,1.3);Bq(0xb09a6a,m*19.2,.4,44.6,1.3,.8,3.2);Bq(0xa8926a,m*19.2,1.2,44.6,1.3,.8,2.8)}
  for(const m of[-1,1]){for(const z of[-40,-24,-8,8,24,40])Nq(0xffa030,0xff8010,m*48.3,5.6,z,.5,.9,.5);for(const z of[-32,-16,0,16,32]){Bq(rd,m*48.4,5,z,.2,4.4,2.2);Bq(gold,m*48.4,7.3,z,.24,.35,2.4)}}
- for(const z of[-8.5,8.5])addCol(0,z,4.2,1.8,1.6,null,1e9);
  for(const lx of[-12.5,12.5])for(const lz of[-12.5,12.5])addCol(lx,lz,.6,.6,5.9,null,1e9);
  for(const m of[-1,1]){addCol(m*17,46,4.4,1.3,1.6,null,1e9);addCol(m*19.2,44.6,1.3,2.8,1.6,null,1e9)}
  PG=scene;curCols=null;
