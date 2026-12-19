@@ -154,7 +154,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <div class="ov" id="bm"><div><h2>🗺 Karte</h2><canvas id="bmc" width="560" height="560" style="width:100%;max-width:560px;border:2px solid #fff;cursor:crosshair"></canvas><p style="font-size:13px">Klick auf die Karte = Navi-Ziel (blaue Linie auf der Minimap). 🚓 Polizei · 🚗 Garage · 🔫 Waffen · 🏦 Bank · 🛒 Laden · ⛽ Tankstelle · 🏰 Mafia-Basis · BASIS = Militär</p><button id="bmP">＋ Zoom</button> <button id="bmM">－ Zoom</button> <button id="bmClose">Schließen</button></div></div>
 <div id="rot"><i>📱</i>Bitte das Handy quer halten<br><small style="font-size:14px;opacity:.8">Blockcity VI läuft nur im Querformat</small></div><div id="jz"></div><div id="jb"><div id="jk"></div></div><div id="pad"><div><b id="bg">▲</b><b id="bb">▼</b><b id="bj">⬆</b><b id="bl">◀</b><b id="br">▶</b><b id="bsp">🏃</b></div><div><b id="bs">🔫</b><b id="bf">💣</b><b id="be">🚪</b><b id="bq">🔄</b><b id="bn">🚀</b><b id="bd">🌀</b><b id="bk">🎯</b></div></div>
 <div id="title"><button id="pnBtn" onclick="globalThis.__pnOpen&&globalThis.__pnOpen()" style="position:fixed;right:10px;bottom:28px;z-index:7;padding:5px 12px;border:0;border-radius:14px;background:#2a5bd7;color:#fff;font:bold 12px sans-serif;cursor:pointer">📝 Patchnotes</button>
-<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V370</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
+<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V371</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
@@ -5165,8 +5165,10 @@ try{const gx=-26,gz=-22,sh=[['sports',-9],['sedan',0],['pickup',9]];
  try{if(skin)setSkin(mkKind(curId,curCol))}catch(e){}
 }catch(e){}
 // ===== Patchnotes (Katalog-Stil). Inhalt zwischen den PN-Markierungen wird bei jedem Update ersetzt =====
-{/*PN*/const PN={v:'V370',items:[
-  {t:'chg',n:'Waffe bleibt beim Telefonieren in der Hand',d:'Während du telefonierst, hältst du die Waffe jetzt weiter in der anderen Hand (links) und das Handy am Ohr. Wenn du schießt oder das Gespräch endet, wandert die Waffe zurück in die Schusshand.'}
+{/*PN*/const PN={v:'V371',items:[
+  {t:'chg',n:'Bauernhöfe: komplett neue Optik',d:'Scheune mit Stufendach, Eckleisten, Tor mit Kreuzstreben und Heuboden-Fenster. Haus mit Veranda, Schornstein, Fensterläden und Blumenkästen. Dazu Windmühle mit drehenden Flügeln, Wasserturm, Brunnen, Teich, Hühnerstall, Rundballen, Vogelscheuche, Feldpflanzen, Wege, Torschild und Laternen.',img:'data:image/png;base64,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'},
+  {t:'chg',n:'Mafia-Festung: neues Aussehen',d:'Zinnen und Goldleisten auf den Mauern, Strebepfeiler, Türme mit Dächern und Bannern, Tor mit Pfeilern und Schild, roter Teppich, Brunnen mit Platz, Bänke, Laternen, Palmen, Landeplatz, Sandsäcke und Fackeln.'},
+  {t:'chg',n:'Militärbasis: neues Aussehen',d:'Stacheldraht auf den Mauern, Wachtürme mit Kanzel und Scheinwerfer, Tor mit Schranke, Wachhäuschen und Sperrgebiet-Schild, Panzersperren, Kommandozentrale mit Radar, Baracken, zwei Hangars, Kontrollturm, Pistenlicht, Landeplatz, Tanklager und Container.'}
  ]};/*/PN*/
  const TY={add:['➕','Hinzugefügt',['#0a7a2a','#06301a','#7dff9a']],chg:['🔧','Geändert',['#a8780a','#3a2a06','#ffd23a']],rem:['➖','Entfernt',['#a82a2a','#3a0a0a','#ff7a7a']]};
  const open=()=>{try{if(document.getElementById('pnOv'))return;
@@ -5482,6 +5484,160 @@ function dbClear(){if(DBS.arm){try{DBS.arm.rotation.x=DBS.ox;DBS.arm.rotation.z=
     if(JK.t>=JK.dur){JK.v=null;JK_take(v,JK.src)}}}
   dbUpdate(dd)}}catch(e){globalThis.ANERR=e.stack}return r}}
 
+// ===== V371: Neue Optik fuer Farm, Mafia-Festung und Militaerbasis (alles gebuendelt, kaum Draw-Calls) =====
+{
+const MC={},Mq=c=>MC[c]||(MC[c]=M(c));
+const Bq=(c,x,y,z,sx,sy,sz,sh)=>bx(Mq(c),x,y,z,sx,sy,sz,!!sh);
+const Rq=(c,x,y,z,sx,sy,sz,rx,ry,rz)=>{const o=bx(Mq(c),x,y,z,sx,sy,sz,false);o.rotation.x=rx||0;o.rotation.y=ry||0;o.rotation.z=rz||0;return o};
+const Nq=(c,e,x,y,z,sx,sy,sz)=>bx(Mf(c,e),x,y,z,sx,sy,sz,false);
+const WML=[];
+// ---------- Farm ----------
+function farmPlus(ck,cx,cz){
+ const bmF=biomeAt(cx,cz),F=FARMB[bmF]||FARMB.plains,y=H(cx,cz),R=30,sn=!!F.snow;
+ const roofC=sn?0xf4f8fb:F.broof,hroofC=sn?0xf4f8fb:F.hroof,post=0x5a3a1a,stone=0x8a8a84,trim=0xf4f1e8,dk=0x3a2a1a,path=0xb89a6a,deck=0x9a7a4a;
+ // Zaun-Pfosten, Torschild, Briefkasten, Laternen, Wege
+ for(let i=-30;i<=30;i+=5){Bq(post,cx+i,y+.9,cz-R,.5,1.8,.5)}
+ for(let i=-25;i<=25;i+=5){Bq(post,cx-R,y+.9,cz+i,.5,1.8,.5);Bq(post,cx+R,y+.9,cz+i,.5,1.8,.5)}
+ for(const i of[-30,-25,-20,-15,-10,10,15,20,25,30])Bq(post,cx+i,y+.9,cz+R,.5,1.8,.5);
+ Bq(post,cx-3.6,y+2,cz+R,.4,4,.4);Bq(post,cx+3.6,y+2,cz+R,.4,4,.4);
+ bx(signM('BAUERNHOF','#7a4a22'),cx,y+3.75,cz+R+.2,6.8,1.5,.3);
+ Bq(post,cx+7,y+.65,cz+R+2.2,.25,1.3,.25);Bq(0x3a5a9a,cx+7,y+1.45,cz+R+2.2,.7,.5,1.1);Bq(0xd02a2a,cx+7.45,y+1.9,cz+R+1.8,.1,.5,.1);
+ for(const sx of[-6,6]){Bq(0x3a3a3a,cx+sx,y+2.25,cz+R-2,.3,4.5,.3);Nq(0xffffcc,0xffee88,cx+sx,y+4.7,cz+R-2,.9,.7,.9)}
+ Bq(path,cx,y+.1,cz+11,3.4,.1,38);Bq(path,cx-7,y+.1,cz-7.5,16,.1,3);Bq(path,cx+7,y+.1,cz-7.5,16,.1,3);
+ // Scheune
+ {const bxx=cx-14,bzz=cz-17;Bq(stone,bxx,y+.4,bzz,25,.8,17);
+  [[23.4,16.6],[18,16.2],[12,15.8],[6,15.4]].forEach((s,i)=>Bq(roofC,bxx,y+11.4+i,bzz,s[0],1,s[1]));
+  for(const sx of[-12,12])for(const sz of[-8.05,8.05])Bq(trim,bxx+sx,y+5.2,bzz+sz,.7,10.4,.5);
+  Bq(0x6a3a1a,bxx,y+7.9,cz-8.8,11.4,.8,.5);Bq(0x6a3a1a,bxx-5.3,y+3.8,cz-8.8,.8,7.4,.5);Bq(0x6a3a1a,bxx+5.3,y+3.8,cz-8.8,.8,7.4,.5);Bq(0x6a3a1a,bxx,y+4,cz-8.75,.3,7,.35);
+  Rq(0x6a3a1a,bxx-2.6,y+4,cz-8.7,6.2,.5,.3,0,0,.61);Rq(0x6a3a1a,bxx+2.6,y+4,cz-8.7,6.2,.5,.3,0,0,-.61);
+  Bq(trim,bxx,y+8.9,cz-8.9,3.6,2.5,.25);Bq(0x2a2a3a,bxx,y+8.9,cz-8.82,3,1.9,.3);
+  Bq(dk,bxx,y+16.6,bzz,.2,3.4,.2);Bq(0xd4a83a,bxx,y+17.9,bzz,2.2,.25,.25);Bq(0xd4a83a,bxx+1.2,y+17.9,bzz,.5,.5,.5)}
+ // Wohnhaus
+ {const hx=cx+14,hz=cz-19;Bq(stone,hx,y+.4,hz,17,.8,13);
+  [[15,11.6],[12,9.6],[9,7.6],[6,5.6]].forEach((s,i)=>Bq(hroofC,hx,y+8.8+i,hz,s[0],1,s[1]));
+  Bq(0x8a4a3a,cx+19,y+9.8,hz-2,1.6,5,1.6);Bq(0x3a2a22,cx+19,y+12.5,hz-2,2.2,.4,2.2);
+  Bq(deck,hx,y+.3,cz-11.2,10,.4,3.5);Bq(hroofC,hx,y+3.9,cz-11.2,11,.4,4.4);Bq(trim,hx,y+3.55,cz-9.7,10,.3,.3);
+  for(const sx of[-4.6,4.6])Bq(trim,hx+sx,y+2,cz-9.7,.4,3.4,.4);
+  for(const sx of[-3.05,3.05]){Bq(trim,hx+sx,y+1.05,cz-9.7,3.1,.2,.2);Bq(trim,hx+sx,y+.6,cz-9.7,3.1,.2,.2)}
+  Bq(deck,hx,y+.15,cz-8.9,3,.3,1.2);Bq(trim,hx,y+4.25,cz-12.85,3,.4,.3);
+  for(const wx of[cx+9,cx+19]){for(const s of[-1,1])Bq(0x2e6a8a,wx+s*1.75,y+4,cz-12.85,.7,2.2,.2);Bq(0x6a4a2a,wx,y+2.85,cz-12.7,2.6,.5,.6);[0xff5a8a,0xffd23a,0xff7a3a].forEach((c,i)=>Bq(c,wx-.8+i*.8,y+3.3,cz-12.7,.5,.4,.5))}
+  Bq(0x5a3a1a,cx+26.5,y+.15,cz-18,5,.3,8);for(let k=0;k<3;k++)Bq(0x3a9a3a,cx+25.2+k*1.5,y+.6,cz-18,.8,.7,7)}
+ // Silos
+ for(let k=0;k<2;k++){const sz=cz-4+k*7;let o=mk(sphG,Mq(0xb8bcc2),cx+24,y+12,sz,false);o.scale.set(2.6,1.7,2.6);Bq(dk,cx+24,y+14,sz,.6,.8,.6);
+  for(const by of[4,8]){o=mk(cyl8,Mq(0x7a8088),cx+24,y+by,sz,false);o.scale.set(5.3,.5,5.3)}}
+ Bq(0x6a6a6a,cx+26.7,y+6,cz-4.45,.12,12,.12);Bq(0x6a6a6a,cx+26.7,y+6,cz-3.55,.12,12,.12);for(let r=1;r<=11;r++)Bq(0x6a6a6a,cx+26.7,y+r*1.05,cz-4,.1,.1,1);
+ Bq(0x8a9098,cx+24,y+10,cz-.5,.8,.8,3.2);
+ // Rundballen
+ for(let i=0;i<3;i++){const o=mk(cyl8,Mq(F.hay),cx-27,y+1.2,cz+10+i*3.6,true);o.scale.set(2.4,2.2,2.4);o.rotation.z=PI/2}
+ // Windmuehle mit drehenden Fluegeln
+ {const wx=cx-22,wz=cz+22;[[6,0x9a9a92],[5.2,0xe8e0d0],[4.4,0xe8e0d0],[3.6,0xe8e0d0]].forEach((s,i)=>Bq(s[1],wx,y+2+i*4,wz,s[0],4,s[0],i<2));
+  Bq(0x6a3a2a,wx,y+16.5,wz,4.4,1,4.4);Bq(0x4a2a1a,wx,y+17.5,wz,3,1,3);Bq(0x5a3a1a,wx,y+1.3,wz+3.05,1.6,2.6,.2);Bq(0x3a3a4a,wx,y+8,wz+2.25,.8,1,.2);Bq(0x3a3a4a,wx,y+12,wz+1.95,.8,1,.2);
+  Bq(0x5a3a1a,wx,y+14,wz+2.1,.9,.9,.8);addCol(wx,wz,6,6,y+16,null,1e9);
+  const G=new T.Group();G.position.set(wx,y+14,wz+2.9);G.userData.wm=1;const bm=Mq(0x6a4a2a),sm=Mq(0xf2ead2);
+  const part=(m,px,py,sx,sy,sz)=>{const a=new T.Mesh(box,m);a.position.set(px,py,0);a.scale.set(sx,sy,sz);G.add(a)};
+  part(bm,0,0,.35,8.4,.25);part(bm,0,0,8.4,.35,.25);part(sm,.9,2.5,1.5,3,.1);part(sm,.9,-2.5,1.5,3,.1);part(sm,-2.5,.9,3,1.5,.1);part(sm,2.5,.9,3,1.5,.1);
+  PG.add(G);WML.push(G)}
+ // Wasserturm
+ {const tx=cx+26,tz=cz+13;for(const sx of[-1.8,1.8])for(const sz of[-1.8,1.8])Bq(0x6a5a4a,tx+sx,y+4.5,tz+sz,.5,9,.5);
+  for(const s of[-1.8,1.8]){Bq(0x6a5a4a,tx,y+4.5,tz+s,3.6,.2,.2);Bq(0x6a5a4a,tx+s,y+4.5,tz,.2,.2,3.6)}
+  let o=mk(cyl8,Mq(0x8a7a6a),tx,y+11.2,tz,true);o.scale.set(5.6,4.4,5.6);Bq(0x5a4a3a,tx,y+13.7,tz,6,.5,6);Bq(0x5a4a3a,tx,y+14.3,tz,3,.8,3);
+  Bq(0x6a6a6a,tx+2.9,y+5,tz-.4,.12,10,.12);Bq(0x6a6a6a,tx+2.9,y+5,tz+.4,.12,10,.12);addCol(tx,tz,4.4,4.4,y+14,null,1e9)}
+ // Brunnen
+ {const wx=cx+18,wz=cz+11;Bq(stone,wx,y+.55,wz-.9,2.4,1.1,.6);Bq(stone,wx,y+.55,wz+.9,2.4,1.1,.6);Bq(stone,wx-.9,y+.55,wz,.6,1.1,1.2);Bq(stone,wx+.9,y+.55,wz,.6,1.1,1.2);Bq(0x2a5a8a,wx,y+.6,wz,1.2,.1,1.2);
+  Bq(post,wx-1,y+1.9,wz,.3,2.8,.3);Bq(post,wx+1,y+1.9,wz,.3,2.8,.3);Bq(0x7a2a22,wx,y+3.4,wz,3,.3,2.4);Bq(0x7a4a22,wx,y+2.7,wz,.15,.15,1.6);addCol(wx,wz,2.4,2.4,y+1.1,null,1e9)}
+ // Teich
+ {const px=cx+21,pz=cz+23;let o=mk(cyl8,Mq(0x8a7a5a),px,y+.05,pz,false);o.scale.set(10,.1,8);o=mk(cyl8,Mq(0x4a9ae0),px,y+.12,pz,false);o.scale.set(9,.14,7);
+  for(const [rx,rz] of[[-4,-2],[-4.4,-.6],[4,2],[4.3,.8],[-1,3.2],[1.4,-3.2]])Bq(0x3a8a3a,px+rx,y+.7,pz+rz,.15,1.3,.15)}
+ // Huehnerstall, Kisten, Faesser
+ {Bq(0xb85a3a,cx+3.8,y+1,cz-3,3,2,2.4,true);Bq(0x5a3a2a,cx+3.8,y+2.3,cz-3,3.6,.4,3);Bq(dk,cx+3.8,y+.7,cz-1.75,.8,1.1,.1);Rq(0x8a6a3a,cx+3.8,y+.4,cz-.9,.8,.1,1.8,.35,0,0);addCol(cx+3.8,cz-3,3,2.4,y+2.5,null,1e9)}
+ Bq(0x9a6a3a,cx-3.5,y+.7,cz-5.2,1.4,1.4,1.4);Bq(0x9a6a3a,cx-5.2,y+.7,cz-5.2,1.4,1.4,1.4);Bq(0xa87a44,cx-4.3,y+2.1,cz-5.2,1.2,1.4,1.2);
+ for(const bz of[-4,-6]){const o=mk(cyl8,Mq(0x6a3a22),cx-7.5,y+.65,cz+bz,false);o.scale.set(1,1.3,1)}
+ // Vogelscheuche + Feldpflanzen
+ {const sx=cx+50,sz=cz,ys=H(sx,sz)+.1;Bq(0x6a4a2a,sx,ys+1.6,sz,.2,3.2,.2);Bq(0x6a4a2a,sx,ys+2.5,sz,2.6,.2,.2);Bq(0xc84a3a,sx,ys+2.3,sz,.9,1.1,.5);Bq(0xe8d08a,sx,ys+3.25,sz,.6,.6,.6);Bq(0x4a3a2a,sx,ys+3.65,sz,1.1,.15,1.1);Bq(0x4a3a2a,sx,ys+3.9,sz,.6,.4,.6);Bq(0xe8d060,sx-1.4,ys+2.3,sz,.4,.5,.3);Bq(0xe8d060,sx+1.4,ys+2.3,sz,.4,.5,.3)}
+ if(!sn)for(const fx of[cx+50,cx-50]){const yf=H(fx,cz)+.1;for(let k=0;k<6;k++)for(let j=0;j<6;j++)if((k*3+j)%7)Bq(0x3a9a2a,fx-9+k*3.6,yf+.6,cz-12+j*4.8,.9,.9+((k+j)%3)*.3,.9)}
+}
+{const _fm=farm;farm=function(ck,cx,cz){const r=_fm.apply(this,arguments);try{farmPlus(ck,cx,cz)}catch(e){globalThis.FMERR=e.stack}return r}}
+{const _wm=weatherUpdate;weatherUpdate=function(dt){const r=_wm.apply(this,arguments);try{if(WML.length&&running&&!paused){const P=pp().position,d=Math.min(.1,dt||.016);for(let i=WML.length-1;i>=0;i--){const g=WML[i];if(!g.parent||!g.parent.parent){WML.splice(i,1);continue}const dx=g.position.x-P.x,dz=g.position.z-P.z;if(dx*dx+dz*dz<22500)g.rotation.z-=d*.9}}}catch(e){globalThis.WMERR=e.stack}return r}}
+// ---------- Militaerbasis ----------
+function basePlus(ck,cx,cz){
+ const y=H(cx,cz),conc=0x8a8d86,dg=0x3a4a2a,camo=0x4b5d2a,dk=0x2a2e32,glass=0x1a3a4a,wire=0x777777,yel=0xe8c030,red=0xc82a2a,wh=0xeeeeee;
+ // Mauerkrone + Stacheldraht
+ Bq(conc,cx,y+4.15,cz-45,111,.3,2.6);Bq(conc,cx-55,y+4.15,cz,2.6,.3,91);Bq(conc,cx+55,y+4.15,cz,2.6,.3,91);Bq(conc,cx-32,y+4.15,cz+45,46,.3,2.6);Bq(conc,cx+32,y+4.15,cz+45,46,.3,2.6);
+ for(let x=-54;x<=54;x+=8)Bq(wire,cx+x,y+5,cz-45,.15,1.8,.15);
+ for(let z=-40;z<=40;z+=8){Bq(wire,cx-55,y+5,cz+z,.15,1.8,.15);Bq(wire,cx+55,y+5,cz+z,.15,1.8,.15)}
+ for(const x of[-54,-46,-38,-30,-22,-14,14,22,30,38,46,54])Bq(wire,cx+x,y+5,cz+45,.15,1.8,.15);
+ for(const h of[4.8,5.6]){Bq(wire,cx,y+h,cz-45,110,.06,.06);Bq(wire,cx-55,y+h,cz,.06,.06,90);Bq(wire,cx+55,y+h,cz,.06,.06,90);Bq(wire,cx-32,y+h,cz+45,46,.06,.06);Bq(wire,cx+32,y+h,cz+45,46,.06,.06)}
+ // Waechtertuerme: Kanzel, Glas, Dach, Antenne, Scheinwerfer
+ for(const [dx,dz] of[[-55,-45],[55,-45],[-55,45],[55,45]]){const tx=cx+dx,tz=cz+dz;Bq(conc,tx,y+.5,tz,5.8,1,5.8);Bq(camo,tx,y+13.2,tz,6.4,2.4,6.4,true);Bq(glass,tx,y+13.6,tz,6.6,1.2,6.6);Bq(dg,tx,y+14.8,tz,7.4,.6,7.4,true);Bq(wire,tx,y+17,tz,.15,3.5,.15);Nq(0xffffcc,0xffffaa,tx,y+15.5,tz,1,.8,1.4)}
+ // Haupttor mit Pfeilern, Sperrgebiet-Schild, Schranke, Wachhaeuschen
+ for(const sx of[-10,10]){Bq(conc,cx+sx,y+3.5,cz+45,2.4,7,2.4,true);Bq(dk,cx+sx,y+7.25,cz+45,3,.5,3);Nq(0xff3030,0xff2020,cx+sx,y+7.9,cz+45,.6,.6,.6);addCol(cx+sx,cz+45,2.4,2.4,y+7,null,1e9)}
+ bx(signM('SPERRGEBIET','#2a3a1a'),cx,y+8.4,cz+45,17.6,2.2,.5);
+ Bq(0x555555,cx-8.4,y+.7,cz+41,.7,1.4,.7);Rq(wh,cx-5.8,y+4.3,cz+41,8,.35,.35,0,0,.85);for(const t of[1.5,3.5,5.5])Rq(red,cx-8.4+t*.66,y+1.3+t*.751,cz+41,1,.38,.38,0,0,.85);
+ Bq(conc,cx+13,y+1.6,cz+41,3.2,3.2,3.2,true);Bq(dg,cx+13,y+3.4,cz+41,3.9,.4,3.9);Bq(glass,cx+13,y+2,cz+42.65,2.2,1.2,.2);Bq(glass,cx+11.35,y+2,cz+41,.2,1.2,2.2);addCol(cx+13,cz+41,3.2,3.2,y+3.4,null,1e9);
+ for(const [sx,sz,w,d] of[[-14,41,5,1.3],[-14,39.6,5,1.3],[-16.4,40.3,1.3,3.4]]){Bq(0xb09a6a,cx+sx,y+.4,cz+sz,w,.8,d);Bq(0xa8926a,cx+sx,y+1.2,cz+sz,w*.88,.8,d)}
+ for(const [px,pz] of[[-4,52],[4,55],[0,60]]){Rq(conc,cx+px,y+.9,cz+pz,2.6,.35,.35,0,0,.75);Rq(conc,cx+px,y+.9,cz+pz,2.6,.35,.35,0,0,-.75);Bq(conc,cx+px,y+.9,cz+pz,.35,.35,2.6)}
+ // Kommandozentrale
+ {const hx=cx-25,hz=cz-25;Bq(conc,hx,y+10.5,hz-9.9,30.8,1,.6);Bq(conc,hx,y+10.5,hz+9.9,30.8,1,.6);Bq(conc,hx-15.1,y+10.5,hz,.6,1,20);Bq(conc,hx+15.1,y+10.5,hz,.6,1,20);
+  Bq(0x777b78,hx-7,y+10.7,hz-3,3,1.4,2.4);Bq(0x777b78,hx+7,y+10.7,hz-3,3,1.4,2.4);Bq(dk,hx-3,y+13,hz-4,.4,6,.4);Rq(0xcccccc,hx-3,y+16.2,hz-4,3.2,.3,3.2,.6,0,0);Bq(wire,hx+3,y+14,hz-6,.15,8,.15);
+  for(const wx of[-12.5,-8.5,-4.5,4.5,8.5,12.5])for(const wy of[7,3.6])Bq(glass,hx+wx,y+wy,cz-14.9,2.2,1.7,.25);
+  Bq(dk,hx,y+2.1,cz-14.85,3.2,3.8,.3);Bq(camo,hx,y+4.5,cz-13.9,6,.35,2.6);Bq(conc,hx,y+.2,cz-14,6,.4,1.6);bx(signM('KOMMANDOZENTRALE','#2a3a1a'),hx,y+8.7,cz-14.85,13,1.8,.3);
+  Bq(0x555555,cx-8,y+.2,cz-10,1,.4,1);Bq(0xbbbbbb,cx-8,y+7,cz-10,.3,14,.3);Bq(0x3a5a2a,cx-6.3,y+12.9,cz-10,3.4,2.2,.12)}
+ // Baracken
+ [[16,0x7a7a62],[36,0x6f7a62]].forEach(([dx,c])=>{const bx0=cx+dx,bz=cz-37;Bq(c,bx0,y+2.5,bz,14,5,8,true);Bq(dg,bx0,y+5.3,bz,14.8,.6,8.8,true);Bq(0x2a3a1a,bx0,y+5.9,bz,12,.6,7);
+  for(const wx of[-5.2,-2.6,2.6,5.2])Bq(glass,bx0+wx,y+3,bz+4.05,1.6,1.4,.2);Bq(dk,bx0,y+1.5,bz+4.05,1.8,3,.2);addCol(bx0,bz,14,8,y+5,null,1e9)});
+ // Hangars, Kontrollturm, Pistenlicht, Windsack
+ for(const sx of[-86,86]){const hx=cx+sx,hz=cz+54;Bq(0x7a7f78,hx,y+4.5,hz,30,9,16,true);
+  [[30.6,16.6],[26,15],[20,14],[12,13]].forEach((s,i)=>Bq(0x5a6058,hx,y+9.6+i,hz,s[0],1.2-(i?.2:0),s[1]));
+  Bq(0x3a3f3a,hx,y+3.6,hz+8.05,20,7.2,.3);Bq(yel,hx,y+7.4,hz+8.05,20.4,.5,.35);Bq(yel,hx,y+.2,hz+8.05,20.4,.4,.35);addCol(hx,hz,30,16,y+9,null,1e9)}
+ {const tx=cx+112,tz=cz+58;Bq(conc,tx,y+9,tz,5,18,5,true);Bq(conc,tx,y+18.4,tz,7.4,.4,7.4);Bq(glass,tx,y+19.8,tz,7,2.4,7);Bq(dg,tx,y+21.4,tz,8,.7,8,true);Bq(wire,tx,y+23.5,tz,.2,4,.2);Nq(0xff3030,0xff2020,tx,y+25.6,tz,.8,.8,.8);addCol(tx,tz,5,5,y+18,null,1e9)}
+ for(let x=-108;x<=108;x+=12){Nq(0xffffcc,0xffee88,cx+x,y+.2,cz+67.3,.5,.4,.5);Nq(0xffffcc,0xffee88,cx+x,y+.2,cz+82.7,.5,.4,.5)}
+ Bq(wh,cx-112,y+3,cz+64,.2,6,.2);Bq(0xff7a1a,cx-111,y+5.6,cz+64,2.4,.7,.7);Bq(wh,cx-111,y+5.6,cz+64,.5,.75,.75);
+ // Landeplatz
+ {const hx=cx+30,hz=cz+22;Bq(0x4a4e52,hx,y+.1,hz,15,.12,15);for(const s of[-7.2,7.2]){Bq(yel,hx,y+.14,hz+s,15,.06,.5);Bq(yel,hx+s,y+.14,hz,.5,.06,15)}
+  Bq(wh,hx-2.6,y+.16,hz,1.2,.06,7);Bq(wh,hx+2.6,y+.16,hz,1.2,.06,7);Bq(wh,hx,y+.16,hz,4,.06,1.2)}
+ // Tanklager, Container, Flutlicht
+ for(const dz of[8,18]){const o=mk(cyl8,Mq(0xb0b4b0),cx-46,y+3,cz+dz,true);o.scale.set(7,6,7);const b2=mk(cyl8,Mq(red),cx-46,y+3.4,cz+dz,false);b2.scale.set(7.1,.8,7.1);addCol(cx-46,cz+dz,7,7,y+6,null,1e9)}
+ Bq(0x777777,cx-46,y+.6,cz+13,.5,.5,5);
+ [[12,0x3a5a7a,0],[18.4,0x7a3a2a,0],[12,0x5a6a3a,2.7]].forEach(([dz,c,up])=>{Bq(c,cx+47,y+1.4+up,cz+dz,2.6,2.6,6,true);if(!up)addCol(cx+47,cz+dz,2.6,6,y+2.8,null,1e9)});
+ for(const sx of[-50,50])for(const sz of[-40,40]){Bq(0x3a3a3a,cx+sx,y+4.5,cz+sz,.3,9,.3);Nq(0xffffee,0xffffaa,cx+sx,y+9.2,cz+sz,2,.8,1.2)}
+}
+{const _bb=buildBase;buildBase=function(ck,cx,cz){const r=_bb.apply(this,arguments);try{basePlus(ck,cx,cz)}catch(e){globalThis.BPERR=e.stack}return r}}
+// ---------- Mafia-Festung am Spawn ----------
+try{
+ const FG=new T.Group();scene.add(FG);PG=FG;curCols=fixed;
+ const sand=0xc9a96a,ds=0x8a6a3a,gold=0xd4a83a,rd=0x9a1020,stn=0xb89a5a;
+ // Zinnen, Goldleiste, Strebepfeiler
+ for(const s of[-50,50])for(let x=14;x<=48;x+=4)for(const m of[-1,1])Bq(sand,m*x,9.8,s,2,1.6,3.4);
+ for(const s of[-50,50])for(let z=-48;z<=48;z+=4)Bq(sand,s,9.8,z,3.4,1.6,2);
+ for(const m of[-1,1])for(const s of[-50,50]){Bq(gold,m*31,8.6,s,38.6,.5,3.3)}
+ Bq(gold,-50,8.6,0,3.3,.5,100.6);Bq(gold,50,8.6,0,3.3,.5,100.6);
+ for(const x of[-40,-32,-24,-16,16,24,32,40])for(const s of[-51.7,51.7])Bq(ds,x,4.8,s,1.6,9.6,1.4);
+ for(let z=-40;z<=40;z+=10)for(const s of[-51.7,51.7])Bq(ds,s,4.8,z,1.4,9.6,1.6);
+ // Tuerme: Dach, Goldringe, Schlitzfenster, Banner
+ for(const [x,z] of[[-50,-50],[50,-50],[-50,50],[50,50]]){const sx=x<0?1:-1,sz=z<0?1:-1;
+  Bq(0x8a1a1a,x,16.5,z,10.4,1,10.4,true);Bq(0x8a1a1a,x,17.6,z,7.5,1.2,7.5);Bq(0x8a1a1a,x,18.8,z,4.5,1.2,4.5);Bq(gold,x,20.7,z,.5,1.6,.5);
+  Bq(gold,x,10,z,9.4,.5,9.4);Bq(gold,x,15.6,z,9.6,.6,9.6);
+  for(const wy of[6,12]){Bq(0x2a1a10,x+sx*4.52,wy,z,.2,2.6,.9);Bq(0x2a1a10,x,wy,z+sz*4.52,.9,2.6,.2)}
+  Bq(rd,x+sx*4.7,8.5,z,.2,5,2.6);Bq(gold,x+sx*4.72,11,z,.22,.4,2.8)}
+ // Tor: Pfeiler, Kappen, Schild beidseitig, Fackeln
+ for(const sx of[-10,10]){Bq(ds,sx,6,50,4,12,4,true);Bq(gold,sx,12.5,50,4.8,1,4.8);Bq(gold,sx,13.7,50,1.4,1.4,1.4);Nq(0xffa030,0xff8010,sx,8,52.3,.7,1.1,.7);addCol(sx,50,4,4,12,null,1e9)}
+ bx(signM('MAFIA-FESTUNG','#5a1010'),0,12,50.45,15.6,2.8,.5);{const s2=bx(signM('MAFIA-FESTUNG','#5a1010'),0,12,49.55,15.6,2.8,.5);s2.rotation.y=PI}
+ // Platz, Teppich, Brunnen, Baenke, Laternen
+ Bq(stn,0,.04,0,26,.06,26);Bq(0xe0c890,0,.07,0,18,.06,18);Bq(rd,0,.07,31,4.2,.06,38);Bq(gold,-2.3,.08,31,.35,.06,38);Bq(gold,2.3,.08,31,.35,.06,38);
+ {let o=mk(cyl8,Mq(0xcfc3a5),0,.7,0,true);o.scale.set(9.6,1.4,9.6);o=mk(cyl8,Mq(0x3a9ad8),0,1.45,0,false);o.scale.set(8.6,.1,8.6);Bq(0xcfc3a5,0,2.2,0,1.8,2.4,1.8);o=mk(cyl8,Mq(0xcfc3a5),0,3.5,0,false);o.scale.set(4,.5,4);Bq(0x7fd0ff,0,4.4,0,.4,2,.4);Bq(gold,0,5.6,0,1,1,1);addCol(0,0,9.6,9.6,1.4,null,1e9)}
+ for(const z of[-8.5,8.5]){const b=z<0?-1:1;Bq(0x7a4a2a,0,.55,z,4,.35,1.2);Bq(0x7a4a2a,0,1.1,z+.5*b,4,1,.25);Bq(0x3a3a3a,-1.6,.25,z,.4,.5,1);Bq(0x3a3a3a,1.6,.25,z,.4,.5,1)}
+ for(const lx of[-12.5,12.5])for(const lz of[-12.5,12.5]){Bq(0x3a3a3a,lx,2.6,lz,.3,5.2,.3);Nq(0xffffcc,0xffee88,lx,5.5,lz,1,.8,1)}
+ // Palmen
+ for(const [x,z,h] of[[-9,13,8],[9,13,7],[-9,-13,8],[9,-13,7],[-45,-8,8],[-45,12,9],[45,-8,9],[45,12,8],[-45,32,8],[45,32,8],[-20,14,7],[18,14,7]])palm(x,z,h,0);
+ // Landeplatz
+ Bq(0x555a60,30,.08,15,16,.1,16);for(const s of[-7.5,7.5]){Bq(0xe8c030,30,.14,15+s,16,.06,.5);Bq(0xe8c030,30+s,.14,15,.5,.06,16)}Bq(0xffffff,27.4,.16,15,1.2,.06,7);Bq(0xffffff,32.6,.16,15,1.2,.06,7);Bq(0xffffff,30,.16,15,4,.06,1.2);
+ // Sandsaecke am Tor, Fackeln + Banner an den Innenwaenden
+ for(const m of[-1,1]){Bq(0xb09a6a,m*17,.4,46,5,.8,1.3);Bq(0xa8926a,m*17,1.2,46,4.4,.8,1.3);Bq(0xb09a6a,m*19.2,.4,44.6,1.3,.8,3.2);Bq(0xa8926a,m*19.2,1.2,44.6,1.3,.8,2.8)}
+ for(const m of[-1,1]){for(const z of[-40,-24,-8,8,24,40])Nq(0xffa030,0xff8010,m*48.3,5.6,z,.5,.9,.5);for(const z of[-32,-16,0,16,32]){Bq(rd,m*48.4,5,z,.2,4.4,2.2);Bq(gold,m*48.4,7.3,z,.24,.35,2.4)}}
+ PG=scene;curCols=null;
+ try{batchStatic({g:FG,cols:fixed,bat:0,geo:[]})}catch(e){globalThis.FGERR=e.stack}
+}catch(e){globalThis.FGERR=e.stack;try{PG=scene;curCols=null}catch(e2){}}
+}
 // ===== V340: Bodenhöhe exakt wie das sichtbare Gelände-Gitter =====
 const __mHc=new Map();let __cq,__ce;try{__cq=new T.Quaternion();__ce=new T.Euler()}catch(e){}
 
