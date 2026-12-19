@@ -154,7 +154,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <div class="ov" id="bm"><div><h2>🗺 Karte</h2><canvas id="bmc" width="560" height="560" style="width:100%;max-width:560px;border:2px solid #fff;cursor:crosshair"></canvas><p style="font-size:13px">Klick auf die Karte = Navi-Ziel (blaue Linie auf der Minimap). 🚓 Polizei · 🚗 Garage · 🔫 Waffen · 🏦 Bank · 🛒 Laden · ⛽ Tankstelle · 🏰 Mafia-Basis · BASIS = Militär</p><button id="bmP">＋ Zoom</button> <button id="bmM">－ Zoom</button> <button id="bmClose">Schließen</button></div></div>
 <div id="rot"><i>📱</i>Bitte das Handy quer halten<br><small style="font-size:14px;opacity:.8">Blockcity VI läuft nur im Querformat</small></div><div id="jz"></div><div id="jb"><div id="jk"></div></div><div id="pad"><div><b id="bg">▲</b><b id="bb">▼</b><b id="bj">⬆</b><b id="bl">◀</b><b id="br">▶</b><b id="bsp">🏃</b></div><div><b id="bs">🔫</b><b id="bf">💣</b><b id="be">🚪</b><b id="bq">🔄</b><b id="bn">🚀</b><b id="bd">🌀</b><b id="bk">🎯</b></div></div>
 <div id="title"><button id="pnBtn" onclick="globalThis.__pnOpen&&globalThis.__pnOpen()" style="position:fixed;right:10px;bottom:28px;z-index:7;padding:5px 12px;border:0;border-radius:14px;background:#2a5bd7;color:#fff;font:bold 12px sans-serif;cursor:pointer">📝 Patchnotes</button>
-<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V399</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
+<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V400</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
@@ -5167,7 +5167,7 @@ try{const gx=-26,gz=-22,sh=[['sports',-9],['sedan',0],['pickup',9]];
  try{if(skin)setSkin(mkKind(curId,curCol))}catch(e){}
 }catch(e){}
 // ===== Patchnotes (Katalog-Stil). Inhalt zwischen den PN-Markierungen wird bei jedem Update ersetzt =====
-{/*PN*/const PN={v:'V399',items:[{t:'add',n:'Legendäres Luftschiff Aurelius',d:'Neues Luftschiff in Legendär: schwarzer Rumpf mit goldenen Streifen, 30 % größer als der Imperator, für $1.800.000. Die Seltenheiten der Luftschiffe stehen jetzt fest: Möwe Ungewöhnlich, Wolke Selten, Imperator Episch, Aurelius Legendär.'}]};/*/PN*/
+{/*PN*/const PN={v:'V400',items:[{t:'add',n:'Legendäres Boot: Mega-Yacht Poseidon',d:'Neue Mega-Yacht in Legendär für $2.500.000: schwarzer Rumpf mit goldenen Streifen, drei Decks mit Fensterbändern, Brücke mit Radar, zwei Schornsteine, Hubschrauberlandeplatz am Heck und Pool mit Liegen am Bug. Sie liegt nach dem Kauf im Hafen und wird gespeichert.',img:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAACWCAMAAACYXqEeAAAAYFBMVEX09PTv0nLlz3vezYDczILazITWyof61mj21Gv01G3yy0nUrzfQyI3Lx5HExZezv6alu7GduLmMs8eBsNF5rdhxq95vquBuquE1xv+gi00oZKpcVDsjNk0pKy8jJi0VFRpbUiBpAAAEvklEQVR4Xu3c63aiMBiF4YocYgty1G9Oxfu/y1kkgMrgJLKBhe1+f7SWkiDPBLFdXfMmDOoNGs0IiMYVCEZAMAKCERCMgGBXQGWdaXyPKBaRJBodXXpnEa+4fq+dIm22REGwv/mWrsz0J/tz2Uw4oPLOct4/OOUkl7wB7mp305+USLEfh3hdwCoJ/EKq2E8O7WNRqe/lepOScu+l/fYkDbVDUkhxVHdD9X56RXnnfWlGxUFYtZOlUTOyUTpUoR9Wmefl5sii2iPp7e3um26wAo+FlJ4kmeRR+1iiVMpdv6na9dtzqTRgnkqaq8HQamdOOzkmcmy+SjLJju1k1xUYNJuTQ1Um5sii2iPp7d3uW24AuAuCYHfeneQUtY8lqprTMpuq7HjdfjbnpSpfwkrdDdX7pUEuUkZlO+ok56qdzABGgR+Xzby7JM67o6n6/bP+jPTH9zr6rGtV67aKOAQ8ybmQgwHUj/XJqnZTmJXasttuXsr8MjTE/VC9X+sr/aj2slXXFSj6H2YnRZx0s9ZKAzYf3zXeawHGmeShxHlzCZvHLaDZdKjK2+3mEpY0SUXdDdX79YBmVC5Zs5ueUDWrVxM3l2rsn06H7mj1z9/170h//PlagNF+vz+WoR+UUvr+8SDmcXvOpe+nSlIvOZyu281NRIqoENXubobq/XpAMyrw46oDDLubSDMqrFLPy/pZzZHK0P/47HbfcqNvpJv7qj/tWQNDh233de+2UcDCD4PhW1zHgKFfCHAbvfAK3EYEBCMgGAHBCAhGQDACghEQjIBgBAQjIBgBwQgIRkAwAoIR0L2Psep6dPOH+7RrNPob6dUjIBgBwcav1QeBx5q5bVzCIm+uzXz+cFt5Qq5+W3m+fes9IfMnLl3DL/+4Bi+ZmSMgGAHBCAhGQDACgm0FkG9jrP3/bQwBrREQjIBgBAQj4KSuN4d7wOGXeJOeHt7SxyUgGAHBCAhGQDD85uAa+ESntvRxXX/RjDdVAIyAYAQEIyAYAcEICLY0oOubEDwQYmpLHxeHcW2qANjSx3U9fTwQYmpLHxeHcW2qANjSx3U9fTwQYmpLHxeHcW2qANicx3U91ZUDhSzNOf3KMK7ZCLDmnN71jFYOA7I15/Qrw7hmI8Cac3rXM1o5DMjWnNOvDOOajQBrzunx3yovEgZki4BgBAQjIBgBwQgIRkCwOQFd35itHChkac7pV4ZxzUaANef0rme0chiQrTmnXxnGNRsB1pzTu57Ryon8sDdZ8SnA+z9zftDKPPY2CfjeNC5oP6OVIyAYAcE2Ani5XC6v+Rp4udjvISvcRBrAL9jku2+X8134C+L1IYoEbJuKSMCbpiAScNiTigQc6wlEAj7MTdEZ8Kn/oe71esBoRySgafKVTMCHgPbV10TAB4BufE8AfuWfRP7NlU/k7Zdj3wnQkURHwH96ho+AIB8BBz23+ngJw3xcgbc9v/wIeNMkPq7Arol8BDRN5iMgyEdAaPXxJgLzffcVCLz2dX3nn4Vn4HtiBbLxnFcgI+AicQWCERCMgGAEBCMgGAHBCAhGQDACghEQjIBgBAQjIBgBwQgIRkAwAoIREIyAYAQEIyAYAcEICEZAMAKCERCMgGAEBPsLO0eOVhQhd8IAAAAASUVORK5CYII='}]};/*/PN*/
  const TY={add:['➕','Hinzugefügt',['#0a7a2a','#06301a','#7dff9a']],chg:['🔧','Geändert',['#a8780a','#3a2a06','#ffd23a']],rem:['➖','Entfernt',['#a82a2a','#3a0a0a','#ff7a7a']]};
  const open=()=>{try{if(document.getElementById('pnOv'))return;
   const dv=document.createElement('div');dv.id='pnOv';dv.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99996;background:#000c;display:flex;align-items:center;justify-content:center;padding:10px';
@@ -5870,6 +5870,26 @@ function modelIcon(id,col){const k=KD[id];if(!k)return null;const m=mkKind(id,co
 globalThis.__modelIcon=modelIcon;
 {const _vi=vIcon;vIcon=function(id,col){try{const u=modelIcon(id,col);if(u)return u}catch(e){globalThis.MIERR=e.stack}return _vi.apply(this,arguments)}}
 try{for(const q in VIC)delete VIC[q]}catch(e){}
+}
+// ===== V400: Legendäres Boot – Mega-Yacht Poseidon =====
+{
+KD.lgy={n:'Legendäre Mega-Yacht Poseidon',cls:'Boot',gc:'Boot',price:2500000,tier:3,rar:4,t:'s',max:28,acc:7,turn:.8,rw:4,lg:1,c0:0x15151a};
+try{PROF.lgy=PROF.yacht||PROF.boat}catch(e){}
+function buildMega(){const g=new T.Group(),a=adder(g),hm=M(0x15151a),gd=M(0xd4af37),wh=M(0xf4f4f4),dk=M(0x23262d),ye=M(0xf5c518);
+ a(box,hm,0,.7,0,4.4,1.6,15);a(box,hm,0,.7,8.3,3.2,1.6,2.2);a(box,hm,0,.7,9.5,1.5,1.6,1.2);
+ a(box,gd,0,1.0,0,4.46,.12,15.1);a(box,gd,0,1.0,8.3,3.26,.12,2.3);a(box,gd,0,1.0,9.5,1.56,.12,1.3);
+ a(box,gd,0,1.62,0,4.5,.08,15.1);a(box,gd,0,1.62,8.3,3.3,.08,2.3);
+ a(box,wh,0,2.4,.4,3.6,1.5,7);a(box,glassM,0,2.5,.4,3.66,.5,6.6);a(box,gd,0,3.18,.4,3.7,.08,7.1);
+ a(box,wh,0,3.7,-.4,3,1.1,5);a(box,glassM,0,3.75,-.4,3.06,.45,4.6);a(box,gd,0,4.28,-.4,3.1,.08,5.1);
+ a(box,wh,0,4.85,.6,2.4,1.1,2.4);a(box,glassM,0,4.95,1.85,2.2,.5,.08);a(box,glassM,0,4.95,.6,2.46,.45,2);a(box,gd,0,5.45,.6,2.6,.1,2.6);
+ a(box,dk,0,6.6,0,.15,2.2,.15);a(box,dk,0,7.7,0,1.6,.1,.3);a(box,Mf(0xff2020,0xff0000),0,7.85,0,.2,.2,.2);
+ for(const z of[-2.4,-1.2]){a(box,dk,0,4.95,z,.9,1.4,.9);a(box,gd,0,5.55,z,.95,.18,.95)}
+ a(box,dk,0,1.72,-6,3.7,.14,3.6);a(box,gd,0,1.8,-6,3.7,.04,3.7);for(const sx of[-.55,.55])a(box,ye,sx,1.83,-6,.2,.02,1.6);a(box,ye,0,1.83,-6,.9,.02,.2);
+ a(box,M(0x35c6ff),0,1.68,5.7,2.2,.06,1.8);a(box,gd,0,1.66,5.7,2.5,.04,2.1);
+ for(const sx of[-1.4,1.4])a(box,wh,sx,1.78,4.2,.7,.2,1.6);
+ for(const sx of[-1,1])a(box,Mf(sx<0?0xff2020:0x20ff40,sx<0?0xff0000:0x00ff30),sx*1.55,1.4,8.8,.2,.2,.2);
+ g.userData={wheels:[],bw:2.2,bl:15};return g}
+{const _mk=mkKind;mkKind=function(id,c){const k=KD[id];if(k&&k.lg)return buildMega();return _mk.apply(this,arguments)}}
 }
 // ===== V340: Bodenhöhe exakt wie das sichtbare Gelände-Gitter =====
 const __mHc=new Map();let __cq,__ce;try{__cq=new T.Quaternion();__ce=new T.Euler()}catch(e){}
