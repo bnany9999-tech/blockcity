@@ -166,7 +166,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <div class="ov" id="bm"><div><h2>🗺 Karte</h2><canvas id="bmc" width="560" height="560" style="width:100%;max-width:560px;border:2px solid #fff;cursor:crosshair"></canvas><p style="font-size:13px">Klick auf die Karte = Navi-Ziel (blaue Linie auf der Minimap). 🚓 Polizei · 🚗 Garage · 🔫 Waffen · 🏦 Bank · 🛒 Laden · ⛽ Tankstelle · 🏰 Mafia-Basis · BASIS = Militär</p><button id="bmP">＋ Zoom</button> <button id="bmM">－ Zoom</button> <button id="bmClose">Schließen</button></div></div>
 <div id="rot"><i>📱</i>Bitte das Handy quer halten<br><small style="font-size:14px;opacity:.8">Blockcity VI läuft nur im Querformat</small></div><div id="jz"></div><div id="jb"><div id="jk"></div></div><div id="pad"><div><b id="bg">▲</b><b id="bb">▼</b><b id="bj">⬆</b><b id="bl">◀</b><b id="br">▶</b><b id="bsp">🏃</b></div><div><b id="bs">🔫</b><b id="bf">💣</b><b id="be">🚪</b><b id="bq">🔄</b><b id="bn">🚀</b><b id="bd">🌀</b><b id="bk">🎯</b></div></div>
 <div id="title"><button id="pnBtn" onclick="globalThis.__pnOpen&&globalThis.__pnOpen()" style="position:fixed;right:10px;bottom:28px;z-index:7;padding:5px 12px;border:0;border-radius:14px;background:#2a5bd7;color:#fff;font:bold 12px sans-serif;cursor:pointer">📝 Patchnotes</button>
-<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V475</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
+<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V476</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
@@ -290,7 +290,7 @@ function colAt(x,z,r,y){const ci=Math.floor(x/CH),cj=Math.floor(z/CH),ok=b=>!b.d
  for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){const c=chunks.get((ci+di)+','+(cj+dj));if(c)for(const b of c.cols)if(ok(b))return b}
  for(const b of fixed)if(ok(b))return b;return null}
 function hitB(x,y,z){const b=colAt(x,z,0);return b&&y<b.top&&(b.base===undefined||y>b.base)?b:null}
-const cols=[0xe74c3c,0x3498db,0xf1c40f,0x9b59b6,0x2ecc71,0xecf0f1,0xe67e22];
+const cols=[0xff7aa8,0x5ad1e6,0xffd86b,0xb89cff,0x6fe3b0,0xfff0c9,0xffa56b];
 // ===== Chunks =====
 let curCols=null;
 function addCol(x,z,w,d,top,m,hp,base){const b={x,z,w,d,top,m,hp:hp||60+top*2,dead:0,t:0,h:top,base};curCols.push(b);return b}
@@ -2731,13 +2731,13 @@ function itemShop(l){const items=SHI[l.type]||[],cats=[...new Set(items.map(i=>i
 {const _oi=openShop;openShop=function(l){if(l&&(l.type==='super'||l.type==='club')){itemShop(l);return}return _oi.apply(this,arguments)}}
 apOpen=function(l){const clothes=l.type==='clothes';apPend=Object.assign({},AP);const cats=clothes?[['top','Oberteil-Farbe',TOPC,0],['tt','Oberteil-Art',TTS,1],['pants','Hosen-Farbe',PANTC,0],['pt','Hosen-Art',PTS,1],['acc','Accessoire',ACCS,1]]:[['style','Frisur',STYLES,1],['hair','Haarfarbe',HAIRC,0]];let tab=cats[0][0];
  const keys=clothes?['top','tt','pants','pt','acc']:['style','hair'],cost=()=>keys.reduce((s,k)=>s+(apPend[k]!==AP[k]?itemPrice(k,apPend[k]):0),0);
- const R=()=>{const r=shRoot(clothes?'KLAMOTTEN':'FRISEUR');shTop(r,cats.map(c=>[c[0],c[1]]),tab,t=>{tab=t;R()});const body=shBody(r),cat=cats.find(c=>c[0]===tab),gr=shGrid();
+ const R=()=>{const r=shRoot(clothes?'KLAMOTTEN':'FRISEUR');try{r.root.style.background='linear-gradient(160deg,#c43a86,#6a3fc0 55%,#1f7fa8)';r.root.style.borderColor='#fff8'}catch(e){}shTop(r,cats.map(c=>[c[0],c[1]]),tab,t=>{tab=t;R()});const body=shBody(r),cat=cats.find(c=>c[0]===tab),gr=shGrid();
   for(const e of cat[2]){const val=cat[3]?e[0]:e,txt=cat[3]?e[1]:'',cur=AP[tab]===val,sl=apPend[tab]===val,d=document.createElement('div');
-   d.style.cssText='position:relative;border-radius:6px;cursor:pointer;overflow:hidden;border:3px solid '+(sl?'#fff':'transparent')+';box-sizing:border-box;background:'+(cat[3]?'linear-gradient(160deg,#4a5068,#23263a)':'#'+('000000'+val.toString(16)).slice(-6));
+   d.style.cssText='position:relative;border-radius:6px;cursor:pointer;overflow:hidden;border:3px solid '+(sl?'#fff':'transparent')+';box-sizing:border-box;background:'+(cat[3]?'linear-gradient(160deg,#7a5cd6,#d94a8c)':'#'+('000000'+val.toString(16)).slice(-6));
    d.innerHTML=(cat[3]?'<div style="position:absolute;left:0;right:0;top:30px;text-align:center;font:bold 13px sans-serif;color:#fff">'+txt+'</div>':'')+'<span style="position:absolute;right:3px;top:2px;background:'+(cur?'#2a6fd0':'#1a8f2e')+';color:#fff;font:bold 10px sans-serif;padding:1px 5px;border-radius:8px">'+(cur?'✓ getragen':'$'+itemPrice(tab,val))+'</span>'+shBadge(tab,val);
    d.onclick=()=>{apPend[tab]=val;R()};gr.appendChild(d)}
-  body.appendChild(gr);const dp=document.createElement('div');dp.style.cssText='border-radius:8px;padding:8px;overflow:hidden;background:linear-gradient(170deg,#4a5068,#0008);border:2px solid #7fb4ff55;display:flex;flex-direction:column;align-items:center';
-  const cv=document.createElement('canvas');cv.width=140;cv.height=190;cv.style.cssText='background:#2a3047;border:2px solid #fff;border-radius:6px;max-height:42vh;width:auto';dp.appendChild(cv);try{apDraw(cv,apPend)}catch(e){}
+  body.appendChild(gr);const dp=document.createElement('div');dp.style.cssText='border-radius:8px;padding:8px;overflow:hidden;background:linear-gradient(170deg,#ff9ec6aa,#6a3fc0cc);border:2px solid #fff8;display:flex;flex-direction:column;align-items:center';
+  const cv=document.createElement('canvas');cv.width=140;cv.height=190;cv.style.cssText='background:linear-gradient(160deg,#ffd9e8,#cfe9ff);border:2px solid #ff4fa3;border-radius:6px;max-height:42vh;width:auto';dp.appendChild(cv);try{apDraw(cv,apPend)}catch(e){}
   const c=cost(),info=document.createElement('div');info.style.cssText='margin:8px 0;font-weight:700;text-align:center;white-space:pre-line';info.textContent=(c?'Gesamt: $'+c:'Keine Änderung')+(clothes?'\n🛡 Max-Schild: '+shieldOf(AP)+(shieldOf(apPend)!==shieldOf(AP)?' → '+shieldOf(apPend):''):'');dp.appendChild(info);
   const pay=document.createElement('button');pay.textContent=c?'KAUFEN & ANZIEHEN  $'+c:'Nichts geändert';pay.disabled=!c;pay.style.cssText='width:100%;padding:9px;font:bold 14px sans-serif;border:0;border-radius:6px;cursor:pointer;color:#fff;background:'+(c&&money>=c?'#1a8f2e':'#555');
   pay.onclick=()=>{const c2=cost();if(!c2)return;if(money<c2){story('Nicht genug Geld!');return}money-=c2;AP=Object.assign({},AP,Object.fromEntries(keys.map(k=>[k,apPend[k]])));apSave();try{shieldBought()}catch(e){}try{applyAP(me,AP);if(!onFoot&&skin&&skin.userData&&skin.userData.rider)applyAP(skin.userData.rider,AP)}catch(e){}story(clothes?'Neue Klamotten – sieht gut aus!':'Frisch frisiert!',4);try{if(SND.ctx){tn(1568,.2,.12,'sine');tn(2093,.3,.1,'sine',null,.1)}}catch(e){}R()};dp.appendChild(pay);
@@ -3105,34 +3105,34 @@ APRICE.tt=40;APRICE.pt=35;
   case'kranz':hx(-.23,2.1,0,.06,.16,.44);hx(.23,2.1,0,.06,.16,.44);hx(0,2.1,-.23,.44,.16,.06);break;
   case'pilz':hx(0,2.28,0,.56,.2,.56);break;default:break}
  switch(ap.acc){
-  case'cowboy':add(am(0x8a5a2a),0,2.27,0,.9,.05,.9);add(am(0x8a5a2a),0,2.4,0,.46,.2,.46);add(am(0x5a3a1a),0,2.32,0,.48,.05,.48);break;
+  case'cowboy':add(am(0xffc79a),0,2.27,0,.9,.05,.9);add(am(0xffc79a),0,2.4,0,.46,.2,.46);add(am(0xff4fa3),0,2.32,0,.48,.05,.48);break;
   case'crown':add(am(0xffd21f),0,2.34,0,.5,.1,.5);for(const [x,z] of[[-.2,-.2],[.2,-.2],[-.2,.2],[.2,.2]])add(am(0xffd21f),x,2.44,z,.08,.12,.08);break;
-  case'headset':add(am(0x222222),0,2.28,0,.5,.05,.08);for(const s of[-1,1])add(am(0x222222),s*.23,2.0,0,.08,.2,.2);add(am(0x222222),.2,1.9,.22,.04,.04,.2);break;
-  case'mask':add(am(0xf4f4f4),0,1.9,.22,.4,.16,.05);break;
-  case'scarf':add(am(0xd33a2c),0,1.78,0,.5,.14,.4);add(am(0xd33a2c),.15,1.55,.2,.14,.4,.05);break;
-  case'tophat':add(am(0x111111),0,2.45,0,.4,.4,.4);add(am(0x111111),0,2.26,0,.62,.04,.62);add(am(0xb02a2a),0,2.3,0,.42,.05,.42);break;
-  case'pirate':add(am(0x111111),0,2.34,0,.62,.12,.4);add(am(0x111111),0,2.42,0,.3,.1,.3);add(am(0xf4f4f4),0,2.36,.21,.08,.06,.02);break;
-  case'bandana':add(am(0xd33a2c),0,2.24,0,.48,.1,.48);add(am(0xd33a2c),0,2.2,-.27,.14,.16,.06);break;
-  case'goggles':add(am(0x333333),0,2.1,0,.48,.08,.48);for(const s of[-1,1])add(am(0x35e8ff),s*.1,2.1,.24,.16,.12,.05);break;default:break}
+  case'headset':add(am(0x2b3a5c),0,2.28,0,.5,.05,.08);for(const s of[-1,1])add(am(0x2b3a5c),s*.23,2.0,0,.08,.2,.2);add(am(0x2b3a5c),.2,1.9,.22,.04,.04,.2);break;
+  case'mask':add(am(0xfff0c9),0,1.9,.22,.4,.16,.05);break;
+  case'scarf':add(am(0xff4fa3),0,1.78,0,.5,.14,.4);add(am(0xff4fa3),.15,1.55,.2,.14,.4,.05);break;
+  case'tophat':add(am(0x2b2350),0,2.45,0,.4,.4,.4);add(am(0x2b2350),0,2.26,0,.62,.04,.62);add(am(0xff4fa3),0,2.3,0,.42,.05,.42);break;
+  case'pirate':add(am(0x2b2350),0,2.34,0,.62,.12,.4);add(am(0x2b2350),0,2.42,0,.3,.1,.3);add(am(0xfff0c9),0,2.36,.21,.08,.06,.02);break;
+  case'bandana':add(am(0x1fe0d0),0,2.24,0,.48,.1,.48);add(am(0x1fe0d0),0,2.2,-.27,.14,.16,.06);break;
+  case'goggles':add(am(0x2b3a5c),0,2.1,0,.48,.08,.48);for(const s of[-1,1])add(neonMat(0x39e6ff),s*.1,2.1,.24,.16,.12,.05);break;default:break}
  switch(ap.tt){
   case'hoodie':add(am(dk(ap.top)),0,1.82,-.2,.5,.3,.22);add(am(dk(ap.top)),0,1.05,.19,.4,.2,.04);break;
-  case'jacke':add(am(lt(ap.top)),0,1.8,.05,.62,.1,.38);add(am(0xf2f2f2),0,1.3,.19,.05,.95,.03);break;
+  case'jacke':add(am(lt(ap.top)),0,1.8,.05,.62,.1,.38);add(am(0xfff0c9),0,1.3,.19,.05,.95,.03);break;
   case'weste':for(const s of[-1,1])add(am(dk(ap.top)),s*.2,1.3,.18,.18,.9,.03);break;
-  case'umhang':add(am(dk(ap.top)),0,1.2,-.22,.66,1.1,.06);add(am(0xffd21f),0,1.78,.14,.1,.08,.06);break;
-  case'rucksack':add(am(0x6a4a30),0,1.35,-.3,.4,.6,.2);for(const s of[-1,1])add(am(0x3a2a1a),s*.2,1.5,.18,.06,.5,.04);break;
-  case'panzer':for(const s of[-1,1])add(am(0x8a8f96),s*.4,1.8,0,.26,.14,.4);add(am(0x8a8f96),0,1.35,.19,.5,.5,.04);break;default:break}
+  case'umhang':add(am(dk(ap.top)),0,1.2,-.22,.66,1.1,.06);add(neonMat(0xffa927),0,1.78,.14,.1,.08,.06);break;
+  case'rucksack':add(am(0xff7aa8),0,1.35,-.3,.4,.6,.2);for(const s of[-1,1])add(am(0x2b2350),s*.2,1.5,.18,.06,.5,.04);break;
+  case'panzer':for(const s of[-1,1])add(am(0xb9c3ff),s*.4,1.8,0,.26,.14,.4);add(am(0xb9c3ff),0,1.35,.19,.5,.5,.04);break;default:break}
  const lg=u.legs;
  switch(ap.pt){
-  case'gurt':add(am(0x3a2a1a),0,.82,0,.62,.1,.38);add(am(0xffd21f),0,.82,.2,.1,.08,.03);break;
+  case'gurt':add(am(0x2b2350),0,.82,0,.62,.1,.38);add(am(0xffa927),0,.82,.2,.1,.08,.03);break;
   case'cargo':lg.forEach((l,i)=>add(am(dk(ap.pants)),(i?1:-1)*.15,-.3,0,.06,.28,.2,l));break;
-  case'knie':lg.forEach(l=>add(am(0x2a2a2a),0,-.5,.15,.22,.14,.06,l));break;
-  case'stiefel':lg.forEach(l=>add(am(0x3a2a1a),0,-.74,.02,.29,.22,.32,l));break;default:break}
+  case'knie':lg.forEach(l=>add(am(0x2b3a5c),0,-.5,.15,.22,.14,.06,l));break;
+  case'stiefel':lg.forEach(l=>add(am(0x3a2a6a),0,-.74,.02,.29,.22,.32,l));break;default:break}
  }catch(e){}}}
 {const _ad=apDraw;apDraw=function(cv,a){_ad.apply(this,arguments);try{const g=cv.getContext('2d');if(!g)return;const h=c=>'#'+('000000'+c.toString(16)).slice(-6),R=(c,x,y,w,hh)=>{g.fillStyle=c;g.fillRect(x,y,w,hh)},H=h(a.hair);
  switch(a.style){case'bob':R(H,48,16,44,18);R(H,42,18,8,40);R(H,90,18,8,40);break;case'pony':R(H,48,16,44,18);R(H,92,10,10,44);break;case'locken':R(H,40,8,60,26);R(H,36,24,10,34);R(H,94,24,10,34);break;case'seiten':R(H,48,16,44,18);R(H,50,30,34,8);break;case'mullet':R(H,48,16,44,18);R(H,44,30,52,48);break;case'flat':R(H,48,6,44,26);break;case'cornrows':R(H,48,20,44,8);R('#00000055',56,20,3,8);R('#00000055',68,20,3,8);R('#00000055',80,20,3,8);break;case'tolle':R(H,48,16,44,18);R(H,50,0,44,18);break;case'zoepfe':R(H,48,16,44,18);R(H,36,22,10,44);R(H,94,22,10,44);break;case'spikes':R(H,48,18,44,12);for(let k=0;k<5;k++)R(H,50+k*9,4,6,16);break;case'kranz':R(H,42,26,8,20);R(H,90,26,8,20);R(H,48,40,44,6);break;case'pilz':R(H,44,12,52,24);break;default:break}
- switch(a.acc){case'cowboy':R('#8a5a2a',34,16,72,6);R('#8a5a2a',52,4,36,14);break;case'crown':R('#ffd21f',48,10,44,10);for(let k=0;k<4;k++)R('#ffd21f',50+k*12,2,6,10);break;case'headset':R('#222',46,18,48,5);R('#222',42,30,8,16);R('#222',90,30,8,16);break;case'mask':R('#f4f4f4',54,44,32,12);break;case'scarf':R('#d33a2c',46,56,48,12);break;case'tophat':R('#111',52,-4,36,26);R('#111',42,18,56,5);break;case'pirate':R('#111',42,8,56,12);R('#111',54,2,32,8);break;case'bandana':R('#d33a2c',46,16,48,10);break;case'goggles':R('#333',46,24,48,6);R('#35e8ff',54,24,14,8);R('#35e8ff',72,24,14,8);break;default:break}
- const T2=h(a.top);switch(a.tt){case'hoodie':R(h(a.top)+'cc',50,58,40,10);R('#0005',58,98,24,12);break;case'jacke':R('#f2f2f2',68,64,4,70);R('#ffffff66',44,64,52,8);break;case'weste':R('#0006',44,64,10,70);R('#0006',86,64,10,70);break;case'umhang':R('#0006',40,64,60,78);break;case'rucksack':R('#6a4a30',92,72,16,34);break;case'panzer':R('#8a8f96',24,62,18,10);R('#8a8f96',98,62,18,10);R('#8a8f96',52,80,36,30);break;default:break}
- switch(a.pt){case'gurt':R('#3a2a1a',46,128,48,6);R('#ffd21f',66,128,8,6);break;case'cargo':R('#0005',46,146,6,16);R('#0005',88,146,6,16);break;case'knie':R('#2a2a2a',48,160,18,8);R('#2a2a2a',74,160,18,8);break;case'stiefel':R('#3a2a1a',46,176,22,12);R('#3a2a1a',72,176,22,12);break;default:break}}catch(e){}}}
+ switch(a.acc){case'cowboy':R('#ffc79a',34,16,72,6);R('#ffc79a',52,4,36,14);break;case'crown':R('#ffd21f',48,10,44,10);for(let k=0;k<4;k++)R('#ffd21f',50+k*12,2,6,10);break;case'headset':R('#2b3a5c',46,18,48,5);R('#2b3a5c',42,30,8,16);R('#2b3a5c',90,30,8,16);break;case'mask':R('#fff0c9',54,44,32,12);break;case'scarf':R('#ff4fa3',46,56,48,12);break;case'tophat':R('#2b2350',52,-4,36,26);R('#2b2350',42,18,56,5);break;case'pirate':R('#2b2350',42,8,56,12);R('#2b2350',54,2,32,8);break;case'bandana':R('#1fe0d0',46,16,48,10);break;case'goggles':R('#2b3a5c',46,24,48,6);R('#39e6ff',54,24,14,8);R('#39e6ff',72,24,14,8);break;default:break}
+ const T2=h(a.top);switch(a.tt){case'hoodie':R(h(a.top)+'cc',50,58,40,10);R('#0005',58,98,24,12);break;case'jacke':R('#fff0c9',68,64,4,70);R('#ffffff66',44,64,52,8);break;case'weste':R('#0006',44,64,10,70);R('#0006',86,64,10,70);break;case'umhang':R('#0006',40,64,60,78);break;case'rucksack':R('#ff7aa8',92,72,16,34);break;case'panzer':R('#b9c3ff',24,62,18,10);R('#b9c3ff',98,62,18,10);R('#b9c3ff',52,80,36,30);break;default:break}
+ switch(a.pt){case'gurt':R('#2b2350',46,128,48,6);R('#ffa927',66,128,8,6);break;case'cargo':R('#0005',46,146,6,16);R('#0005',88,146,6,16);break;case'knie':R('#2b3a5c',48,160,18,8);R('#2b3a5c',74,160,18,8);break;case'stiefel':R('#3a2a6a',46,176,22,12);R('#3a2a6a',72,176,22,12);break;default:break}}catch(e){}}}
 
 let AP={top:0xff8a1a,pants:0x2c3e50,hair:0x222222,style:'kurz',acc:'none',tt:'none',pt:'none'};
 try{const o=JSON.parse(localStorage.getItem('bc6ap')||'null');if(o&&typeof o.top==='number'&&typeof o.pants==='number'&&typeof o.hair==='number'&&STYLES.some(s=>s[0]===o.style)&&ACCS.some(s=>s[0]===o.acc))AP={top:o.top&0xffffff,pants:o.pants&0xffffff,hair:o.hair&0xffffff,style:o.style,acc:o.acc,tt:TTS.some(q=>q[0]===o.tt)?o.tt:'none',pt:PTS.some(q=>q[0]===o.pt)?o.pt:'none'}}catch(e){}
@@ -3154,10 +3154,10 @@ function applyAP(g,ap){const u=g.userData;if(!u||!u.legs)return;
   case'undercut':hx(0,2.2,0,.46,.08,.46);hx(0,2.36,-.02,.3,.2,.34);break;
   case'dutt':hx(0,2.25,0,.46,.14,.46);hx(0,2.43,-.1,.22,.22,.22);break;
   default:break}
- const am=c=>M(c);switch(ap.acc){case'cap':add(am(0xd33a2c),0,2.36,0,.5,.12,.5,u.apA);add(am(0xd33a2c),0,2.31,.34,.5,.05,.3,u.apA);break;
-  case'beanie':add(am(0x2a5fa8),0,2.38,0,.52,.24,.52,u.apA);add(am(0xffffff),0,2.54,0,.14,.12,.14,u.apA);break;
-  case'shades':add(am(0x111111),0,2.0,.22,.46,.1,.06,u.apA);break;
-  case'band':add(am(0xd33a2c),0,2.2,0,.5,.07,.5,u.apA);break;default:break}}
+ const am=c=>M(c);switch(ap.acc){case'cap':add(am(0xff4fa3),0,2.36,0,.5,.12,.5,u.apA);add(am(0xff4fa3),0,2.31,.34,.5,.05,.3,u.apA);break;
+  case'beanie':add(am(0x1fe0d0),0,2.38,0,.52,.24,.52,u.apA);add(am(0xfff0c9),0,2.54,0,.14,.12,.14,u.apA);break;
+  case'shades':add(am(0xff4fa3),0,2.0,.22,.46,.1,.06,u.apA);break;
+  case'band':add(am(0xffa927),0,2.2,0,.5,.07,.5,u.apA);break;default:break}}
 function apSave(){try{localStorage.setItem('bc6ap',JSON.stringify(AP))}catch(e){}}
 try{applyAP(me,AP)}catch(e){globalThis.APERR=e.stack}
 // Fahrer auf Zweirad bleibt sichtbar, wenn das Fahrzeug nach Reparatur neu aufgebaut wird
@@ -3168,7 +3168,7 @@ function apDraw(cv,a){const g=cv.getContext('2d');if(!g)return;g.clearRect(0,0,c
  if(a.style==='afro')R(h(a.hair),34,4,72,52);
  R(h(a.pants),46,132,22,56);R(h(a.pants),72,132,22,56);R(h(a.top),44,64,52,70);R(h(a.top),28,64,14,56);R(h(a.top),98,64,14,56);R(sk,28,120,14,12);R(sk,98,120,14,12);R(sk,50,22,40,40);
  const H=h(a.hair);switch(a.style){case'kurz':R(H,48,16,44,18);break;case'buzz':R(H,48,20,44,8);break;case'lang':R(H,48,16,44,18);R(H,42,18,8,64);R(H,90,18,8,64);break;case'zopf':R(H,48,16,44,18);R(H,92,34,10,36);break;case'irokese':R(H,48,22,44,6);R(H,66,2,8,26);break;case'undercut':R(H,48,22,44,8);R(H,58,6,24,18);break;case'dutt':R(H,48,16,44,18);R(H,62,2,16,16);break;default:break}
- switch(a.acc){case'cap':R('#d33a2c',46,10,48,12);R('#d33a2c',46,20,56,5);break;case'beanie':R('#2a5fa8',46,6,48,22);R('#fff',62,0,16,8);break;case'shades':R('#111',50,36,40,8);break;case'band':R('#d33a2c',48,22,44,5);break;default:break}}
+ switch(a.acc){case'cap':R('#ff4fa3',46,10,48,12);R('#ff4fa3',46,20,56,5);break;case'beanie':R('#1fe0d0',46,6,48,22);R('#fff0c9',62,0,16,8);break;case'shades':R('#ff4fa3',50,36,40,8);break;case'band':R('#ffa927',48,22,44,5);break;default:break}}
 let apPend=null;
 function apOpen(l){paused=true;$('shop').style.display='flex';const L=$('shL'),clothes=l.type==='clothes';L.innerHTML='';$('shT').textContent=l.name;apPend=Object.assign({},AP);
  const sw=(label,list,key)=>{const d=document.createElement('div');d.style.margin='6px 0';const t=document.createElement('div');t.textContent=label;t.style.fontSize='13px';d.appendChild(t);const w=document.createElement('div');w.style.cssText='display:flex;gap:4px;flex-wrap:wrap;margin-top:3px';for(const c of list){const b=document.createElement('button');b.style.cssText='width:30px;height:30px;padding:0;border:3px solid #000;box-shadow:none;background:#'+('000000'+c.toString(16)).slice(-6);b.onclick=()=>{apPend[key]=c;ref()};w.appendChild(b)}d.appendChild(w);L.appendChild(d)};
@@ -5257,7 +5257,7 @@ try{const gx=-26,gz=-22,sh=[['sports',-9],['sedan',0],['pickup',9]];
  try{if(skin)setSkin(mkKind(curId,curCol))}catch(e){}
 }catch(e){}
 // ===== Patchnotes (Katalog-Stil). Inhalt zwischen den PN-Markierungen wird bei jedem Update ersetzt =====
-{/*PN*/const PN={v:'V475',items:[{t:'chg',n:'Dreizack-Emoji zurück',d:'Die Götterkiste in der Kisten-Ansicht zeigt wieder das normale Dreizack-Emoji 🔱. Die selbst gezeichnete Version ist dort weg.',img:'data:image/png;base64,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'}]};/*/PN*/
+{/*PN*/const PN={v:'V476',items:[{t:'chg',n:'Kleidung im neuen Look',d:'Alle Kleidungsstücke passen jetzt zum neuen Miami-Look: Oberteil-, Hosen- und Haarfarben sind Pastell und Neon. Hüte, Mützen, Schal, Jacke, Rucksack, Rüstung, Gürtel und Stiefel haben neue Farben, Brillen leuchten in Neon. Der Klamottenladen und die Vorschau haben das neue Design, und die Passanten tragen Pastellfarben. Schild-Werte und Preise bleiben gleich.',img:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAACqCAMAAADr5mbIAAAAYFBMVEX/////8Mn36cTx5MHx23fy1knx1kndyWrNuP/otIxr5YzGvqfCt5E55v8f4ND/s8f/qSe2r57EsEeuo2yUjWSafP+FfERraVRTVVH/T6M/REkrOlw0OkArM0QbJT8WIT6gZlBdAAAEtklEQVR4Xu3dD4+TMBzG8d3IiF7jnzY4Ohz83v+7NC0UyihuyzNcN59vNB6UO+Mn7ZjCyU4Y1A76bEZANM5AMAKCERDsEvCTXWsuPge89rnMFxPGgJdjLNmcKQK8oGWrxVITIP1uL7IaAel3T5NWBHjPF/jvG88kAXB+amFXC2C5Ah6MiJQrf4xS5GzaMNoc/WFrB2/UBWB2E7A09m+AnWkuxf4xYCAbZmB+gNY4wNYY0/SS44b70NSzUXdYGQ6T8miMDfs2ayDLFlCMlVKqRs5e0v0cNpxQFe/wnvYwAh6Och73bVb2gNZIKaWbWp0HPIQNkUPZv0KOo2Un3QB4EDm0/uh+32ZlDyjGlk5BrOOQ1pO4DZFD1y/hYYf/wGH1h7lfpn2blT+gNf06dEu4keMhbDidc3keVq5f4KaW2s1Af9iw4Id9m5U/oJiDnI0xZxFrzLEMG16oNp05DqN+5FiGwwbAYd9mZQ6IZxpp3EvlVr09YNO/A9qstwfcOgKCERCMgGAEBCMgGAHBCAhGQDACghEQjIBgBAQjIBgBwQgIRkAwAoIREIyAYKuAu2XRb7XdKN73tfAvnWgNcHdaNgnufiyLRn8ui0Y/lj3021SyAEz5nUbBlN+PUTDl93MUTPl9PFQwB8C0XxBM+wXBtF8QTPs9VJCAYAQEIyAYAcEICEZAvK/L8C+aLv1G+qXfxogQEI0zEIyAYAQE+7r41wyeRO6KgGAEBCMgGE8iYAQEIyDY0wFf+ppIDn8XTgu+yFW5PAA3vPL792vKD+n5S5jd2pvc2jHeBTB9lCo67lEREIyAYAQEe5O7s/J7DdwlLg5G7wO/LYtGfy2LRr8sg+/Oyg4w5fd9FEz5fRsFU36/RsGU3xdYMDfAtF8QTPsFwbRfEEz7wYIEBBcxAQnIJewa3tTwNfD2Vu6NWbnDqV9oPIlEERCMgGAEBCMgGAHBCAhGQDACghEQjIBgBAQjIBgBwVauyvGayK2t/p8JvCp3W7wuDMY7E8AICPYmgFPJ29pCIFYqAoIREIyAYAQEIyAYAcHeDvB33Ol0mm2DWP/F25hLMALeGQHBMgHcK6X8A0D73GNofYX/EbVX/d5sygSwEGkczeS2Alg4ZwIuHtDsSIpGqUoqpWz1oVrtp+Q0Awe0wiq3tx9utdKtFJVS9dNmZD4z0Cpt20KKttFSiLbSeqpRLkxJZcdhXUutZV9J87w5mQngXil9butqL1r7iVcopYpuBNTqQ+n+RdGqcbjopCtk3z5zUWcC6GeQrttCxGo3A4v+sdKJGSjKhuEe0C9/LmGn0Db7VnXeRNdidRrQqjDcL2EChhlUKV10lTuTaO3OEo2IqtyPKKel9v4k0oSTCGfgK5fJa+DrRkAwAoIREIyAYAQEIyAYAcEICEZAMAKCERCMgGAEBCMgGAHBCAhGQDACghEQjIBgBAQjIBgBwQgIRkAwAr5Yb/d9Iv86AoIREIyAYAQEIyAYAcEICDYHDJvs1ga/8K1eBLy3S0AK3lfwG2egfI672PUmrel5KBS8vcgqeqAMBW8tloqfyPNJwluaM80faeTG2NVi5stnQl39ZDafpeBDtRgBwQgIRkAwAoL9AeWLSMQ+Y/hCAAAAAElFTkSuQmCC'}]};/*/PN*/
  const TY={add:['➕','Hinzugefügt',['#0a7a2a','#06301a','#7dff9a']],chg:['🔧','Geändert',['#a8780a','#3a2a06','#ffd23a']],rem:['➖','Entfernt',['#a82a2a','#3a0a0a','#ff7a7a']]};
  const open=()=>{try{if(document.getElementById('pnOv'))return;
   const dv=document.createElement('div');dv.id='pnOv';dv.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99996;background:#000c;display:flex;align-items:center;justify-content:center;padding:10px';
@@ -6340,6 +6340,11 @@ try{addEventListener('keydown',e=>{try{const k=(e.key||'').toLowerCase();if(!run
  const b=$('sBp');if(b)b.onclick=()=>{openSet(false);bpOpen()}}catch(e){}
 // ===== V460: Natur-Heilung füllt zuerst Leben, danach den Schild =====
 function bcHealN(n){try{if(!(n>0))return;if(hp<100){const a=Math.min(n,100-hp);hp+=a;n-=a}if(n>0){const mx=maxShield();if(mx>0)shield=Math.min(mx,shield+n)}}catch(e){}}
+// ===== V476: Kleidung im neuen Look (Miami-/Art-Deco-Pastell + Neon) =====
+{const set=(A,L)=>{A.length=0;A.push(...L)};
+ set(TOPC,[0xff4fa3,0xff7aa8,0xffb3c7,0xffa927,0xffc79a,0xfff0c9,0xffe27a,0xb5f0c8,0x8fe3d8,0x1fe0d0,0x39e6ff,0x9ad4ff,0x5a8cff,0x9a7cff,0xcdb8ff,0xffffff,0xe8eef5,0x2b3a5c,0x2b2350,0x212121,0xd94a8c,0x3bb7a8,0xff5a4f,0x7fd0e8]);
+ set(PANTC,[0x2b3a5c,0x1a2a5a,0x2b2350,0x212121,0x3a4a6a,0x5a6a8a,0xe8eef5,0xfff0c9,0xe6d6b8,0xc9b79a,0xffb3c7,0xff7aa8,0x8fe3d8,0x3bb7a8,0x1f7a8c,0x9ad4ff,0x5a8cff,0xcdb8ff,0x7a5cd6,0xffc79a,0xffa927,0x6a4a3a,0x9e9e9e,0x000000]);
+ set(HAIRC,[0x222222,0x4e342e,0x8d5a2b,0xc8a050,0xe8d9a0,0xf2f2f2,0xb0b0b0,0xd33a2c,0xff4fa3,0xff7aa8,0xffa927,0xffe27a,0x1fe0d0,0x39e6ff,0x5a8cff,0x9a7cff,0xcdb8ff,0xb5f0c8,0x6bff6b,0xffb3c7,0x7e57c2,0x1a1a1a,0xe91e63,0x00e5ff])}
 // ===== V340: Bodenhöhe exakt wie das sichtbare Gelände-Gitter =====
 const __mHc=new Map();let __cq,__ce;try{__cq=new T.Quaternion();__ce=new T.Euler()}catch(e){}
 
