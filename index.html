@@ -166,7 +166,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <div class="ov" id="bm"><div><h2>🗺 Karte</h2><canvas id="bmc" width="560" height="560" style="width:100%;max-width:560px;border:2px solid #fff;cursor:crosshair"></canvas><p style="font-size:13px">Klick auf die Karte = Navi-Ziel (blaue Linie auf der Minimap). 🚓 Polizei · 🚗 Garage · 🔫 Waffen · 🏦 Bank · 🛒 Laden · ⛽ Tankstelle · 🏰 Mafia-Basis · BASIS = Militär</p><button id="bmP">＋ Zoom</button> <button id="bmM">－ Zoom</button> <button id="bmClose">Schließen</button></div></div>
 <div id="rot"><i>📱</i>Bitte das Handy quer halten<br><small style="font-size:14px;opacity:.8">Blockcity VI läuft nur im Querformat</small></div><div id="jz"></div><div id="jb"><div id="jk"></div></div><div id="pad"><div><b id="bg">▲</b><b id="bb">▼</b><b id="bj">⬆</b><b id="bl">◀</b><b id="br">▶</b><b id="bsp">🏃</b></div><div><b id="bs">🔫</b><b id="bf">💣</b><b id="be">🚪</b><b id="bq">🔄</b><b id="bn">🚀</b><b id="bd">🌀</b><b id="bk">🎯</b></div></div>
 <div id="title"><button id="pnBtn" onclick="globalThis.__pnOpen&&globalThis.__pnOpen()" style="position:fixed;right:10px;bottom:28px;z-index:7;padding:5px 12px;border:0;border-radius:14px;background:#2a5bd7;color:#fff;font:bold 12px sans-serif;cursor:pointer">📝 Patchnotes</button>
-<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V464</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
+<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V465</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
@@ -3945,7 +3945,7 @@ try{const o=JSON.parse(localStorage.getItem('bc6thr')||'null');if(o){for(const k
   n++}
  globalThis.__styN=n;
  {const _p=wParts;wParts=function(w){const src=w&&w.styP?w:(w&&w.base&&WIX[w.base]&&WIX[w.base].styP?WIX[w.base]:null);if(src)return src.styP.map(a=>a.slice());return _p.apply(this,arguments)}}
- {const _c=wCol;wCol=function(w,r){if(w&&w.sec&&!w.dly&&!w.lbv&&!w.div&&(r==='e'||r==='a'))return w.sec;return _c(w,r)}}
+ {const _c=wCol;wCol=function(w,r){if(w&&w.sec&&!w.dly&&!w.lbv&&!w.div&&!w.bpx&&(r==='e'||r==='a'))return w.sec;return _c(w,r)}}
  for(const w of WP){if(w.styP||(w.base&&WIX[w.base]&&WIX[w.base].styP)){try{HBI[w.id]=wIcon(w)}catch(e){}}}
 }
 // ===== V245: Detaillierte Wurfwaffen (Icon, Hand-Modell, Wurfobjekt) + automatische Aktualisierung =====
@@ -4186,7 +4186,7 @@ let dwN=0,dwSt=0,dwLt=0;
   }}
  globalThis.__dwE1=dwE1;
  const _f=fire;fire=function(){const w=curW(),n0=bul.length;try{if(w&&w.sp==='spin'&&performance.now()-dwLt>=380)w.cd=.12}catch(e){}const r=_f.apply(this,arguments);
- try{if(w&&w.dly&&!w.div&&(!w.ultra||w.gen)&&onFoot&&own[w.id]!==undefined&&bul.length>n0){dwE1(w,w.sp);}}catch(e){}return r}}
+ try{if(w&&w.dly&&!w.div&&!w.bpx&&(!w.ultra||w.gen)&&onFoot&&own[w.id]!==undefined&&bul.length>n0){dwE1(w,w.sp);}}catch(e){}return r}}
 // gespeicherte Tages-Waffen laden
 try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv){if(Array.isArray(sv.w))for(const id of sv.w)if(WIX[id]&&WIX[id].dly)own[id]=Infinity;
  if(sv.ex&&typeof sv.ex==='object')for(const id in sv.ex){const n=Math.floor(sv.ex[id]);if(WIX[id]&&WIX[id].dly&&n>0&&n<1e6&&own[id]!==undefined)EXTRA[id]=n}
@@ -4194,7 +4194,7 @@ try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv){if(Array.isA
  if(Array.isArray(sv.hb))hbLoad(sv.hb)}}catch(e){}
 function dlyDay(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function dlyRng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
-function dlyOffers(){const day=dlyDay();let h=2166136261;for(const c of day){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}const rn=dlyRng(h),pool=WP.filter(w=>w.dly&&!w.lbv&&!w.div);const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=(rn()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function dlyOffers(){const day=dlyDay();let h=2166136261;for(const c of day){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}const rn=dlyRng(h),pool=WP.filter(w=>w.dly&&!w.lbv&&!w.div&&!w.bpx);const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=(rn()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
  const out=[],used=new Set();for(const [R,n] of [[2,3],[3,3],[4,3]]){for(const w of sh(pool.filter(x=>rr(x)===R)).slice(0,n)){out.push(w);used.add(w.id)}}
  for(const w of sh(pool)){if(out.length>=9)break;if(!used.has(w.id)){out.push(w);used.add(w.id)}}
  return out.map(w=>({w,off:[0,10,15,20,25,30][(rn()*6)|0]}))}
@@ -4224,7 +4224,7 @@ function dlyOpen(){
   const cx=document.createElement('button');cx.textContent='✕';cx.style.cssText='font-size:18px;padding:4px 12px;border:0;border-radius:4px;background:#d02a2a;color:#fff;cursor:pointer';cx.onclick=()=>dv.remove();hh.appendChild(cx);bx.appendChild(hh);
   const inf=document.createElement('div');inf.style.cssText='font-size:12px;color:#9ab;margin-bottom:10px';inf.textContent='Alle Waffen, die es nur im Tages-Shop gibt. Jeden Tag wird daraus eine neue Auswahl angeboten.';bx.appendChild(inf);
   const today=new Set(dlyOffers().map(o=>o.w.id)),bt=dlyBought();
-  const all=WP.filter(w=>w&&w.dly&&!w.lbv&&!w.div).sort((a,b)=>rr(b)-rr(a)||a.dp-b.dp);
+  const all=WP.filter(w=>w&&w.dly&&!w.lbv&&!w.div&&!w.bpx).sort((a,b)=>rr(b)-rr(a)||a.dp-b.dp);
   let got=0;for(const w of all)if(own[w.id]!==undefined)got++;
   const pg=document.createElement('div');pg.style.cssText='font:bold 13px Arial;color:#ffe98a;margin-bottom:8px';pg.textContent='Gesammelt: '+got+' / '+all.length;bx.appendChild(pg);
   const chips=document.createElement('div');chips.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px';bx.appendChild(chips);
@@ -4351,7 +4351,7 @@ ultSync();
   }}
  globalThis.__dwE2=dwE2;
  const _f3=fire;fire=function(){const w=curW(),n0=bul.length;const r=_f3.apply(this,arguments);
- try{if(w&&w.dly&&!w.div&&(!w.ultra||w.gen)&&onFoot&&own[w.id]!==undefined&&bul.length>n0){dwE2(w,w.sp);}}catch(e){}return r}}
+ try{if(w&&w.dly&&!w.div&&!w.bpx&&(!w.ultra||w.gen)&&onFoot&&own[w.id]!==undefined&&bul.length>n0){dwE2(w,w.sp);}}catch(e){}return r}}
 
 // ===== V222: Ultra-Waffen – beide Elemente frei wählbar =====
 {const _eo=elmOpen;elmOpen=function(w,done){if(!w||!w.ultra)return _eo.apply(this,arguments);
@@ -4889,7 +4889,7 @@ function harbOK(sx,sz,dx,dz){try{for(const d of[14,26,60,110]){const px=sx+dx*d,
  for(let n=0;n<110&&rd>7;n++){let bx2=x,bz2=z,bc=1e9;for(let a=0;a<16;a++){const nx=x+Math.cos(a*.3927)*9,nz=z+Math.sin(a*.3927)*9;if(H(nx,nz)<WL+.5||H(nx+9,nz)<WL+.2||H(nx-9,nz)<WL+.2||H(nx,nz+9)<WL+.2||H(nx,nz-9)<WL+.2||cityAt(nx,nz))continue;const r2=roadDist(nx,nz);if(r2>=rd)continue;const c=r2+Math.abs(H(nx,nz)-H(x,z))*.4;if(c<bc){bc=c;bx2=nx;bz2=nz}}if(bc>=1e9)return false;x=bx2;z=bz2;rd=roadDist(x,z)}
  return rd<=7}catch(e){return false}}
 // ===== V270: Gratis-Spin im Tages-Shop, Mutationen für goldene Tages-Waffen, Mutations-Versionen nicht im Katalog =====
-function dlyMakeVariants(){try{const bases=WP.filter(w=>w.dly&&!w.div&&!w.ultra&&!w.lbv&&w.rar===4&&w.id!=='fist');
+function dlyMakeVariants(){try{const bases=WP.filter(w=>w.dly&&!w.div&&!w.bpx&&!w.ultra&&!w.lbv&&w.rar===4&&w.id!=='fist');
  for(const b of bases){for(const lv of[5,6,7]){const id=b.id+(lv===5?'m':lv===6?'x':'c');if(WIX[id])continue;const m=lv===5,ch=lv===7;
   const w=Object.assign({},b,{id,n:b.n+(m?' (Mythisch)':ch?' (Chromatisch)':' (Exotisch)'),lbv:lv,rar:lv,price:0,mc:m?'#ff2a2a':ch?'#ff8a1f':'#38ffe0',base:b.id});
   delete w.b0;delete w.mods;delete w.dmg0;if(b.dmg)w.dmg=Math.round(b.dmg*(m?1.45:ch?3.2:2.1));if(b.cd)w.cd=Math.max(.04,+(b.cd*(m?.85:ch?.5:.65)).toFixed(3));
@@ -4907,7 +4907,7 @@ function giftKey(){for(const k of['bc6gift1','bc6gift2'])if(!localStorage.getIte
 function spinDone(){try{if(giftKey())return false;return localStorage.getItem('bc6spin')===dlyDay()}catch(e){return false}}
 function spinBtn(redraw){const b=document.createElement('button'),d=spinDone();b.textContent=d?'🎰 Spin heute benutzt':'🎰 GRATIS-SPIN';b.style.cssText='font:bold 13px Arial,sans-serif;padding:7px 12px;border:0;border-radius:4px;color:'+(d?'#aaa':'#04210b')+';cursor:pointer;background:'+(d?'#333':'linear-gradient(90deg,#2aff5a,#ffe14a)');b.onclick=()=>{if(spinDone()){story('Dein Gratis-Spin für heute ist schon benutzt – morgen wieder!',3);return}spinRun(redraw)};return b}
 function spinRun(redraw){
- const pool=WP.filter(w=>w.dly&&!w.lbv&&!w.div&&w.id!=='fist');if(!pool.length)return;
+ const pool=WP.filter(w=>w.dly&&!w.lbv&&!w.div&&!w.bpx&&w.id!=='fist');if(!pool.length)return;
  const wt={2:55,3:30,4:14.999,8:.001};let tot=0;for(const w of pool)tot+=wt[rr(w)]||0;
  // Ziehung: erst Seltenheit nach Gewicht, dann Waffe gleichverteilt
  const R0=Math.random()*(Object.keys(wt).reduce((s,k)=>s+(pool.some(w=>rr(w)===+k)?wt[k]:0),0));let acc=0,rar=2;for(const k of[2,3,4,8]){if(!pool.some(w=>rr(w)===k))continue;acc+=wt[k];if(R0<acc){rar=k;break}}
@@ -4935,7 +4935,7 @@ function spinRun(redraw){
  inf.textContent='Es dreht sich …';tick()}
 // ===== V272: Gratis-Spin als Kiste im Tages-Shop (belegt einen Waffenplatz) =====
 {const _d=dlyOffers;dlyOffers=function(){const r=_d.apply(this,arguments);return r.length>1?r.slice(1):r}}
-function spinOdds(){const wt={2:55,3:30,4:14.999,8:.001},pool=WP.filter(w=>w.dly&&!w.lbv&&!w.div&&w.id!=='fist'),ks=[2,3,4,8].filter(k=>pool.some(w=>rr(w)===k));let t=0;for(const k of ks)t+=wt[k];return ks.map(k=>[k,Math.round(wt[k]/t*100000)/1000])}
+function spinOdds(){const wt={2:55,3:30,4:14.999,8:.001},pool=WP.filter(w=>w.dly&&!w.lbv&&!w.div&&!w.bpx&&w.id!=='fist'),ks=[2,3,4,8].filter(k=>pool.some(w=>rr(w)===k));let t=0;for(const k of ks)t+=wt[k];return ks.map(k=>[k,Math.round(wt[k]/t*100000)/1000])}
 function spinTile(redraw){const used=spinDone(),d=document.createElement('div');d.className='dsc';
  d.style.cssText='--c:#2aff5a;background:radial-gradient(circle at 50% 38%,#2aff5a 0,#06310f 80%);';
  const em=document.createElement('div');em.textContent='🎁';em.style.cssText='position:absolute;left:0;right:0;top:12%;text-align:center;font-size:64px;filter:drop-shadow(0 6px 6px #000a)';d.appendChild(em);
@@ -4964,7 +4964,7 @@ try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv){if(Array.isA
 {const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);try{for(let i=0;i<bul.length;i++){const b=bul[i];if(!b||b.__o||!b.m||!b.m.scale)continue;b.__o=1;const m=b.m,vx=b.vx||0,vy=b.vy||0,vz=b.vz||0,v=Math.hypot(vx,vy,vz);if(v<1||!(m.scale.z>m.scale.x*2))continue;m.rotation.order='YXZ';m.rotation.y=Math.atan2(vx,vz);m.rotation.x=-Math.asin(Math.max(-1,Math.min(1,vy/v)))}}catch(e){}return r}}
 // ===== V278: Gratis-Kiste mit derselben Roll-Animation wie die normalen Kisten =====
 spinRun=function(redraw){
- const pool=WP.filter(w=>w.dly&&!w.lbv&&!w.div&&w.id!=='fist');if(!pool.length)return;
+ const pool=WP.filter(w=>w.dly&&!w.lbv&&!w.div&&!w.bpx&&w.id!=='fist');if(!pool.length)return;
  const wt={2:55,3:30,4:14.999,8:.001},ks=[2,3,4,8].filter(k=>pool.some(w=>rr(w)===k));let tot=0;for(const k of ks)tot+=wt[k];
  let R0=Math.random()*tot,rar=ks[0];for(const k of ks){R0-=wt[k];if(R0<=0){rar=k;break}}
  const pick=r=>{const sub=pool.filter(w=>rr(w)===r);return sub[(Math.random()*sub.length)|0]||pool[0]};
@@ -5255,7 +5255,7 @@ try{const gx=-26,gz=-22,sh=[['sports',-9],['sedan',0],['pickup',9]];
  try{if(skin)setSkin(mkKind(curId,curCol))}catch(e){}
 }catch(e){}
 // ===== Patchnotes (Katalog-Stil). Inhalt zwischen den PN-Markierungen wird bei jedem Update ersetzt =====
-{/*PN*/const PN={v:'V464',items:[{t:'chg',n:'Bilder im Battle Pass',d:'Bei Fahrzeug- und Waffen-Belohnungen im Battle Pass siehst du jetzt ein Bild des echten Fahrzeugs oder der echten Waffe statt eines Symbols. Das Panzer-Feld zeigt zum Beispiel den Panzer.',img:'data:image/png;base64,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'}]};/*/PN*/
+{/*PN*/const PN={v:'V465',items:[{t:'add',n:'Exklusive Battle-Pass-Belohnungen',d:'4 neue Waffen und 3 neue Autos, die es nur im Battle Pass gibt: Phantom-Flüstern (lautlose MP), Donnerfaust (Schrotflinte), Nebelkante (leises Scharfschützengewehr), Ewiger Zorn (MG mit 180 Schuss) sowie die Autos Nachtpfeil, Dünenbrecher und Eisbrecher. Im Pass tragen sie das Etikett EXKLUSIV. Sie sind weder im Laden noch in der Tages-Auswahl zu kaufen.',img:'data:image/png;base64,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'}]};/*/PN*/
  const TY={add:['➕','Hinzugefügt',['#0a7a2a','#06301a','#7dff9a']],chg:['🔧','Geändert',['#a8780a','#3a2a06','#ffd23a']],rem:['➖','Entfernt',['#a82a2a','#3a0a0a','#ff7a7a']]};
  const open=()=>{try{if(document.getElementById('pnOv'))return;
   const dv=document.createElement('div');dv.id='pnOv';dv.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99996;background:#000c;display:flex;align-items:center;justify-content:center;padding:10px';
@@ -6230,15 +6230,32 @@ function xpoStep(dt){if(!XPO.length)return;const P=pp().position,px=P.x,py=P.y+1
   o.m.position.set(o.x,o.y,o.z)}}
 {const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);try{xpoStep(dt)}catch(e){globalThis.XERR=e.stack}return r}}
 // ===== V459: Battle Pass – jedes Story-Kapitel = 1 Level, Belohnungen zum Abholen =====
+// ===== V465: Exklusive Battle-Pass-Waffen und -Fahrzeuge (nur über den Pass erhältlich) =====
+const BPXW=[
+ {id:'bpw1',n:'Phantom-Flüstern',cls:'smg',dmg:13,cd:.06,spr:.03,mag:45,rl:1.6,mc:'#12353a',ec:0x3dffe0,sil:1,d:'Lautlose Maschinenpistole, sehr hohe Feuerrate.'},
+ {id:'bpw2',n:'Donnerfaust',cls:'shot',dmg:40,pel:9,cd:.55,spr:.05,mag:10,rl:2,mc:'#3a2a10',ec:0xffb52e,d:'Schrotflinte mit breiter Streuung und großer Wucht.'},
+ {id:'bpw3',n:'Nebelkante',cls:'snip',dmg:280,cd:.9,spr:.0008,mag:7,rl:2.4,mc:'#2a3a4a',ec:0x9fd4ff,sil:1,d:'Leises Scharfschützengewehr mit extremem Schaden.'},
+ {id:'bpw4',n:'Ewiger Zorn',cls:'lmg',dmg:26,cd:.06,spr:.035,mag:180,rl:3.4,mc:'#3a1020',ec:0xff4d78,d:'Leichtes Maschinengewehr mit riesigem Magazin.'}];
+const BPXV={
+ bpv1:{n:'Nachtpfeil',cls:'Sportwagen',price:0,t:'g',max:58,acc:34,turn:2.3,rw:1.4,o:{w:2.3,l:4.9,bh:.45,by:.38,ch:.45,cl:1.8,cz:-.35,wz:1.65,wr:.42},c:0x6a1bb1,gc:'Sportwagen',tier:3,rar:8},
+ bpv2:{n:'Dünenbrecher',cls:'Offroad',price:0,t:'g',max:40,acc:26,turn:1.9,rw:2,o:{w:2.6,l:4.2,bh:.8,by:1.0,ch:.7,cl:1.4,cz:.3,wz:1.5,wr:.8},c:0xe08a1a,gc:'Offroad',tier:3,rar:8},
+ bpv3:{n:'Eisbrecher',cls:'Militär',price:0,t:'g',max:34,acc:22,turn:1.6,rw:2,o:{w:2.8,l:5.8,bh:1.5,by:.7,ch:1.1,cl:3,cz:.6,wz:1.9,wr:.6},c:0x9fd4ff,gc:'Militär',tier:3,rar:9}};
+function bpxMake(){try{for(const d of BPXW){if(WIX[d.id])continue;const b=WCB[d.cls],i=WP.length;
+ const w=Object.assign({},b,{id:d.id,n:d.n,cls:d.cls,tier:3,rar:8,dly:1,bpx:1,price:0,mc:d.mc,ec:d.ec,dmg:d.dmg,cd:d.cd,spr:d.spr,sub:'',desc:'Exklusiv im Battle Pass. '+d.d});
+ if(d.pel)w.pel=d.pel;if(d.sil)w.sil=1;w.dmg0=w.dmg;w.v=.5;w.k=i%4;WP.push(w);WIX[d.id]=w;WC[d.id]=d.cls;MAG[d.id]=d.mag;MAGT[d.id]=d.rl;
+ try{HBI[d.id]=wIcon(w)}catch(e){try{HBI[d.id]=HBI[WP.find(x=>x.cls===d.cls).id]}catch(e2){}}}
+ for(const id in BPXV)if(!KD[id])KD[id]=BPXV[id]}catch(e){globalThis.XERR=e.stack}}
+bpxMake();
 const BPK='bc6bp',BP={mx:0,c:[],g:false,cg:[]},BPGP=25000;
 try{const raw=localStorage.getItem(BPK),q=JSON.parse(raw||'null');if(q&&typeof q==='object'){BP.mx=Math.max(0,Math.floor(+q.mx)||0);BP.c=Array.isArray(q.c)?q.c.filter(n=>Number.isFinite(n)):[];BP.g=!!q.g;BP.cg=Array.isArray(q.cg)?q.cg.filter(n=>Number.isFinite(n)):[]}if(!raw)BP.mx=Math.max(0,+mi||0)}catch(e){}
-const BPW={10:['w','smg'],30:['w','ar'],50:['w','rpg'],20:['v','jeep'],40:['v','sports'],60:['v','monster'],70:['v','super'],90:['v','tank']};
+const BPW={25:['w','bpw1'],80:['v','bpv2'],130:['w','bpw3'],10:['w','smg'],30:['w','ar'],50:['w','rpg'],20:['v','jeep'],40:['v','sports'],60:['v','monster'],70:['v','super'],90:['v','tank']};
 const BPGW={15:'pickup',25:'chopper',35:'sportbike',45:'yacht',65:'boat',85:'van',100:'jet',120:'airliner',150:'super',184:'tank'};
 function bpSave(){try{localStorage.setItem(BPK,JSON.stringify({mx:BP.mx,c:BP.c,g:BP.g,cg:BP.cg}))}catch(e){}}
 function bpLvl(){return Math.min(BP.mx,MS.length)}
 const bpVic=k=>k.t==='a'?'✈️':k.t==='s'?'⛵':'🚗';
-function bpRew(l,g){if(g){const id=BPGW[l],k=id&&KD[id];if(k)return{k:'v',id,ic:bpVic(k),nm:k.n,txt:'🚗 '+k.n};const m=l%10===0?5000+l*150:1000+l*40;return{k:'m',m,ic:'💰',nm:'$'+m.toLocaleString('de-DE'),txt:'💰 $'+m.toLocaleString('de-DE')}}
- const it=BPW[l];if(it){const o=it[0]==='w'?WIX[it[1]]:KD[it[1]];if(o)return{k:it[0],id:it[1],ic:it[0]==='w'?'🔫':bpVic(o),nm:o.n,txt:(it[0]==='w'?'🔫 ':'🚗 ')+o.n}}
+const BPGX={20:['v','bpv1'],55:['w','bpw2'],95:['v','bpv3'],140:['w','bpw4']};
+function bpRew(l,g){if(g){const x=BPGX[l];if(x){const o=x[0]==='w'?WIX[x[1]]:KD[x[1]];if(o)return{k:x[0],id:x[1],ic:x[0]==='w'?'🔫':bpVic(o),nm:o.n,txt:(x[0]==='w'?'🔫 ':'🚗 ')+o.n,ex:1}}const id=BPGW[l],k=id&&KD[id];if(k)return{k:'v',id,ic:bpVic(k),nm:k.n,txt:'🚗 '+k.n};const m=l%10===0?5000+l*150:1000+l*40;return{k:'m',m,ic:'💰',nm:'$'+m.toLocaleString('de-DE'),txt:'💰 $'+m.toLocaleString('de-DE')}}
+ const it=BPW[l];if(it){const o=it[0]==='w'?WIX[it[1]]:KD[it[1]];if(o)return{k:it[0],id:it[1],ic:it[0]==='w'?'🔫':bpVic(o),nm:o.n,txt:(it[0]==='w'?'🔫 ':'🚗 ')+o.n,ex:/^bp/.test(it[1])?1:0}}
  const m=l%10===0?20000+l*100:l%5===0?2500+l*50:500+l*20;return{k:'m',m,ic:'💰',nm:'$'+m.toLocaleString('de-DE'),txt:'💰 $'+m.toLocaleString('de-DE')}}
 function bpClaim(l,g){try{const arr=g?BP.cg:BP.c;if(!(l>=1&&l<=bpLvl())||arr.indexOf(l)>=0||(g&&!BP.g))return false;const q=bpRew(l,g);
  if(q.k==='m')money+=q.m;
@@ -6266,7 +6283,7 @@ function bpRender(bx,st,C){const L=bpLvl(),N=MS.length,P=Math.ceil(N/C);st.pg=Ma
   const bg=g?'linear-gradient(180deg,#c88a2e,#8a5a18)':'linear-gradient(180deg,#4f86ad,#2f5f82)',bd=can?'3px solid #ffe14a':got?'2px solid #55e07a':'2px solid #ffffff33';
   return '<div data-a="c" data-l="'+l+'" data-g="'+(g?1:0)+'" title="'+q.nm+'" style="position:relative;height:118px;border-radius:6px;border:'+bd+';background:'+bg+';display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:'+(can?'pointer':'default')+';opacity:'+(reach?1:.55)+(can?';box-shadow:0 0 14px #ffe14a':'')+'">'+bpPic(q)+'<div style="font-size:12px;font-weight:bold;text-align:center;padding:0 4px">'+q.nm+'</div>'
   +(got?'<div style="position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:11px;background:#1fae4a;border:2px solid #fff;font-size:14px;line-height:22px;text-align:center">✓</div>':lock?'<div style="position:absolute;right:4px;top:4px;font-size:16px">🔒</div>':!reach?'<div style="position:absolute;right:4px;top:4px;font-size:14px">🔒</div>':'')
-  +(can?'<div style="position:absolute;bottom:3px;font-size:10px;color:#fff3a0;font-weight:bold">ABHOLEN</div>':'')+'</div>'};
+  +(q.ex?'<div style="position:absolute;left:4px;top:4px;font-size:9px;font-weight:bold;color:#1a1200;background:#ffd24a;border-radius:3px;padding:1px 4px">EXKLUSIV</div>':'')+(can?'<div style="position:absolute;bottom:3px;font-size:10px;color:#fff3a0;font-weight:bold">ABHOLEN</div>':'')+'</div>'};
  let h='<div style="display:flex;gap:8px;align-items:stretch;margin-bottom:6px"><div style="width:96px;background:#1a2f6a;border:2px solid #9ec0ff88;border-radius:6px;text-align:center;padding:6px 2px"><div style="font-size:12px;color:#cfe0ff">STUFE</div><div style="font:bold 44px Impact,Arial Black,sans-serif;line-height:46px">'+L+'</div></div>'
  +'<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:13px;color:#ffd24a">🏆 '+L+' / '+N+'</span><div style="flex:1;height:12px;background:#0a1a44;border-radius:3px;overflow:hidden;border:1px solid #9ec0ff55"><div style="height:100%;width:'+Math.round(L/N*100)+'%;background:repeating-linear-gradient(90deg,#ffc83a 0 8px,#e0a020 8px 10px)"></div></div></div>'
  +'<div style="text-align:center"><div style="font:italic bold 34px Impact,Arial Black,sans-serif;text-transform:uppercase;letter-spacing:1px;color:#e8f0ff;text-shadow:0 3px 0 #1a2f6a">Saison 1</div><div style="font-size:12px;color:#cfe0ff">Jedes geschaffte Story-Kapitel = 1 Stufe</div></div>'
@@ -6281,6 +6298,7 @@ function bpRender(bx,st,C){const L=bpLvl(),N=MS.length,P=Math.ceil(N/C);st.pg=Ma
  +(BP.g?'<span style="color:#ffd24a;font-weight:bold">★ Gold-Pass aktiv</span>':'<button data-a="buy" style="padding:9px 14px;font-weight:bold;cursor:pointer;background:linear-gradient(180deg,#ffd24a,#ff9a1f);color:#000;border:0;border-radius:5px">GOLD-PASS FREISCHALTEN  $'+BPGP.toLocaleString('de-DE')+'</button>')
  +'<span style="flex:1;font-size:12px;color:#cfe0ff;font-style:italic;min-width:180px">Dein Geld: $'+Math.floor(money).toLocaleString('de-DE')+' · Die untere Reihe (Gold) gibt mehr Geld und besondere Fahrzeuge.</span></div>';
  bx.innerHTML=h}
+try{const rg=(arr,g)=>{for(const l of arr){const q=bpRew(l,g);if(!q||!/^bp/.test(q.id||''))continue;if(q.k==='w'&&own[q.id]===undefined)own[q.id]=Infinity;else if(q.k==='v'&&ownV[q.id]===undefined)ownV[q.id]=KD[q.id].c||PAL[0]}};rg(BP.c,false);rg(BP.cg,true);const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv){if(Array.isArray(sv.hb))hbLoad(sv.hb);if(Array.isArray(sv.vb))vbLoad(sv.vb)}}catch(e){globalThis.XERR=e.stack}
 {const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);try{if(mi>BP.mx){BP.mx=mi;bpSave();story('🏆 Battle Pass: Level '+bpLvl()+' erreicht! Belohnung im Waffenladen abholen (Battle Pass).',4);try{if(SND.ctx)[784,988,1175].forEach((f,i)=>tn(f,.25,.1,'triangle',null,i*.09))}catch(e){}}}catch(e){globalThis.XERR=e.stack}return r}}
 try{addEventListener('keydown',e=>{try{const k=(e.key||'').toLowerCase();if(!running)return;if(k==='escape'&&document.getElementById('bpOv'))bpClose()}catch(er){}});
  const b=$('sBp');if(b)b.onclick=()=>{openSet(false);bpOpen()}}catch(e){}
