@@ -6423,7 +6423,7 @@ try{const g=new T.Group(),fig=new T.Group(),mc=(c)=>new T.MeshLambertMaterial({c
  const gun=bx(arm,mc(0x222222),0,.02,.78,.12,.2,.5);
  const fl=bx(arm,new T.MeshBasicMaterial({color:0xffd24a}),0,.02,1.15,.2,.2,.3);fl.visible=false;
  g.visible=false;
- let GWT=-9e9,FLT=0,mk=null,mc=-1,mb=null;const HWG={pistol:.35,smg:.45,ar:.7,rpg:.9};
+ let GWT=-9e9,FLT=0,mk=null,mcn=-1,mb=null;const HWG={pistol:.35,smg:.45,ar:.7,rpg:.9};
  // Fahrzeug einmal vermessen (ohne Drehung), damit die Figur genau am Fenster sitzt
  const measure=()=>{mb={w:1,ymin:0,ymax:1.6,cx:0};const r0=car.rotation.y;try{if(g.parent)g.parent.remove(g);car.rotation.y=0;car.updateMatrixWorld(true);const b=new T.Box3().setFromObject(car);const w=(b.max.x-b.min.x)/2,h=b.max.y-b.min.y;if(w>.3&&w<6&&h>.3&&h<8)mb={w,ymin:b.min.y-car.position.y,ymax:b.max.y-car.position.y,cx:(b.max.x+b.min.x)/2-car.position.x}}catch(e){}car.rotation.y=r0;try{car.updateMatrixWorld(true)}catch(e){}};
  {const _f=fire;fire=function(){const n0=bul.length,w=curW();const r=_f.apply(this,arguments);
@@ -6431,7 +6431,7 @@ try{const g=new T.Group(),fig=new T.Group(),mc=(c)=>new T.MeshLambertMaterial({c
  {const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);
   try{const age=(performance.now()-GWT)/1000,on=!onFoot&&car&&car.visible&&age<2.5&&!paused&&running;
    if(!on){if(g.visible)g.visible=false;return r}
-   const nc=car.children.length-(g.parent===car?1:0);if(!mb||mk!==vk||mc!==nc){mk=vk;mc=nc;measure()}
+   const nc=car.children.length-(g.parent===car?1:0);if(!mb||mk!==vk||mcn!==nc){mk=vk;mcn=nc;measure()}
    if(g.parent!==car)car.add(g);
    const bike=!!vk.bike,k=age>2.2?Math.max(.05,(2.5-age)/.3):1,H1=mb.ymax-mb.ymin;
    g.visible=true;g.scale.setScalar(k);
