@@ -171,7 +171,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <div class="ov" id="bm"><div><h2>🗺 Karte</h2><canvas id="bmc" width="560" height="560" style="width:100%;max-width:560px;border:2px solid #fff;cursor:crosshair"></canvas><p style="font-size:13px">Klick auf die Karte = Navi-Ziel (blaue Linie auf der Minimap). 🚓 Polizei · 🚗 Garage · 🔫 Waffen · 🏦 Bank · 🛒 Laden · ⛽ Tankstelle · 🏰 Mafia-Basis · BASIS = Militär</p><button id="bmP">＋ Zoom</button> <button id="bmM">－ Zoom</button> <button id="bmClose">Schließen</button></div></div>
 <div id="rot"><i>📱</i>Bitte das Handy quer halten<br><small style="font-size:14px;opacity:.8">Blockcity VI läuft nur im Querformat</small></div><div id="jz"></div><div id="jb"><div id="jk"></div></div><div id="pad"><div><b id="bg">▲</b><b id="bb">▼</b><b id="bj">⬆</b><b id="bl">◀</b><b id="br">▶</b><b id="bsp">🏃</b></div><div><b id="bs">🔫</b><b id="bf">💣</b><b id="be">🚪</b><b id="bq">🔄</b><b id="bn">🚀</b><b id="bd">🌀</b><b id="bk">🎯</b></div></div>
 <div id="title"><button id="pnBtn" onclick="globalThis.__pnOpen&&globalThis.__pnOpen()" style="position:fixed;right:10px;bottom:28px;z-index:7;padding:5px 12px;border:0;border-radius:14px;background:#2a5bd7;color:#fff;font:bold 12px sans-serif;cursor:pointer">📝 Patchnotes</button>
-<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V494</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
+<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V495</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
@@ -3956,7 +3956,7 @@ try{const o=JSON.parse(localStorage.getItem('bc6thr')||'null');if(o){for(const k
   n++}
  globalThis.__styN=n;
  {const _p=wParts;wParts=function(w){const src=w&&w.styP?w:(w&&w.base&&WIX[w.base]&&WIX[w.base].styP?WIX[w.base]:null);if(src)return src.styP.map(a=>a.slice());return _p.apply(this,arguments)}}
- {const _c=wCol;wCol=function(w,r){if(w&&w.sec&&!w.dly&&!w.lbv&&!w.div&&!w.bpx&&(r==='e'||r==='a'))return w.sec;return _c(w,r)}}
+ {const _c=wCol;wCol=function(w,r){if(w&&w.sec&&!w.dly&&!w.lbv&&!w.div&&!w.bpx&&!w.glt&&(r==='e'||r==='a'))return w.sec;return _c(w,r)}}
  for(const w of WP){if(w.styP||(w.base&&WIX[w.base]&&WIX[w.base].styP)){try{HBI[w.id]=wIcon(w)}catch(e){}}}
 }
 // ===== V245: Detaillierte Wurfwaffen (Icon, Hand-Modell, Wurfobjekt) + automatische Aktualisierung =====
@@ -4197,7 +4197,7 @@ let dwN=0,dwSt=0,dwLt=0;
   }}
  globalThis.__dwE1=dwE1;
  const _f=fire;fire=function(){const w=curW(),n0=bul.length;try{if(w&&w.sp==='spin'&&performance.now()-dwLt>=380)w.cd=.12}catch(e){}const r=_f.apply(this,arguments);
- try{if(w&&w.dly&&!w.div&&!w.bpx&&(!w.ultra||w.gen)&&onFoot&&own[w.id]!==undefined&&bul.length>n0){dwE1(w,w.sp);}}catch(e){}return r}}
+ try{if(w&&w.dly&&!w.div&&!w.bpx&&!w.glt&&(!w.ultra||w.gen)&&onFoot&&own[w.id]!==undefined&&bul.length>n0){dwE1(w,w.sp);}}catch(e){}return r}}
 // gespeicherte Tages-Waffen laden
 try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv){if(Array.isArray(sv.w))for(const id of sv.w)if(WIX[id]&&WIX[id].dly)own[id]=Infinity;
  if(sv.ex&&typeof sv.ex==='object')for(const id in sv.ex){const n=Math.floor(sv.ex[id]);if(WIX[id]&&WIX[id].dly&&n>0&&n<1e6&&own[id]!==undefined)EXTRA[id]=n}
@@ -4205,7 +4205,7 @@ try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv){if(Array.isA
  if(Array.isArray(sv.hb))hbLoad(sv.hb)}}catch(e){}
 function dlyDay(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function dlyRng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
-function dlyOffers(){const day=dlyDay();let h=2166136261;for(const c of day){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}const rn=dlyRng(h),pool=WP.filter(w=>w.dly&&!w.lbv&&!w.div&&!w.bpx);const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=(rn()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function dlyOffers(){const day=dlyDay();let h=2166136261;for(const c of day){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}const rn=dlyRng(h),pool=WP.filter(w=>w.dly&&!w.lbv&&!w.div&&!w.bpx&&!w.glt);const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=(rn()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
  const out=[],used=new Set();for(const [R,n] of [[2,3],[3,3],[4,3]]){for(const w of sh(pool.filter(x=>rr(x)===R)).slice(0,n)){out.push(w);used.add(w.id)}}
  for(const w of sh(pool)){if(out.length>=9)break;if(!used.has(w.id)){out.push(w);used.add(w.id)}}
  return out.map(w=>({w,off:[0,10,15,20,25,30][(rn()*6)|0]}))}
@@ -4235,7 +4235,7 @@ function dlyOpen(){
   const cx=document.createElement('button');cx.textContent='✕';cx.style.cssText='font-size:18px;padding:4px 12px;border:0;border-radius:4px;background:#d02a2a;color:#fff;cursor:pointer';cx.onclick=()=>dv.remove();hh.appendChild(cx);bx.appendChild(hh);
   const inf=document.createElement('div');inf.style.cssText='font-size:12px;color:#9ab;margin-bottom:10px';inf.textContent='Alle Waffen, die es nur im Tages-Shop gibt. Jeden Tag wird daraus eine neue Auswahl angeboten.';bx.appendChild(inf);
   const today=new Set(dlyOffers().map(o=>o.w.id)),bt=dlyBought();
-  const all=WP.filter(w=>w&&w.dly&&!w.lbv&&!w.div&&!w.bpx).sort((a,b)=>rr(b)-rr(a)||a.dp-b.dp);
+  const all=WP.filter(w=>w&&w.dly&&!w.lbv&&!w.div&&!w.bpx&&!w.glt).sort((a,b)=>rr(b)-rr(a)||a.dp-b.dp);
   let got=0;for(const w of all)if(own[w.id]!==undefined)got++;
   const pg=document.createElement('div');pg.style.cssText='font:bold 13px Arial;color:#ffe98a;margin-bottom:8px';pg.textContent='Gesammelt: '+got+' / '+all.length;bx.appendChild(pg);
   const chips=document.createElement('div');chips.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px';bx.appendChild(chips);
@@ -4362,7 +4362,7 @@ ultSync();
   }}
  globalThis.__dwE2=dwE2;
  const _f3=fire;fire=function(){const w=curW(),n0=bul.length;const r=_f3.apply(this,arguments);
- try{if(w&&w.dly&&!w.div&&!w.bpx&&(!w.ultra||w.gen)&&onFoot&&own[w.id]!==undefined&&bul.length>n0){dwE2(w,w.sp);}}catch(e){}return r}}
+ try{if(w&&w.dly&&!w.div&&!w.bpx&&!w.glt&&(!w.ultra||w.gen)&&onFoot&&own[w.id]!==undefined&&bul.length>n0){dwE2(w,w.sp);}}catch(e){}return r}}
 
 // ===== V222: Ultra-Waffen – beide Elemente frei wählbar =====
 {const _eo=elmOpen;elmOpen=function(w,done){if(!w||!w.ultra)return _eo.apply(this,arguments);
@@ -4900,7 +4900,7 @@ function harbOK(sx,sz,dx,dz){try{for(const d of[14,26,60,110]){const px=sx+dx*d,
  for(let n=0;n<110&&rd>7;n++){let bx2=x,bz2=z,bc=1e9;for(let a=0;a<16;a++){const nx=x+Math.cos(a*.3927)*9,nz=z+Math.sin(a*.3927)*9;if(H(nx,nz)<WL+.5||H(nx+9,nz)<WL+.2||H(nx-9,nz)<WL+.2||H(nx,nz+9)<WL+.2||H(nx,nz-9)<WL+.2||cityAt(nx,nz))continue;const r2=roadDist(nx,nz);if(r2>=rd)continue;const c=r2+Math.abs(H(nx,nz)-H(x,z))*.4;if(c<bc){bc=c;bx2=nx;bz2=nz}}if(bc>=1e9)return false;x=bx2;z=bz2;rd=roadDist(x,z)}
  return rd<=7}catch(e){return false}}
 // ===== V270: Gratis-Spin im Tages-Shop, Mutationen für goldene Tages-Waffen, Mutations-Versionen nicht im Katalog =====
-function dlyMakeVariants(){try{const bases=WP.filter(w=>w.dly&&!w.div&&!w.bpx&&!w.ultra&&!w.lbv&&w.rar===4&&w.id!=='fist');
+function dlyMakeVariants(){try{const bases=WP.filter(w=>w.dly&&!w.div&&!w.bpx&&!w.glt&&!w.ultra&&!w.lbv&&w.rar===4&&w.id!=='fist');
  for(const b of bases){for(const lv of[5,6,7]){const id=b.id+(lv===5?'m':lv===6?'x':'c');if(WIX[id])continue;const m=lv===5,ch=lv===7;
   const w=Object.assign({},b,{id,n:b.n+(m?' (Mythisch)':ch?' (Chromatisch)':' (Exotisch)'),lbv:lv,rar:lv,price:0,mc:m?'#ff2a2a':ch?'#ff8a1f':'#38ffe0',base:b.id});
   delete w.b0;delete w.mods;delete w.dmg0;if(b.dmg)w.dmg=Math.round(b.dmg*(m?1.45:ch?3.2:2.1));if(b.cd)w.cd=Math.max(.04,+(b.cd*(m?.85:ch?.5:.65)).toFixed(3));
@@ -4919,7 +4919,7 @@ function spinDone(){try{if(giftKey())return false;if(bpKGet('tag')>0)return fals
 function spinDayUsed(){try{return !giftKey()&&localStorage.getItem('bc6spin')===dlyDay()}catch(e){return false}}
 function spinBtn(redraw){const b=document.createElement('button'),d=spinDone();b.textContent=d?'🎰 Spin heute benutzt':'🎰 GRATIS-SPIN';b.style.cssText='font:bold 13px Arial,sans-serif;padding:7px 12px;border:0;border-radius:4px;color:'+(d?'#aaa':'#1a0a3a')+';cursor:pointer;background:'+(d?'#333':'linear-gradient(90deg,#ff7ad9,#ffe14a)');b.onclick=()=>{if(spinDone()){story('Dein Gratis-Spin für heute ist schon benutzt – morgen wieder!',3);return}spinRun(redraw)};return b}
 function spinRun(redraw){
- const pool=WP.filter(w=>w.dly&&!w.lbv&&!w.div&&!w.bpx&&w.id!=='fist');if(!pool.length)return;
+ const pool=WP.filter(w=>w.dly&&!w.lbv&&!w.div&&!w.bpx&&!w.glt&&w.id!=='fist');if(!pool.length)return;
  const wt={2:55,3:30,4:14.999,8:.001};let tot=0;for(const w of pool)tot+=wt[rr(w)]||0;
  // Ziehung: erst Seltenheit nach Gewicht, dann Waffe gleichverteilt
  const R0=Math.random()*(Object.keys(wt).reduce((s,k)=>s+(pool.some(w=>rr(w)===+k)?wt[k]:0),0));let acc=0,rar=2;for(const k of[2,3,4,8]){if(!pool.some(w=>rr(w)===k))continue;acc+=wt[k];if(R0<acc){rar=k;break}}
@@ -4947,7 +4947,7 @@ function spinRun(redraw){
  inf.textContent='Es dreht sich …';tick()}
 // ===== V272: Gratis-Spin als Kiste im Tages-Shop (belegt einen Waffenplatz) =====
 {const _d=dlyOffers;dlyOffers=function(){const r=_d.apply(this,arguments);return r.length>1?r.slice(1):r}}
-function spinOdds(){const wt={2:55,3:30,4:14.999,8:.001},pool=WP.filter(w=>w.dly&&!w.lbv&&!w.div&&!w.bpx&&w.id!=='fist'),ks=[2,3,4,8].filter(k=>pool.some(w=>rr(w)===k));let t=0;for(const k of ks)t+=wt[k];return ks.map(k=>[k,Math.round(wt[k]/t*100000)/1000])}
+function spinOdds(){const wt={2:55,3:30,4:14.999,8:.001},pool=WP.filter(w=>w.dly&&!w.lbv&&!w.div&&!w.bpx&&!w.glt&&w.id!=='fist'),ks=[2,3,4,8].filter(k=>pool.some(w=>rr(w)===k));let t=0;for(const k of ks)t+=wt[k];return ks.map(k=>[k,Math.round(wt[k]/t*100000)/1000])}
 function spinTile(redraw){const used=spinDone(),d=document.createElement('div');d.className='dsc';
  d.style.cssText='--c:#ff7ad9;background:radial-gradient(circle at 50% 38%,#ff7ad9 0,#1a0a3a 80%);';
  const em=document.createElement('div');em.textContent='🎁';em.style.cssText='position:absolute;left:0;right:0;top:12%;text-align:center;font-size:64px;filter:drop-shadow(0 6px 6px #000a)';d.appendChild(em);
@@ -4976,7 +4976,7 @@ try{const sv=JSON.parse(localStorage.getItem(SAVEK)||'null');if(sv){if(Array.isA
 {const _w=weatherUpdate;weatherUpdate=function(dt){const r=_w.apply(this,arguments);try{for(let i=0;i<bul.length;i++){const b=bul[i];if(!b||b.__o||!b.m||!b.m.scale)continue;b.__o=1;const m=b.m,vx=b.vx||0,vy=b.vy||0,vz=b.vz||0,v=Math.hypot(vx,vy,vz);if(v<1||!(m.scale.z>m.scale.x*2))continue;m.rotation.order='YXZ';m.rotation.y=Math.atan2(vx,vz);m.rotation.x=-Math.asin(Math.max(-1,Math.min(1,vy/v)))}}catch(e){}return r}}
 // ===== V278: Gratis-Kiste mit derselben Roll-Animation wie die normalen Kisten =====
 spinRun=function(redraw){
- const pool=WP.filter(w=>w.dly&&!w.lbv&&!w.div&&!w.bpx&&w.id!=='fist');if(!pool.length)return;
+ const pool=WP.filter(w=>w.dly&&!w.lbv&&!w.div&&!w.bpx&&!w.glt&&w.id!=='fist');if(!pool.length)return;
  const wt={2:55,3:30,4:14.999,8:.001},ks=[2,3,4,8].filter(k=>pool.some(w=>rr(w)===k));let tot=0;for(const k of ks)tot+=wt[k];
  let R0=Math.random()*tot,rar=ks[0];for(const k of ks){R0-=wt[k];if(R0<=0){rar=k;break}}
  const pick=r=>{const sub=pool.filter(w=>rr(w)===r);return sub[(Math.random()*sub.length)|0]||pool[0]};
@@ -5267,7 +5267,7 @@ try{const gx=-26,gz=-22,sh=[['sports',-9],['sedan',0],['pickup',9]];
  try{if(skin)setSkin(mkKind(curId,curCol))}catch(e){}
 }catch(e){}
 // ===== Patchnotes (Katalog-Stil). Inhalt zwischen den PN-Markierungen wird bei jedem Update ersetzt =====
-{/*PN*/const PN={v:'V494',items:[{t:'add',n:'Schuetze am Autofenster',d:'Wenn du aus einem Auto schiesst, lehnt sich deine Figur mit der Waffe aus dem Fahrerfenster. Nach dem letzten Schuss bleibt die Pose 2,5 Sekunden sichtbar und verschwindet dann. Gilt fuer normale Autos, nicht fuer Panzer, Flugzeuge und Motorraeder. Der Effekt besteht nur aus wenigen Bloecken und verursacht kein Lag.',img:'data:image/png;base64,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'}]};/*/PN*/
+{/*PN*/const PN={v:'V495',items:[{t:'chg',n:'Glitch-Waffe nicht mehr im Tagesshop',d:'Die Nullpunkt-Glitch erscheint nicht mehr im Waffen-Katalog des Tagesshops, auch nicht in den Tagesangeboten, im Tages-Spin und in den Listen dazu. Du bekommst sie nur im Battle Pass auf Stufe 182.',img:'data:image/png;base64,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'}]};/*/PN*/
  const TY={add:['➕','Hinzugefügt',['#0a7a2a','#06301a','#7dff9a']],chg:['🔧','Geändert',['#a8780a','#3a2a06','#ffd23a']],rem:['➖','Entfernt',['#a82a2a','#3a0a0a','#ff7a7a']]};
  const open=()=>{try{if(document.getElementById('pnOv'))return;
   const dv=document.createElement('div');dv.id='pnOv';dv.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99996;background:#000c;display:flex;align-items:center;justify-content:center;padding:10px';
