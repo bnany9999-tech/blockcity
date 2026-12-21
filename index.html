@@ -172,7 +172,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <div class="ov" id="bm"><div><h2>🗺 Karte</h2><canvas id="bmc" width="560" height="560" style="width:100%;max-width:560px;border:2px solid #fff;cursor:crosshair"></canvas><p style="font-size:13px">Klick auf die Karte = Navi-Ziel (blaue Linie auf der Minimap). 🚓 Polizei · 🚗 Garage · 🔫 Waffen · 🏦 Bank · 🛒 Laden · ⛽ Tankstelle · 🏰 Mafia-Basis · BASIS = Militär</p><button id="bmP">＋ Zoom</button> <button id="bmM">－ Zoom</button> <button id="bmClose">Schließen</button></div></div>
 <div id="rot"><i>📱</i>Bitte das Handy quer halten<br><small style="font-size:14px;opacity:.8">Blockcity VI läuft nur im Querformat</small></div><div id="jz"></div><div id="jb"><div id="jk"></div></div><div id="pad"><div><b id="bg">▲</b><b id="bb">▼</b><b id="bj">⬆</b><b id="bl">◀</b><b id="br">▶</b><b id="bsp">🏃</b></div><div><b id="bs">🔫</b><b id="bf">💣</b><b id="be">🚪</b><b id="bq">🔄</b><b id="bn">🚀</b><b id="bd">🌀</b><b id="bk">🎯</b></div></div>
 <div id="title"><button id="pnBtn" onclick="globalThis.__pnOpen&&globalThis.__pnOpen()" style="position:fixed;right:10px;bottom:28px;z-index:7;padding:5px 12px;border:0;border-radius:14px;background:#2a5bd7;color:#fff;font:bold 12px sans-serif;cursor:pointer">📝 Patchnotes</button>
-<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V521</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
+<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V522</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
@@ -252,7 +252,10 @@ function railD(x,z){return 1e9;let d=1e9,k=Math.round((z-RB)/RS);
  if(Math.abs(z-fval({ax:'x',k},x))<75)d=railDq(stretch('x',k,x),x,x,z,d);
  k=Math.round((x-RB)/RS);if(Math.abs(x-fval({ax:'z',k},z))<75)d=railDq(stretch('z',k,z),z,x,z,d);
  if(z>130&&z<290&&x>20&&x<380)d=railDq(START(),x,x,z,d);return d}
-function hgt(x,z,raw){const c=cont(x,z),cf=cityFlat(x,z),rd=Math.min(roadDist(x,z),railD(x,z)+4),nat=baseH(x,z,c),sp=Math.min(1,Math.max(0,1-(Math.hypot(x,z)-110)/80)),tgt=smoothH(x,z,c)*(1-cf)*(1-sp);
+var __kdg=0;
+function hgt(x,z,raw){const h=hgt0(x,z,raw);if(raw||z>=-40||z<-48||x<=3||x>=32||!__kdg)return h;const d=x>24?-4.2*(32-x)/8:-4.2;return d<h?d:h}
+const Hw=(x,z)=>hgt0(x,z,false);
+function hgt0(x,z,raw){const c=cont(x,z),cf=cityFlat(x,z),rd=Math.min(roadDist(x,z),railD(x,z)+4),nat=baseH(x,z,c),sp=Math.min(1,Math.max(0,1-(Math.hypot(x,z)-110)/80)),tgt=smoothH(x,z,c)*(1-cf)*(1-sp);
  const tun=rd<1e8&&nat>WL+.5&&tunV(x,z);if(!raw&&rd<8)return tgt;let h=nat;
  if(rd<1e8&&nat>WL+.5){const f0=Math.min(1,Math.max(0,1-(rd-9)/90)),f=f0*f0*(3-2*f0);h=tun?nat:nat*(1-f)+tgt*f;}
  h=h*(1-cf);h=h*(1-sp);
@@ -439,6 +442,7 @@ function genChunk(ci,cj){
    for(const [p,q,nx,nz] of E){if(ramp(nx,nz))continue;const lint=isTunC(nx,nz),h1=pos[p*3+1],h2=pos[q*3+1],b1=lint?Math.min(y0+7.9,h1):roadYAt(pos[p*3],pos[p*3+2]),b2=lint?Math.min(y0+7.9,h2):roadYAt(pos[q*3],pos[q*3+2]);if(h1<=b1+.05&&h2<=b2+.05)continue;
     const n0=skP.length/3;skP.push(pos[p*3],h1,pos[p*3+2],pos[q*3],h2,pos[q*3+2],pos[q*3],b2,pos[q*3+2],pos[p*3],b1,pos[p*3+2]);skI.push(n0,n0+1,n0+2,n0,n0+2,n0+3)}
    continue}
+  if(xc>24&&xc<32&&zc>-48&&zc<-40)continue;
   idx.push(i0,i0+1,i0+S+1,i0+1,i0+S+2,i0+S+1)}
  const tg=new T.BufferGeometry();tg.setAttribute('position',new T.Float32BufferAttribute(pos,3));tg.setAttribute('color',new T.Float32BufferAttribute(col,3));tg.setIndex(idx);tg.computeVertexNormals();
  const tm=new T.Mesh(tg,terrM);tm.receiveShadow=true;g.add(tm);ck.geo=[tg];
@@ -911,7 +915,7 @@ function foot(dt){const dd=pdead>0;
   else{me.rotation.x=0;let mv=(K.w||K.arrowup?1:0)-(K.s||K.arrowdown?1:0),tr=(K.a||K.arrowleft?1:0)-(K.d||K.arrowright?1:0);
    if(JOY.on&&JOY.m>0){const des=camYaw+Math.atan2(-JOY.x,JOY.y),da=Math.atan2(Math.sin(des-fh),Math.cos(des-fh));fh+=da*Math.min(1,14*dt);mv=JOY.m*Math.max(0,1-Math.abs(da)/1.9);tr=0}else if(JOY.on){mv=0;tr=0}else fh+=tr*2.4*dt;
    let md=fh;if(FPV()){const jd=JOY.on&&JOY.m>0;if(jd){md=camYaw+Math.atan2(-JOY.x,JOY.y);mv=JOY.m}else{const sx=(K.d||K.arrowright?1:0)-(K.a||K.arrowleft?1:0);fh=camYaw;tr=0;mv=(K.w||K.arrowup?1:0)-(K.s||K.arrowdown?1:0);if(sx||mv>0){const x=Math.sin(fh)*mv-Math.cos(fh)*sx,z=Math.cos(fh)*mv+Math.sin(fh)*sx;md=Math.atan2(x,z);mv=1}}fh=camYaw}
-   const wat0=(H(me.position.x,me.position.z)<WL&&me.position.y<WL+.5)||SW.on===1,sp=mv*(mv>0?(K.shift||sprintB||(JOY.on&&JOY.over)?12:6.5):3.5)*(wat0?(SW.y>.05?.9:.62):1),nx=me.position.x+Math.sin(md)*sp*dt,nz=me.position.z+Math.cos(md)*sp*dt,bl=colAt(nx,nz,.5,me.position.y+.4),vb=!bl&&vehTop(nx,nz,.4)>me.position.y+.3;
+   const wat0=(Hw(me.position.x,me.position.z)<WL&&me.position.y<WL+.5)||SW.on===1,sp=mv*(mv>0?(K.shift||sprintB||(JOY.on&&JOY.over)?12:6.5):3.5)*(wat0?(SW.y>.05?.9:.62):1),nx=me.position.x+Math.sin(md)*sp*dt,nz=me.position.z+Math.cos(md)*sp*dt,bl=colAt(nx,nz,.5,me.position.y+.4),vb=!bl&&vehTop(nx,nz,.4)>me.position.y+.3;
    if(!bl&&!vb){me.position.x=nx;me.position.z=nz;stuckT=0}
    else if(vb&&mv<=0){stuckT=0}
    else if(bl&&mv>0&&bl.top>me.position.y+.6&&bl.top<=H(nx,nz)+3.6&&!bl.soft){climbing=true;jOff+=5.5*dt;mvy=0;stuckT=0;if(me.position.y+.4+5.5*dt*2>=bl.top){me.position.x+=Math.sin(fh)*1.0;me.position.z+=Math.cos(fh)*1.0;jOff=Math.max(jOff,bl.top-H(me.position.x,me.position.z)+.05)}}
@@ -924,7 +928,7 @@ function foot(dt){const dd=pdead>0;
   {const x=me.position.x,z=me.position.z,hg0=H(x,z);let gnd=hg0;const sup=supportTop(x,z,me.position.y);if(sup>gnd)gnd=sup;
    if(lastG!==null&&Math.hypot(x-lastX,z-lastZ)<3){jOff+=lastG-gnd;if(jOff<0)jOff=0}lastG=gnd;lastX=x;lastZ=z;
    if(jOff<=0){if(mvy<-14)hurt((-mvy-14)*5);jOff=0;if(mvy<0)mvy=0;mgr=true;chute=false}else mgr=false;chuteM.visible=chute&&chuteOn&&jOff>.8;try{if(CHB)CHB.style.display=(chute&&jOff>1.5)?'block':'none'}catch(e){}
-   if(SWF(hg0,gnd,dt)){}else{oxy=Math.min(12,oxy+3*dt);me.position.y=gnd+jOff}
+   if(SWF(Hw(x,z),gnd,dt)){}else{oxy=Math.min(12,oxy+3*dt);me.position.y=gnd+jOff}
    const ins=colAt(x,z,0,me.position.y+.4);if(ins&&ins.top>=25&&!ins.soft&&ins.m){insideT+=dt;if(insideT>.4){hp=0;story('Im Hochhaus eingeklemmt – tot.')}}else insideT=0}}
  else lastG=null;
  if(mdown&&fcd<=0&&!dd&&running&&!(onFoot&&(stun>0||mfly>0))){const w=curW();if(w.auto||fcd<=0){fire()}}}
@@ -1450,7 +1454,7 @@ function sndUpdate(dt){const c=SND.ctx;if(!c||!running)return;const t=c.currentT
  let wg=0,wf=500;if(onFoot){if(chute&&jOff>1){wg=.1;wf=700}else if(mfly>0||jOff>6){wg=.08;wf=600}}else if(vk.t==='a'){wg=Math.min(.1,spd2/360);wf=500+spd2*10}else wg=Math.min(.09,spd2/200);
  SND.wind.g.gain.setTargetAtTime(wg,t,.15);SND.wind.fl.frequency.setTargetAtTime(wf,t,.2);
  // Wasser
- const sw=onFoot&&H(P.position.x,P.position.z)<WL&&P.position.y<WL+.5&&jOff<.3,bt=!onFoot&&vk.t==='s';
+ const sw=onFoot&&Hw(P.position.x,P.position.z)<WL&&P.position.y<WL+.5&&jOff<.3,bt=!onFoot&&vk.t==='s';
  SND.water.g.gain.setTargetAtTime(bt?Math.min(.1,.02+spd2/200):sw?.06:0,t,.2);
  // Stadt-Brummen
  SND.hum.g.gain.setTargetAtTime(isCity(Math.floor(P.position.x/CELL),Math.floor(P.position.z/CELL))?.045:0,t,.8);
@@ -1494,7 +1498,7 @@ function dripSnd(){nz(.35,.13,1600,.8,'bandpass',600);for(let i=0;i<3;i++){const
 function waterFx(dt){const P=pp(),x=P.position.x,z=P.position.z,y=P.position.y,sea=!onFoot&&vk&&vk.t==='s',air=!onFoot&&vk&&vk.t==='a'&&y>WL+3;
  for(let i=WR.length-1;i>=0;i--){const r=WR[i];r.a+=dt;const q=r.a/r.L;if(q>=1){scene.remove(r.m);r.m.material.dispose();WR.splice(i,1);continue}r.m.scale.setScalar(.3+q*r.mx);r.m.material.opacity=r.op*(1-q)*(1-q)}
  if(dt<=0)return;const vy=wxPY===null?0:(y-wxPY)/dt;wxPY=y;wxDown=Math.max(wxDown*.9,-vy);
- const inW=!air&&!(pdead>0&&false)&&H(x,z)<WL-.1&&y<WL+.9;
+ const inW=!air&&!(pdead>0&&false)&&Hw(x,z)<WL-.1&&y<WL+.9;
  if(sea){wxIn=true;if(Math.abs(spd)>3){wxT-=dt;if(wxT<=0){wxT=Math.max(.18,.5-Math.abs(spd)/70);ripple(x-Math.sin(ang)*3,z-Math.cos(ang)*3,3+Math.abs(spd)*.15,1.1,.4);nz(.14,Math.min(.22,Math.abs(spd)/110),1300,1,'bandpass',420)}}return}
  if(inW&&!wxIn){const s=Math.min(28,Math.max(2,wxDown))*(onFoot?1:1.3);splashFx(x,z,s);splashSnd(s,onFoot?1:1.2);wxT=.3}
  else if(!inW&&wxIn&&onFoot)dripSnd();
@@ -5309,7 +5313,7 @@ try{const gx=-26,gz=-22,sh=[['sports',-9],['sedan',0],['pickup',9]];
  try{if(skin)setSkin(mkKind(curId,curCol))}catch(e){}
 }catch(e){}
 // ===== Patchnotes (Katalog-Stil). Inhalt zwischen den PN-Markierungen wird bei jedem Update ersetzt =====
-{/*PN*/const PN={v:'V521',items:[{t:'chg',n:'Echtere Tierstimmen und Regler Tier-Lautstaerke',d:'Die Tiere klingen jetzt mehr wie echte Tiere: Kuh-Muhen, Schaf-Maehen, Wolfsheulen, Pferde-Wiehern, Loewen-Bruellen, Froschquaken, Affengeschnatter und mehr. Dafuer werden Stimmen mit Formanten nachgebaut statt einfacher Toene. In den Einstellungen gibt es neu den Regler Tier-Lautstaerke (0 bis 150 Prozent), er wird gespeichert.',img:'data:image/png;base64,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'}]};/*/PN*/
+{/*PN*/const PN={v:'V522',items:[{t:'chg',n:'Geheimer Keller ist jetzt ein echter Keller',d:'Kein Teleport mehr: Hinter dem Waffenladen führt eine Rampe unter die Erde zum Kontrollraum. Die Stahltür bleibt zu, bis Kapitel 93 beginnt. Danach läuft man hinein und das Kapitel ist geschafft.',img:'data:image/png;base64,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'}]};/*/PN*/
  const TY={add:['➕','Hinzugefügt',['#0a7a2a','#06301a','#7dff9a']],chg:['🔧','Geändert',['#a8780a','#3a2a06','#ffd23a']],rem:['➖','Entfernt',['#a82a2a','#3a0a0a','#ff7a7a']]};
  const open=()=>{try{if(document.getElementById('pnOv'))return;
   const dv=document.createElement('div');dv.id='pnOv';dv.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99996;background:#000c;display:flex;align-items:center;justify-content:center;padding:10px';
@@ -6643,54 +6647,56 @@ try{if(localStorage.getItem(BMK)==='1')bmShow()}catch(e){}
 }catch(e){globalThis.XERR=e.stack}
 /*/BM*/
 /*KL*/
-// ===== V518: Geheimer Keller mit Kontrollraum unter Ottos Festung =====
-// Der Raum liegt als abgeschlossene Kammer hoch über der Festung (Boden und Gelände erlauben keinen echten Keller)
-// und ist nur sichtbar/begehbar, solange man drin ist. Eingang: Bunkerhaus im Hof (ab Kapitel 93 sichtbar).
+// ===== V522: Geheimer Keller – ECHTER Keller hinter dem Waffenladen (keine Teleportation) =====
+// Rampe (Loch im Gelaende) fuehrt von der Festung nach unten, Stahltuer bleibt bis Kapitel 93 zu.
 try{
-const RX=0,RY=700,RZ=0,EX=36,EZ=-4;
-const KM={};const lam=c=>KM['l'+c]||(KM['l'+c]=new T.MeshLambertMaterial({color:c})),bas=c=>KM['b'+c]||(KM['b'+c]=new T.MeshBasicMaterial({color:c}));
-const bq=(g,x,y,z,sx,sy,sz,c,e)=>{const m=new T.Mesh(box,e?bas(c):lam(c));m.scale.set(sx,sy,sz);m.position.set(x,y+sy/2,z);g.add(m);return m};
-const mkCols=(list)=>{const out=[],o=curCols;curCols=fixed;try{for(const [x,z,w,d,top,base] of list){const b=addCol(x,z,w,d,top,null,1e9,base);b.dead=1;out.push(b)}}finally{curCols=o}return out};
-// --- Kontrollraum ---
-const RG=new T.Group();RG.position.set(RX,RY,RZ);RG.visible=false;
-bq(RG,0,-.5,0,32,.5,24,0x1b1f2e);
-for(let i=-3;i<=3;i++){bq(RG,i*4,.01,0,.12,.02,22,0x1f5a7a,1)}for(let i=-2;i<=2;i++){bq(RG,0,.01,i*4,30,.02,.12,0x1f5a7a,1)}
-bq(RG,0,0,-11.6,32,6.6,1.2,0x20263a);bq(RG,0,0,11.6,32,6.6,1.2,0x20263a);bq(RG,-15.6,0,0,1.2,6.6,24,0x20263a);bq(RG,15.6,0,0,1.2,6.6,24,0x20263a);
-bq(RG,0,6,0,32,.6,24,0x141620);for(const x of[-8,8])for(const z of[-5,4])bq(RG,x,5.9,z,5,.1,1.4,0xcfe8ff,1);
-bq(RG,0,1.2,-10.95,22,4.6,.2,0x08142a,1);
-for(let r=0;r<3;r++)for(let c=0;c<8;c++){if(c===3||c===4)continue;bq(RG,-9.6+c*2.74,1.5+r*1.3,-10.75,2.4,1.1,.2,[0x16365a,0x1a4a3a,0x3a1a1a][(r+c)%3],1)}
-try{const ring=new T.Mesh(new T.RingGeometry(.9,1.3,32),bas(0xff2a2a));ring.position.set(0,3.6,-10.6);RG.add(ring);bq(RG,0,2.4,-10.7,.2,2.4,.1,0x0a0a10,1)}catch(e){}
-for(const x of[-8,0,8]){bq(RG,x,0,-5.2,6,.9,1.6,0x2a2f44);bq(RG,x,.9,-5.7,4.2,.1,.5,0x1a6a9a,1);bq(RG,x,.9,-4.9,4.2,.05,.7,0x16365a,1);bq(RG,x,0,-3.2,1,.8,1,0x111119)}
-bq(RG,0,0,2.5,5,.8,5,0x23283c);bq(RG,0,.8,2.5,4.4,.08,4.4,0x2ad8ff,1);bq(RG,-1,.88,2,.8,.5,.8,0x7af0ff,1);bq(RG,1.2,.88,3,.8,.9,.8,0x7af0ff,1);bq(RG,0,.88,3.4,1.4,.3,.6,0xff6a6a,1);
-for(const z of[-8,-5,-2,1,4,7]){bq(RG,-14.4,0,z,1.2,3.4,1.6,0x12141c);bq(RG,-13.75,2.4,z,.05,.2,.8,z%2?0x3aff6a:0xff3a3a,1);bq(RG,-13.75,1.4,z,.05,.2,.8,0x2ad8ff,1);bq(RG,14.4,0,z,1.2,3.4,1.6,0x12141c);bq(RG,13.75,2.4,z,.05,.2,.8,z%2?0xff3a3a:0x3aff6a,1);bq(RG,13.75,1.4,z,.05,.2,.8,0xffd24a,1)}
-bq(RG,-11,0,10,5,.4,2,0x3a3f55);bq(RG,-11,.4,10.5,5,.4,1.2,0x3a3f55);bq(RG,-11,.8,10.9,5,.4,.6,0x3a3f55);bq(RG,-11,4.2,10.9,5,.5,.15,0xff3a3a,1);bq(RG,-11,.01,8.2,2.4,.03,2.4,0xff6a3a,1);
-scene.add(RG);
-const RC=mkCols([[RX,RZ,32,24,RY],[RX,RZ-11.6,32,1.2,RY+6.6],[RX,RZ+11.6,32,1.2,RY+6.6],[RX-15.6,RZ,1.2,24,RY+6.6],[RX+15.6,RZ,1.2,24,RY+6.6],[RX,RZ,32,24,RY+6.6,RY+5.8]]);
-// --- Eingang im Hof ---
-const y0=H(EX,EZ),EH=new T.Group();EH.position.set(EX,y0,EZ);
-{const C=0x8d939e,D=0x2a2f3a;bq(EH,0,0,-3.5,8,4.5,1,C);bq(EH,-3.5,0,0,1,4.5,8,C);bq(EH,3.5,0,0,1,4.5,8,C);bq(EH,-2.75,0,3.5,2.5,4.5,1,C);bq(EH,2.75,0,3.5,2.5,4.5,1,C);bq(EH,0,3,3.5,3,1.5,1,C);
- bq(EH,0,4.5,0,9,.8,9,D);bq(EH,0,5.3,4.4,9,.15,.15,0xff3a3a,1);bq(EH,0,5.3,-4.4,9,.15,.15,0xff3a3a,1);bq(EH,0,.02,0,2.4,.04,2.4,0x2ad8ff,1);
- for(let k=0;k<4;k++)bq(EH,0,.02,-1.4-k*.5,2.2-k*.3,.03,.35,0x1a8ab0,1);
- globalThis.__KD={dl:bq(EH,-.75,0,3.55,1.5,3,.3,0x4a505c),dr:bq(EH,.75,0,3.55,1.5,3,.3,0x4a505c),lr:bq(EH,0,2.8,3.75,.6,.18,.1,0xff3a3a,1),lg:bq(EH,0,2.8,3.75,.6,.18,.1,0x3aff6a,1)};globalThis.__KD.lg.visible=false;
- try{const sm=new T.Mesh(box,signM('GEHEIMER KELLER','#3a1010'));sm.scale.set(2.8,.9,.1);sm.position.set(0,3.75,4.05);EH.add(sm)}catch(e){}}
-scene.add(EH);
-const EC=mkCols([[EX,EZ-3.5,8,1,y0+4.5],[EX-3.5,EZ,1,8,y0+4.5],[EX+3.5,EZ,1,8,y0+4.5],[EX-2.75,EZ+3.5,2.5,1,y0+4.5],[EX+2.75,EZ+3.5,2.5,1,y0+4.5],[EX,EZ+3.5,3,1,y0+4.5,y0+3],[EX,EZ,9,9,y0+5.3,y0+4.5]]);
-for(const b of EC)b.dead=0;
-const DC=mkCols([[EX,EZ+3.55,3,.4,y0+3]])[0];DC.dead=0;
-let inRoom=0,tcd=0,enOn=false,hintT=0;
-const setEn=on=>{enOn=on;const K=globalThis.__KD;K.dl.visible=K.dr.visible=!on;K.lr.visible=!on;K.lg.visible=on;DC.dead=on?1:0};
-const fade=()=>{try{let f=document.getElementById('klfade');if(!f){f=document.createElement('div');f.id='klfade';f.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;background:#000;opacity:0;pointer-events:none;z-index:99990';document.body.appendChild(f)}f.style.transition='none';f.style.opacity='1';setTimeout(()=>{f.style.transition='opacity .7s';f.style.opacity='0'},60)}catch(e){}};
-const tp=(x,y,z,yaw)=>{me.position.set(x,y,z);jOff=0;mvy=0;lastG=null;fh=yaw;try{camYaw=yaw}catch(e){}};
-const enter=()=>{if(inRoom||tcd>0)return;inRoom=1;tcd=3;for(const b of RC)b.dead=0;RG.visible=true;fade();tp(RX-11,RY+.05,RZ+5.5,PI);try{story('⬇ Du steigst in den geheimen Keller hinab …',4)}catch(e){}};
-const leave=forced=>{if(!inRoom&&!forced)return;inRoom=0;tcd=3;for(const b of RC)b.dead=1;RG.visible=false;fade();tp(EX,H(EX,EZ+6),EZ+6,0)};
-globalThis.__KL={enter,leave,RC,EC,DC,setEn,inRoom:()=>inRoom};
-setInterval(()=>{try{if(!running)return;const on=mi>=92;if(on!==enOn)setEn(on);tcd=Math.max(0,tcd-.12);hintT=Math.max(0,hintT-.12);const P=me.position;
- if(inRoom){if(P.y<RY-8||Math.hypot(P.x-RX,P.z-RZ)>40)leave(true);else if(tcd<=0&&Math.hypot(P.x-(RX-11),P.z-(RZ+8.2))<1.6)leave(false)}
- else{if(onFoot&&P.y>RY-40&&Math.hypot(P.x-RX,P.z-RZ)<60){leave(true)}else if(on&&onFoot&&pdead<=0&&!paused&&tcd<=0&&Math.hypot(P.x-EX,P.z-EZ)<1.6)enter();else if(!on&&onFoot&&hintT<=0&&Math.hypot(P.x-EX,P.z-(EZ+4))<4){hintT=12;try{story('🔒 Die Stahltür ist verschlossen. Sie öffnet sich erst, wenn Otto sich meldet (Kapitel 93).',5)}catch(e){}}}}catch(e){globalThis.XERR=e.stack}},120);
-// Kapitel 93: Ziel ist jetzt der Keller
-try{for(const m of MS){if(/Das rote Signal/.test(m.t||'')){m.k='ctrl';delete m.w;delete m.rad;m.o='Geh in den geheimen Kontrollraum im Keller der Festung (gelber Punkt: neuer Eingang im Hof)'}}}catch(e){}
+const FY=-4.2,TX0=3,TX1=24,PX1=32,TZ0=-48,TZ1=-40,EX=34,EZ=-44;
+const bas=(()=>{const M={};return c=>M[c]||(M[c]=new T.MeshBasicMaterial({color:c,side:T.DoubleSide}))})();
+const G=new T.Group();
+const bq=(x,y,z,sx,sy,sz,c)=>{const m=new T.Mesh(box,bas(c));m.scale.set(sx,sy,sz);m.position.set(x,y+sy/2,z);G.add(m);return m};
+const mkCols=list=>{const out=[],o=curCols;curCols=fixed;try{for(const [x,z,w,d,top,base] of list)out.push(addCol(x,z,w,d,top,null,1e9,base))}finally{curCols=o}return out};
+// Boden, Decke, Waende des Ganges + Raums
+bq((TX0+TX1)/2,FY-.3,-44,TX1-TX0,.3,8,0x2a3042);
+bq((TX0+TX1)/2,-.32,-44,TX1-TX0,.3,8,0x151826);
+bq(13.5,FY,-47.9,TX1-TX0,4.2,.5,0x20263a);bq(13.5,FY,-40.1,TX1-TX0,4.2,.5,0x20263a);bq(3.25,FY,-44,.5,4.2,8,0x1b2030);
+// Rampe
+try{const r=new T.Mesh(box,bas(0x3a4052));const L=Math.hypot(8,4.2),an=Math.atan2(4.2,8);r.scale.set(L,.3,8);r.rotation.z=an;r.position.set(28,-2.1-.15/Math.cos(an),-44);G.add(r);
+ for(const z of[-47.9,-40.1]){const sh=new T.Shape();sh.moveTo(24,0);sh.lineTo(24,FY);sh.lineTo(32,0);sh.lineTo(24,0);const m=new T.Mesh(new T.ShapeGeometry(sh),bas(0x4a4f5c));m.position.z=z;G.add(m)}
+ for(let i=0;i<6;i++){const x=32-i*1.3;const y=-4.2*(32-x)/8;const m=new T.Mesh(box,bas(0x2ad8ff));m.scale.set(.5,.04,.12);m.position.set(x,y+.06,-47.6);G.add(m);const n=m.clone();n.position.z=-40.4;G.add(n)}}catch(e){}
+// Einrichtung (neuer Look: dunkel + Neon)
+for(let i=0;i<7;i++){bq(5+i*2.4,FY+.01,-44,.1,.02,6.8,0x1f5a7a);bq(4+i*2.4,-.4,-44,.5,.06,6,0xcfe8ff)}
+bq(3.6,FY,-44,.2,3.6,6.4,0x08142a);for(let r=0;r<3;r++)for(let c=0;c<5;c++)bq(3.45,FY+.6+r*1.0,-46.2+c*1.55,.1,.8,1.3,[0x16365a,0x1a4a3a,0x3a1a1a][(r+c)%3]);
+bq(3.4,FY+1.9,-44,.1,.9,.9,0xff2a2a);
+for(const z of[-46.4,-44,-41.6]){bq(7.5,FY,z,1.3,.9,1.8,0x2a2f44);bq(7.8,FY+.9,z,.5,.1,1.4,0x1a6a9a)}
+bq(13,FY,-44,3.4,.8,3.4,0x23283c);bq(13,FY+.8,-44,3,.08,3,0x2ad8ff);bq(13,FY+.9,-44,.7,.6,.7,0x7af0ff);
+for(const x of[16,18,20]){bq(x,FY,-47.2,1,3.2,.9,0x12141c);bq(x,FY+2.2,-46.7,.8,.15,.05,x%2?0x3aff6a:0xff3a3a);bq(x,FY+1.3,-46.7,.8,.15,.05,0x2ad8ff);bq(x,FY,-40.8,1,3.2,.9,0x12141c);bq(x,FY+2.2,-41.3,.8,.15,.05,0xffd24a)}
+// Stahltuer
+const dl=bq(21.7,FY,-44.8,.5,3.2,1.6,0x4a505c),dr=bq(21.7,FY,-43.2,.5,3.2,1.6,0x4a505c),lr=bq(21.3,FY+3.3,-44,.1,.2,.7,0xff3a3a),lg=bq(21.3,FY+3.3,-44,.1,.2,.7,0x3aff6a);lg.visible=false;
+bq(21.7,FY,-46.8,.5,3.6,2.4,0x20263a);bq(21.7,FY,-41.2,.5,3.6,2.4,0x20263a);bq(21.7,FY+3.2,-44,.5,.4,3.2,0x20263a);
+// Eingangsschild + Warnstreifen oben am Rampenanfang
+try{const sm=new T.Mesh(box,signM('GEHEIMER KELLER','#3a1010'));sm.scale.set(3,.9,.1);sm.position.set(31,1.2,-48.3);G.add(sm)}catch(e){}
+bq(31.6,0,-47.7,.5,.03,.5,0xff3a3a);bq(31.6,0,-40.3,.5,.03,.5,0xff3a3a);bq(33,.0,-44,.12,.03,7.5,0xffd21f);
+scene.add(G);
+// Kollisionen (fest)
+const C=mkCols([[13.5,-48.3,21,.6,0],[13.5,-39.7,21,.6,0],[28,-48.3,8,.6,1.4],[28,-39.7,8,.6,1.4],[3.3,-44,.6,8.6,0],[21.7,-46.8,.6,2.4,0],[21.7,-41.2,.6,2.4,0],[13.5,-44,21,8,0,-.2]]);
+const DC=mkCols([[21.7,-44,.6,3.2,0]])[0];
+let open=false;const setOpen=on=>{open=on;dl.visible=dr.visible=!on;lr.visible=!on;lg.visible=on;DC.dead=on?1:0};
+const inFoot=(x,z)=>x>TX0&&x<PX1&&z>TZ0&&z<TZ1;
+const inRoom=()=>{const P=me.position;return P.y<-2.5&&P.x>3.6&&P.x<21.4&&P.z>-47.5&&P.z<-40.5};
+let hintT=0,seaV=true;
+globalThis.__KL={C,DC,setOpen,inRoom,open:()=>open};
+setInterval(()=>{try{if(!running)return;const on=mi>=92;if(on!==open)setOpen(on);hintT=Math.max(0,hintT-.25);const P=me.position;
+ const ug=onFoot&&inFoot(P.x,P.z)&&P.y<-.8;if(ug===seaV){seaV=!ug;sea.visible=seaV}
+ if(!on&&onFoot&&hintT<=0&&P.y<-1.5&&P.x>21&&P.x<27&&P.z>-48&&P.z<-40){hintT=12;try{story('🔒 Die Stahltür ist verschlossen. Sie öffnet sich erst, wenn Otto sich meldet (Kapitel 93).',5)}catch(e){}}
+ // Notfall: nicht im Keller-Bereich festhaengen (z. B. Fahrzeug im Schacht)
+ if(!onFoot&&inFoot(P.x,P.z)&&P.y<-.8){}
+}catch(e){globalThis.XERR=e.stack}},250);
+// Kamera unter der Erde: nicht ueber das Dach steigen
+{const _s=sky_follow;sky_follow=function(){const r=_s.apply(this,arguments);try{__kdg=onFoot?1:0;if(onFoot&&!seaV){if(cam.position.y>-.6){cam.position.y=-.6;try{cam.lookAt(me.position.x,me.position.y+1.6,me.position.z)}catch(e){}}}}catch(e){}return r}}
+// Kapitel 93
+try{for(const m of MS){if(/Das rote Signal/.test(m.t||'')){m.k='ctrl';delete m.w;delete m.rad;m.o='Geh in den geheimen Kontrollraum: die Rampe hinter dem Waffenladen (gelber Punkt) führt in den Keller der Festung'}}}catch(e){}
 {const _c=curTarget;curTarget=function(){const m=MS[mi];if(m&&m.k==='ctrl'&&!bTarget&&!(heist&&heist.target))return{x:EX,z:EZ,c:'#ffd21f'};return _c.apply(this,arguments)}}
-{const _x=mxKind;mxKind=function(m,o){if(m&&m.k==='ctrl'){if(inRoom){mDone();return o}const P=pp().position;return o+' ('+Math.round(Math.hypot(P.x-EX,P.z-EZ))+' m)'}return _x.apply(this,arguments)}}
+{const _x=mxKind;mxKind=function(m,o){if(m&&m.k==='ctrl'){if(inRoom()){mDone();return o}const P=pp().position;return o+' ('+Math.round(Math.hypot(P.x-EX,P.z-EZ))+' m)'}return _x.apply(this,arguments)}}
 }catch(e){globalThis.XERR=e.stack}
 /*/KL*/
 /*AN*/
