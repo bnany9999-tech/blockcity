@@ -171,7 +171,7 @@ body.joy #cd{right:262px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}bod
 <div class="ov" id="bm"><div><h2>🗺 Karte</h2><canvas id="bmc" width="560" height="560" style="width:100%;max-width:560px;border:2px solid #fff;cursor:crosshair"></canvas><p style="font-size:13px">Klick auf die Karte = Navi-Ziel (blaue Linie auf der Minimap). 🚓 Polizei · 🚗 Garage · 🔫 Waffen · 🏦 Bank · 🛒 Laden · ⛽ Tankstelle · 🏰 Mafia-Basis · BASIS = Militär</p><button id="bmP">＋ Zoom</button> <button id="bmM">－ Zoom</button> <button id="bmClose">Schließen</button></div></div>
 <div id="rot"><i>📱</i>Bitte das Handy quer halten<br><small style="font-size:14px;opacity:.8">Blockcity VI läuft nur im Querformat</small></div><div id="jz"></div><div id="jb"><div id="jk"></div></div><div id="pad"><div><b id="bg">▲</b><b id="bb">▼</b><b id="bj">⬆</b><b id="bl">◀</b><b id="br">▶</b><b id="bsp">🏃</b></div><div><b id="bs">🔫</b><b id="bf">💣</b><b id="be">🚪</b><b id="bq">🔄</b><b id="bn">🚀</b><b id="bd">🌀</b><b id="bk">🎯</b></div></div>
 <div id="title"><button id="pnBtn" onclick="globalThis.__pnOpen&&globalThis.__pnOpen()" style="position:fixed;right:10px;bottom:28px;z-index:7;padding:5px 12px;border:0;border-radius:14px;background:#2a5bd7;color:#fff;font:bold 12px sans-serif;cursor:pointer">📝 Patchnotes</button>
-<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V504</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
+<div id="verTag" style="position:fixed;right:10px;bottom:6px;font:bold 12px sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none;z-index:7">Version V505</div><h1>BLOCKCITY<br>VI</h1><p>Max Klotz erbt einen Mafia-Außenposten in der Wüste. Rundherum: eine endlose Welt mit Städten, Meer und Polizei, die zurückschießt.</p><button id="go">Spielen</button><div id="olbox"><b>🌐 Online-Koop · Server (bis 10 Spieler)</b><div id="olst"></div><input id="olName" maxlength="12" placeholder="Dein Name"><input id="olAddr" maxlength="200" placeholder="Eigener Server (optional), z. B. ws://192.168.1.5:3000"><div id="olsv"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
@@ -3803,7 +3803,7 @@ function spawnBossX(m){if(m.w==='harbor'){let hl=null,hd=1e9;for(const l of lms)
   if(hl&&hd<80){const W=(f,sd)=>({x:hl.x+hl.dx*f-hl.dz*sd,z:hl.z+hl.dz*f+hl.dx*sd}),fy=hl.dY,pb=W(26,0),c=spawnFoe('thug',pb.x,pb.z);c.userData.fy=fy;c.position.y=fy;Object.assign(c.userData,{hp:m.hp||1000,guard:1,rng:60});try{c.children[0].material.color.setHex(m.c||0xffd21f)}catch(e){}c.scale.setScalar(1.25);m._b=c;
    for(let k=0;k<(m.g||4);k++){const q=W(12+(k%4)*5.5+(k>3?2.5:0),k%2?-2.8:2.8),g=spawnFoe('thug',q.x,q.z);g.userData.fy=fy;g.position.y=fy;g.userData.guard=1;g.userData.hp=90+(m.hp||1000)/30}
    story(m.bl||m.bn+' stellt sich dir in den Weg!',6);return}}
-  const hk=m.w==='lab2'?'lab2':'desert',hall=(m.w==='desert'||m.w==='lab2')&&globalThis.__LMY&&globalThis.__LMY[hk]!==undefined,lm=m.w==='snowN',x=m._t.x+(lm?36:0),z=m._t.z-(hall?3:0);const fy=hall?globalThis.__LMY[hk]:undefined,c=spawnFoe('thug',x+(hall?0:4),z+(hall?-2:4));if(hall){c.userData.fy=fy;c.position.y=fy}Object.assign(c.userData,{hp:m.hp||1000,guard:1,rng:60});try{c.children[0].material.color.setHex(m.c||0xffd21f)}catch(e){}c.scale.setScalar(1.25);m._b=c;for(let k=0;k<(m.g||4);k++){const a=k/(m.g||4)*6.28,R=hall?7:10,g=spawnFoe('thug',x+Math.sin(a)*R,z+(hall?3:0)+Math.cos(a)*R);if(hall){g.userData.fy=fy;g.position.y=fy}g.userData.guard=1;g.userData.hp=90+(m.hp||1000)/30}story(m.bl||m.bn+' stellt sich dir in den Weg!',6)}
+  const hk=m.w==='lab2'?'lab2':m.w==='lab3'?'lab3':'desert',hall=(m.w==='desert'||m.w==='lab2'||m.w==='lab3')&&globalThis.__LMY&&globalThis.__LMY[hk]!==undefined,lm=m.w==='snowN',x=m._t.x+(lm?36:0),z=m._t.z-(hall?3:0);const fy=hall?globalThis.__LMY[hk]:undefined,c=spawnFoe('thug',x+(hall?0:4),z+(hall?-2:4));if(hall){c.userData.fy=fy;c.position.y=fy}Object.assign(c.userData,{hp:m.hp||1000,guard:1,rng:60});try{c.children[0].material.color.setHex(m.c||0xffd21f)}catch(e){}c.scale.setScalar(1.25);m._b=c;for(let k=0;k<(m.g||4);k++){const a=k/(m.g||4)*6.28,R=hall?7:10,g=spawnFoe('thug',x+Math.sin(a)*R,z+(hall?3:0)+Math.cos(a)*R);if(hall){g.userData.fy=fy;g.position.y=fy}g.userData.guard=1;g.userData.hp=90+(m.hp||1000)/30}story(m.bl||m.bn+' stellt sich dir in den Weg!',6)}
 function mxKind(m,o){const P=pp().position,pr=(c,n)=>{o+=' ('+Math.min(c,n)+'/'+n+')';if(c>=n)mDone()};
  switch(m.k){
   case'buyw':pr(owN()-SN.ow,m.n);break;
@@ -4580,13 +4580,15 @@ function bcRemAim(e){const wid=e.w?String(e.w).split('|')[0]:'';return !!(wid&&w
  const _ft=findTarget;
  findTarget=function(k){if(typeof k!=='string')return _ft.apply(this,arguments);
   if(MEMO.test(k)&&LM[k]&&Number.isFinite(LM[k].x)&&Number.isFinite(LM[k].z))return LM[k];
-  let r=null;try{if(k.indexOf('farW')===0)r=westCity(+k.slice(4)||1500);else if(k==='snowN')r=biomeFar('snow',true)||_ft('snow');else if(k==='desert')r=biomeFar('desert')||_ft(k);else if(k==='harbor')r=harborNear();else if(/^lab\d$/.test(k))r=labSpot(k==='lab1'?3000:3500)}catch(e){r=null}
+  let r=null;try{if(k.indexOf('farW')===0)r=westCity(+k.slice(4)||1500);else if(k==='snowN')r=biomeFar('snow',true)||_ft('snow');else if(k==='desert')r=biomeFar('desert')||_ft(k);else if(k==='harbor')r=harborNear();else if(/^lab\d$/.test(k))r=labSpot(k==='lab1'?3000:k==='lab3'?4200:3500)}catch(e){r=null}
   if(!r)r=_ft.apply(this,arguments);
   if(r&&MEMO.test(k)&&Number.isFinite(r.x)&&Number.isFinite(r.z)){LM[k]={x:r.x,z:r.z};lmSave()}return r};
  // Missionen anpassen
  try{for(const m of MS){const t=m.t||'';
   if(m.k==='goto'&&m.w==='far3000')m.w='lab1';
   if((m.k==='goto'||m.k==='bossx')&&m.w==='far3500')m.w='lab2';
+  if((m.k==='goto'||m.k==='bossx')&&m.w==='far4000')m.w='lab3';
+  if(/Der Kartograph ruft/.test(t)&&m.k==='goto')m.o='Reise zum Turm des Kartographen (gelber Punkt)';
   if(/Spur nach Westen/.test(t)&&m.k==='goto')m.w='farW1500';
   if(/Weißer Rauch/.test(t)&&m.k==='goto'){m.w='snowN';m.o='Finde Frostmanns Villa im Schnee (Norden, gelber Punkt)'}
   if(/Baron Frostmann/.test(t)&&m.k==='bossx')m.w='snowN';
@@ -4656,7 +4658,39 @@ function bcRemAim(e){const wid=e.w?String(e.w).split('|')[0]:'';return !!(wid&&w
   globalThis.__LABG[key]={pm,pc,open:0,x,z,yT};
   g.position.set(x,0,z);return g};
  try{const _w9=weatherUpdate;weatherUpdate=function(dt){const r=_w9.apply(this,arguments);try{if(!running||paused)return r;const P=pp().position;for(const k in globalThis.__LABG){const G=globalThis.__LABG[k],d=Math.hypot(P.x-G.x,P.z-(G.z+31));if(d>90)continue;const tgt=d<11?1:0;if(Math.abs(G.open-tgt)>.002){G.open+=(tgt-G.open)*Math.min(1,(DTR||dt||.016)*4);if(Math.abs(G.open-tgt)<.01)G.open=tgt;for(let i=0;i<2;i++){const sx=i?1:-1;G.pm[i].position.x=sx*(3+G.open*6.2);G.pc[i].x=G.x+sx*(3+G.open*6.2);G.pc[i].dead=G.open>.55?1:0}}}}catch(e){globalThis.LABERR=e.stack}return r}}catch(e){}
+
+ // ===== V505: Turm des Kartographen (Endboss-Ort) =====
+ const towerB=(x,z)=>{const g=new T.Group(),[mn,mx]=fpr(x,z,64,64),y=mx+.3,yT=y+.4;globalThis.__LMY=globalThis.__LMY||{};globalThis.__LMY.lab3=yT;labClear(x,z,40);
+  const GD=0xffc531,GL=0xffe27a,CR=0xf4e7b5,NV=0x1a2a4a,MG=0xff4fd8,CY=0x4cffd8;
+  mk(g,0,mn-3,0,64,yT-(mn-3),64,0xe8d9a0);mk(g,0,yT-.05,0,60,.1,60,0xf1e4b0);
+  const L=[[0,0,64,64,yT]];
+  // Mauer: Nord, West, Ost voll, Sued mit Tor
+  mk(g,-31,yT,0,1.6,6,62,CR);mk(g,31,yT,0,1.6,6,62,CR);mk(g,0,yT,-31,64,6,1.6,CR);mk(g,-19,yT,31,26,6,1.6,CR);mk(g,19,yT,31,26,6,1.6,CR);
+  L.push([-31,0,1.6,62,yT+6],[31,0,1.6,62,yT+6],[0,-31,64,1.6,yT+6],[-19,31,26,1.6,yT+6],[19,31,26,1.6,yT+6]);
+  for(const sx of[-31,31])mk(g,sx,yT+6,0,1.8,.5,62,MG,1);mk(g,0,yT+6,-31,64,.5,1.8,MG,1);for(const sx of[-19,19])mk(g,sx,yT+6,31,26,.5,1.8,MG,1);
+  // Tor
+  for(const sx of[-7.5,7.5]){mk(g,sx,yT,31,2.2,10,2.2,GD);mk(g,sx,yT+10,31,2.8,1,2.8,GL);L.push([sx,31,2.2,2.2,yT+11])}
+  mk(g,0,yT+9,31,15,1.4,1.4,GD);mk(g,0,yT+10.4,31,15,.4,1.5,CY,1);
+  // Teppich + Kompassrose
+  mk(g,0,yT+.05,10,6,.06,42,0xb02030);mk(g,0,yT+.12,0,16,.06,1.4,GD);mk(g,0,yT+.12,0,1.4,.06,16,GD);mk(g,0,yT+.18,0,4,.06,4,NV);mk(g,0,yT+.24,0,1.6,.06,1.6,CY,1);
+  // Turm (hinten)
+  const tz=-20;
+  mk(g,0,yT,tz,22,20,22,CR);mk(g,0,yT+20,tz,24,1.4,24,GD);mk(g,0,yT+21.4,tz,16,22,16,GL);mk(g,0,yT+43.4,tz,18,1.4,18,GD);mk(g,0,yT+44.8,tz,10,16,10,CR);mk(g,0,yT+60.8,tz,12,1.4,12,GD);
+  mk(g,0,yT+62.2,tz,1.6,16,1.6,GD);mk(g,0,yT+78,tz,3,3,3,MG,1);
+  L.push([0,tz,22,22,yT+21.4],[0,tz,16,16,yT+43.4],[0,tz,10,10,yT+60.8]);
+  // goldene Fenster (leuchtend) an der Vorderseite
+  for(let r=0;r<3;r++)for(const wx of[-7,-3.5,0,3.5,7])mk(g,wx,yT+4+r*5.5,tz+11.1,2,3,.4,0xffe98a,1);
+  for(const wx of[-4,0,4])mk(g,wx,yT+26,tz+8.1,2,3.4,.4,0xffe98a,1);mk(g,0,yT+49,tz+5.1,5,3.4,.4,0xffe98a,1);
+  // Tuer + Neonrahmen
+  mk(g,0,yT,tz+11.2,6,7.5,.8,NV);mk(g,0,yT+7.5,tz+11.3,7,.5,.9,MG,1);mk(g,-3.3,yT,tz+11.3,.5,7.5,.9,MG,1);mk(g,3.3,yT,tz+11.3,.5,7.5,.9,MG,1);
+  // Karten-Obelisken
+  for(const [ox,oz] of[[-20,6],[20,6],[-20,-8],[20,-8]]){mk(g,ox,yT,oz,3,1,3,NV);mk(g,ox,yT+1,oz,2,9,2,GD);mk(g,ox,yT+10,oz,2.6,.8,2.6,CY,1);L.push([ox,oz,3,3,yT+10.8])}
+  // Treppe vor dem Tor, falls Platte hoeher als Gelaende
+  const g0=H(x,z+34),nS=Math.min(14,Math.max(0,Math.ceil((yT-g0)/.35)));for(let i=0;i<nS;i++){const top=yT-(i+1)*.35;if(top<=g0-.3)break;const lz=32.6+i*1.2,bs=Math.min(g0,top)-1;mk(g,0,bs,lz,12,top-bs,1.2,0xdcc88e);L.push([0,lz,12,1.2,top])}
+  cols(x,z,L);
+  g.position.set(x,0,z);return g};
  LMS.push(['lab1',labB('lab1',0x4cffd8),'📍 Zinnobers Labor'],['lab2',labB('lab2',0x6aff6a),'📍 Labor Zwölf']);
+ LMS.push(['lab3',towerB,'📍 Turm des Kartographen']);
  let acc=0;const _wu=weatherUpdate;weatherUpdate=function(dt){const r=_wu.apply(this,arguments);
   try{acc-=DTR||dt||0;if(acc>0||!running)return r;acc=1;const P=pp().position;for(const [k,fn,txt] of LMS){const p=LM[k];if(!p)continue;const d=Math.hypot(P.x-p.x,P.z-p.z);
    if(!built[k]&&d<1000){built[k]={g:fn(p.x,p.z),said:false};scene.add(built[k].g)}
@@ -5267,7 +5301,7 @@ try{const gx=-26,gz=-22,sh=[['sports',-9],['sedan',0],['pickup',9]];
  try{if(skin)setSkin(mkKind(curId,curCol))}catch(e){}
 }catch(e){}
 // ===== Patchnotes (Katalog-Stil). Inhalt zwischen den PN-Markierungen wird bei jedem Update ersetzt =====
-{/*PN*/const PN={v:'V504',items:[{t:'chg',n:'Wachen im Labor stehen auf dem Boden',d:'Die Wachen in Labor Zwoelf (und in Zinnobers Labor) steckten im Boden, weil das Labor auf einer erhoehten Plattform steht, die Wachen aber auf der Hoehe des Gelaendes darunter gesetzt wurden. Jetzt stehen alle Wachen innerhalb des Labors auf dem Laborboden.',img:'data:image/png;base64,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'}]};/*/PN*/
+{/*PN*/const PN={v:'V505',items:[{t:'add',n:'Turm des Kartographen',d:'Der Kartograph hat jetzt einen festen Ort: einen goldenen Turm mit leuchtenden Fenstern, Mauer, Tor und Kompassrose im Hof, rund 4 km von der Startstadt entfernt. Kapitel 87 fuehrt dich mit gelbem Punkt dorthin, in Kapitel 92 steht er mit seiner Garde im Hof. Er ist auf der Minimap markiert.',img:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAACqCAMAAADr5mbIAAAAYFBMVEX057Xo2aD/6Yr/4nr420pr5Yzi05vz10nx1knpz0nVxH3Kt1vAsGK4p1irnVifkmD/T9iGfEttZkJkXD5bUTZXTC9LRTA3NjEyLiYaKkozKRMzKBIlJScWIT4eGjwqIAwzoejqAAAGB0lEQVR4Xu2dDXOqOBSGm11LgQgs3xUn1///L3dOEhTRgvDaXRzfZ9RpyEmQpycJH71zPwyB+IBaEwpEYQaCUCAIBYKMBX6SOa6NXwuca0ssQ4VDgeM6cpdrTQOBI7XkR4amLgLp73EGrs4C6W8JF1sDgUs6eHvOK0kv8HppIbP0wjYqsNR6p3X542GE1zWhMa1uz9vyqcMfNV3LSOAGE3DyQG8F6uaiYknT1XhlPgM3KlBMhMaEaW7CNCrSSHKrTXQamkOa6MbkWlc2Ji1Mq6U6TPN8l7SJTloXKFt8Va51a8JcR6VvLoWJPJ/klQTuKmN2Tbtr2sgYcVXuTNqYVpvo0KYiME+NSatDZGys9VmkLlC2+KrSFInZ5aaNfHNfWMXLCPwy8jJiwqajEYk7E2mtI5MmkoBmFyXGHIrcx4Y2JnKB0tpV7Wzj3UG6cc19YRUvIVCO3WuTsXgl0BhTGVMlkoFfh6QwSdF+uYhrgaHxVfJ7iOynC6jcr2Zyxpy6HLF1254Do9YUNwKTUkZmUpgyOWgjw9aEpo3a8ND62C83hF2g9W6rZAin3rBt3utexUtkYBnp3OfdJQNbLRvtMiGLSOGSqNB5lEZOSeIXERsoW3xVqpODF+ia96vUGjYvECdtTKMH3awcqz/wBgIbnQzOrldPdu8r8Hd5gwz8XSgQhAJBbgX+2SD/CBv8Xn8MBWJQIAgFgmxV4McIOweON4LH/hReReBdnmIAhAJBKBCEAkEoEIQCQSgQhAJBKBCEAkEoEGRLAv8ecP/abcSwAehhNVsVuJjVBkAoEIQCQSgQhAJBKBCEAkEoEIQCQSgQhAJBKBCEAkEoEIQCQSgQhAJBKBCEAkH+f4GX5xyLb+Pff4gCGlnIlgQ+iYUGQCgQhAJBKBCEAkEoEIQCQbYj8K+ewdnMY9tGUaCRhVAgCAWCUCAIBYJQIAgFglAgCAWCbEfg0wCNLIQCQSgQhAJBKBCEAkEoEIQCQSgQZDsCH7v7/HEnjnekLRS4kv4SjgJXQoEgFAhCgSAUCEKBIBQI8rQ70T3g91nIdq5EnsZCAyAUCEKBIBQIQoEgFAhCgSAUCLIdgbwfuBJeyoFQIAgFgkwLtP+PyBg3XZ4vnvlUbuKpHAXOwgwEmZsDD2Nu/kkYh/Dkg3UKnGHuRuqNwLkGczt8Lo9eicx8a+BLzfn4LwWuOEoKHEKBwu+Nhns9MwOZgWOYgddwEXmh0xguIlxEbuEQ5hAWVswOD8Irkd+ddziE52AGMgON8GE/zeenMeoOM3lyr8mDPD0DH9zvk47y3rUw8A3eDwoEoUAQCgShQBAKBKFAEAoEoUAQCgShQJAJgce6rrNB952S14/Ew9j7ZE3d+KhcqXGLuKqr2DW89DW1x00wIXD83WcEzrOvAxXUext4R0wTq6wc9/L6Artcsiao6kIE5nUdB1VdBVnT7OVdKaWCoq5jceKi+qJr6OuKTCnrbl+prsjykzSUHovvrPi2adnFKti7XUhffacbZzYDj5mKO1VkKjspdcpUVsrPRRfE9h0opYpYxY3ocFG+6Bu6upO46yQ46GzBZlan1CmOT3FsS1lX7P0upK++040zMwfu1SlQ6miP/ajUMVBB18lHUe6VvK2Huq6/RYeL8kXf0NUdbZwXKIVe4FGpUz+gg6zJ3S6kr77TjTOfgfZoRZoIVCr4tgLVvizs24uxSeWixNPeOXNO+4Sr+iE8EOgmVtkS7G162l2MGm6ZWYHuaEs/hFOVFTJQyzoIOnlLUpWZzGznqHPRb3J1Mv35RUQKLiUHLxV0dtDaXbi+zg23zMwQzr3AuK5zO+XXVWBPN/KmyeQta0Fc+UXERZ2LomdQUP1pjAis+kXknIFq39jlQ3ZxadjI+c6WeeqJtEz8NXi0mz9vGfFUgXFdyfkMxFsLfEeemoHvyFigPBh+Rw+rsU/SBw/WKXAhNwLN5+fCLt6bPgH7P+2gwIXcCjTMwCX4GXCQgZKD561kkqEp/9dZ/k+0qPABPq80DQXaJCTzDC1fC6TCB7hO0rFAshAKBKFAEAoEoUCQfwEOs71V++ZJEAAAAABJRU5ErkJggg=='}]};/*/PN*/
  const TY={add:['➕','Hinzugefügt',['#0a7a2a','#06301a','#7dff9a']],chg:['🔧','Geändert',['#a8780a','#3a2a06','#ffd23a']],rem:['➖','Entfernt',['#a82a2a','#3a0a0a','#ff7a7a']]};
  const open=()=>{try{if(document.getElementById('pnOv'))return;
   const dv=document.createElement('div');dv.id='pnOv';dv.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99996;background:#000c;display:flex;align-items:center;justify-content:center;padding:10px';
@@ -6500,7 +6534,7 @@ try{
 /*/PH*/
 // ===== V504: Wachen im Labor (Labor Zwölf / Zinnobers Labor) stehen auf dem Laborboden statt im Gelände =====
 /*LF*/
-try{const _g=gy;gy=function(o){_g(o);try{const u=o&&o.userData;if(u&&u.team&&u.fy===undefined){const L=globalThis.__LM,Y=globalThis.__LMY;if(L&&Y){for(const k of['lab1','lab2']){const q=L[k];if(q&&Y[k]!==undefined&&Math.abs(o.position.x-q.x)<31&&Math.abs(o.position.z-q.z)<31){if(o.position.y<Y[k])o.position.y=Y[k];break}}}}}catch(e){}}}catch(e){globalThis.XERR=e.stack}
+try{const _g=gy;gy=function(o){_g(o);try{const u=o&&o.userData;if(u&&u.team&&u.fy===undefined){const L=globalThis.__LM,Y=globalThis.__LMY;if(L&&Y){for(const k of['lab1','lab2','lab3']){const q=L[k];if(q&&Y[k]!==undefined&&Math.abs(o.position.x-q.x)<31&&Math.abs(o.position.z-q.z)<31){if(o.position.y<Y[k])o.position.y=Y[k];break}}}}}catch(e){}}}catch(e){globalThis.XERR=e.stack}
 /*/LF*/
 // ===== V340: Bodenhöhe exakt wie das sichtbare Gelände-Gitter =====
 const __mHc=new Map();let __cq,__ce;try{__cq=new T.Quaternion();__ce=new T.Euler()}catch(e){}
